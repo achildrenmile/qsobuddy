@@ -1,0 +1,164 @@
+/**
+ * ScenarioSelector Component
+ *
+ * Displays available scenarios as cards for selection.
+ * Shows difficulty, duration, and learning objectives.
+ */
+
+import type { Scenario, ScenarioCategory } from '../types';
+
+interface ScenarioSelectorProps {
+  scenarios: Scenario[];
+  onSelect: (scenario: Scenario) => void;
+  selectedId?: string;
+}
+
+export function ScenarioSelector({
+  scenarios,
+  onSelect,
+  selectedId,
+}: ScenarioSelectorProps) {
+  // Group scenarios by category
+  const categories: { id: ScenarioCategory; label: string; icon: string }[] = [
+    { id: 'casual', label: 'Casual QSOs', icon: '💬' },
+    { id: 'pota', label: 'Parks on the Air', icon: '🌲' },
+    { id: 'sota', label: 'Summits on the Air', icon: '⛰️' },
+    { id: 'contest', label: 'Contest Operating', icon: '🏆' },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div className="text-center">
+        <h2 className="text-2xl font-bold text-gray-800 mb-2">
+          Choose a Scenario
+        </h2>
+        <p className="text-gray-600">
+          Select a QSO type to practice
+        </p>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {scenarios.map((scenario) => {
+          const category = categories.find((c) => c.id === scenario.category);
+          const isSelected = selectedId === scenario.id;
+
+          return (
+            <button
+              key={scenario.id}
+              onClick={() => onSelect(scenario)}
+              className={`
+                text-left p-4 rounded-xl border-2 transition-all duration-200
+                ${isSelected
+                  ? 'border-green-500 bg-green-50 ring-2 ring-green-200'
+                  : 'border-gray-200 bg-white hover:border-gray-300 hover:shadow-md'
+                }
+              `}
+            >
+              {/* Header */}
+              <div className="flex items-start justify-between mb-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-2xl">{category?.icon}</span>
+                  <div>
+                    <h3 className="font-bold text-gray-800">
+                      {scenario.title}
+                    </h3>
+                    <span className="text-xs text-gray-500">
+                      {category?.label}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Difficulty indicator */}
+                <div className="flex items-center gap-1">
+                  {[1, 2, 3, 4, 5].map((level) => (
+                    <div
+                      key={level}
+                      className={`w-2 h-2 rounded-full ${
+                        level <= scenario.difficulty
+                          ? 'bg-yellow-400'
+                          : 'bg-gray-200'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Description */}
+              <p className="text-sm text-gray-600 mb-3">
+                {scenario.description}
+              </p>
+
+              {/* Meta info */}
+              <div className="flex items-center gap-4 text-xs text-gray-500">
+                <span className="flex items-center gap-1">
+                  <ClockIcon />
+                  ~{scenario.duration} min
+                </span>
+                <span className="flex items-center gap-1">
+                  <BookIcon />
+                  {scenario.objectives.length} objectives
+                </span>
+                {scenario.qGroupsCovered.length > 0 && (
+                  <span className="flex items-center gap-1">
+                    <CodeIcon />
+                    {scenario.qGroupsCovered.length} Q-codes
+                  </span>
+                )}
+              </div>
+
+              {/* Learning objectives (collapsed by default, shown on selection) */}
+              {isSelected && (
+                <div className="mt-3 pt-3 border-t border-gray-200">
+                  <div className="text-xs font-semibold text-gray-700 mb-2">
+                    What you'll learn:
+                  </div>
+                  <ul className="text-xs text-gray-600 space-y-1">
+                    {scenario.objectives.map((obj, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="text-green-500 mt-0.5">✓</span>
+                        {obj}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// Small icon components
+function ClockIcon() {
+  return (
+    <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+      <path
+        fillRule="evenodd"
+        d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+        clipRule="evenodd"
+      />
+    </svg>
+  );
+}
+
+function BookIcon() {
+  return (
+    <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+      <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z" />
+    </svg>
+  );
+}
+
+function CodeIcon() {
+  return (
+    <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+      <path
+        fillRule="evenodd"
+        d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z"
+        clipRule="evenodd"
+      />
+    </svg>
+  );
+}

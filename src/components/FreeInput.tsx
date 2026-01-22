@@ -1,0 +1,181 @@
+/**
+ * FreeInput Component
+ *
+ * Text input for free mode responses.
+ * Shows validation feedback and suggestions.
+ */
+
+import { useState, useRef, useEffect } from 'react';
+
+interface FreeInputProps {
+  onSubmit: (input: string) => {
+    errors: string[];
+    warnings: string[];
+    suggestions: string[];
+    isValid: boolean;
+  };
+  placeholder?: string;
+  disabled?: boolean;
+}
+
+export function FreeInput({
+  onSubmit,
+  placeholder = 'Type your transmission...',
+  disabled = false,
+}: FreeInputProps) {
+  const [input, setInput] = useState('');
+  const [feedback, setFeedback] = useState<{
+    errors: string[];
+    warnings: string[];
+    suggestions: string[];
+  } | null>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  // Auto-focus on mount
+  useEffect(() => {
+    if (inputRef.current && !disabled) {
+      inputRef.current.focus();
+    }
+  }, [disabled]);
+
+  const handleSubmit = () => {
+    if (!input.trim() || disabled) return;
+
+    const result = onSubmit(input.trim());
+
+    if (!result.isValid) {
+      setFeedback({
+        errors: result.errors,
+        warnings: result.warnings,
+        suggestions: result.suggestions,
+      });
+    } else {
+      // Clear on success
+      setInput('');
+      setFeedback(null);
+
+      // Show any warnings/suggestions briefly
+      if (result.warnings.length > 0 || result.suggestions.length > 0) {
+        setFeedback({
+          errors: [],
+          warnings: result.warnings,
+          suggestions: result.suggestions,
+        });
+        setTimeout(() => setFeedback(null), 3000);
+      }
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    // Submit on Enter (without Shift)
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSubmit();
+    }
+  };
+
+  return (
+    <div className="space-y-3 py-4">
+      <div className="text-center text-sm text-gray-600 mb-2">
+        Type your transmission:
+      </div>
+
+      {/* Input area */}
+      <div className="relative">
+        <textarea
+          ref={inputRef}
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder={placeholder}
+          disabled={disabled}
+          rows={2}
+          className={`
+            w-full px-4 py-3 rounded-lg border-2
+            text-gray-800 placeholder-gray-400
+            focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-green-400
+            transition-colors
+            ${disabled ? 'bg-gray-100 cursor-not-allowed' : 'bg-white'}
+            ${feedback?.errors.length ? 'border-red-300' : 'border-gray-200'}
+          `}
+        />
+
+        {/* Character indicator */}
+        <div className="absolute bottom-2 right-2 text-xs text-gray-400">
+          {input.length} chars
+        </div>
+      </div>
+
+      {/* Submit button */}
+      <div className="flex justify-center">
+        <button
+          onClick={handleSubmit}
+          disabled={disabled || !input.trim()}
+          className={`
+            px-6 py-2 rounded-lg font-medium
+            flex items-center gap-2
+            transition-all duration-200
+            ${disabled || !input.trim()
+              ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
+              : 'bg-green-500 hover:bg-green-600 text-white transform hover:scale-105'
+            }
+          `}
+        >
+          <TransmitIcon />
+          Transmit
+        </button>
+      </div>
+
+      {/* Feedback display */}
+      {feedback && (
+        <div className="space-y-2">
+          {/* Errors */}
+          {feedback.errors.map((error, i) => (
+            <div
+              key={`error-${i}`}
+              className="p-3 rounded-lg bg-red-50 text-red-700 text-sm border border-red-200"
+            >
+              <span className="font-medium mr-2">✗</span>
+              {error}
+            </div>
+          ))}
+
+          {/* Warnings */}
+          {feedback.warnings.map((warning, i) => (
+            <div
+              key={`warning-${i}`}
+              className="p-3 rounded-lg bg-yellow-50 text-yellow-700 text-sm border border-yellow-200"
+            >
+              <span className="font-medium mr-2">⚠</span>
+              {warning}
+            </div>
+          ))}
+
+          {/* Suggestions */}
+          {feedback.suggestions.map((suggestion, i) => (
+            <div
+              key={`suggestion-${i}`}
+              className="p-3 rounded-lg bg-blue-50 text-blue-700 text-sm border border-blue-200"
+            >
+              <span className="font-medium mr-2">💡</span>
+              {suggestion}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Quick tips */}
+      <div className="text-xs text-gray-500 text-center">
+        Press <kbd className="px-1.5 py-0.5 bg-gray-100 rounded">Enter</kbd> to transmit
+      </div>
+    </div>
+  );
+}
+
+function TransmitIcon() {
+  return (
+    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+      <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+    </svg>
+  );
+}

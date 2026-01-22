@@ -1,0 +1,201 @@
+/**
+ * SpeechBubble Component
+ *
+ * Displays radio transmissions in comic-style speech bubbles.
+ * Color-coded by transmission type:
+ * - CQ/calling: blue
+ * - User transmissions: green
+ * - Other station: orange
+ * - Hints/explanations: gray
+ */
+
+import type { TransmissionType, Speaker } from '../types';
+import { QGroupTooltip } from './QGroupTooltip';
+import { findQGroupsInText } from '../data/q-groups';
+
+interface SpeechBubbleProps {
+  text: string;
+  speaker: Speaker;
+  type: TransmissionType;
+  isHint?: boolean;
+  isActive?: boolean;
+  animation?: 'typing' | 'appear' | 'none';
+  onQGroupClick?: (code: string) => void;
+}
+
+export function SpeechBubble({
+  text,
+  speaker,
+  type,
+  isHint = false,
+  isActive = false,
+  animation = 'appear',
+  onQGroupClick,
+}: SpeechBubbleProps) {
+  // Determine colors based on context
+  const getColors = () => {
+    if (isHint) {
+      return {
+        bg: 'bg-gray-100',
+        border: 'border-gray-400',
+        text: 'text-gray-700',
+        tail: 'border-gray-400',
+      };
+    }
+
+    if (type === 'cq' || type === 'directed_cq') {
+      return {
+        bg: 'bg-blue-50',
+        border: 'border-blue-400',
+        text: 'text-blue-900',
+        tail: 'border-blue-400',
+      };
+    }
+
+    if (speaker === 'user') {
+      return {
+        bg: 'bg-green-50',
+        border: 'border-green-400',
+        text: 'text-green-900',
+        tail: 'border-green-400',
+      };
+    }
+
+    // Other station
+    return {
+      bg: 'bg-orange-50',
+      border: 'border-orange-400',
+      text: 'text-orange-900',
+      tail: 'border-orange-400',
+    };
+  };
+
+  const colors = getColors();
+  const isRight = speaker === 'user';
+
+  // Find Q-groups in text and make them interactive
+  const renderTextWithQGroups = (content: string) => {
+    const qGroups = findQGroupsInText(content);
+
+    if (qGroups.length === 0) {
+      return content;
+    }
+
+    // Build regex to split on Q-groups
+    const pattern = new RegExp(`(${qGroups.join('|')})`, 'gi');
+    const parts = content.split(pattern);
+
+    return parts.map((part, index) => {
+      const upperPart = part.toUpperCase();
+      if (qGroups.includes(upperPart)) {
+        return (
+          <QGroupTooltip
+            key={index}
+            code={upperPart}
+            onLearn={onQGroupClick}
+          >
+            {part}
+          </QGroupTooltip>
+        );
+      }
+      return part;
+    });
+  };
+
+  // Animation classes
+  const animationClass =
+    animation === 'appear'
+      ? 'animate-fade-in'
+      : animation === 'typing'
+        ? 'animate-pulse'
+        : '';
+
+  return (
+    <div
+      className={`
+        flex w-full
+        ${isRight ? 'justify-end' : 'justify-start'}
+        ${animationClass}
+      `}
+    >
+      <div className={`relative max-w-[85%] md:max-w-[75%] ${isRight ? 'mr-4' : 'ml-4'}`}>
+        {/* Speech bubble */}
+        <div
+          className={`
+            relative px-4 py-3 rounded-2xl border-2
+            ${colors.bg} ${colors.border} ${colors.text}
+            ${isActive ? 'ring-2 ring-yellow-400 ring-offset-2' : ''}
+            shadow-sm
+          `}
+        >
+          {/* Hint icon */}
+          {isHint && (
+            <span className="mr-2 text-gray-500">💡</span>
+          )}
+
+          {/* Transmission text */}
+          <span className="text-sm md:text-base leading-relaxed">
+            {renderTextWithQGroups(text)}
+          </span>
+        </div>
+
+        {/* Speech bubble tail */}
+        <div
+          className={`
+            absolute top-4 w-4 h-4
+            ${colors.bg} border-2 ${colors.tail}
+            transform rotate-45
+            ${isRight
+              ? 'right-0 translate-x-1/2 border-l-0 border-b-0'
+              : 'left-0 -translate-x-1/2 border-r-0 border-t-0'
+            }
+          `}
+        />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Hint bubble - simplified wrapper for hints
+ */
+interface HintBubbleProps {
+  hint: string;
+  index: number;
+}
+
+export function HintBubble({ hint, index }: HintBubbleProps) {
+  return (
+    <div className="flex justify-center my-2">
+      <div className="bg-gray-100 border border-gray-300 rounded-lg px-4 py-2 max-w-md text-center">
+        <span className="text-gray-500 text-sm mr-2">Hint {index + 1}:</span>
+        <span className="text-gray-700 text-sm">{hint}</span>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Explanation bubble - for educational notes
+ */
+interface ExplanationBubbleProps {
+  explanation: string;
+}
+
+export function ExplanationBubble({ explanation }: ExplanationBubbleProps) {
+  return (
+    <div className="flex justify-center my-3">
+      <div className="bg-amber-50 border border-amber-200 rounded-lg px-4 py-3 max-w-lg">
+        <div className="flex items-start gap-2">
+          <span className="text-xl">📖</span>
+          <div>
+            <div className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-1">
+              Learn
+            </div>
+            <p className="text-sm text-amber-900">{explanation}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,44 @@
+/**
+ * Scenarios Index
+ *
+ * Central export point for all scenarios.
+ * Add new scenarios here to make them available in the app.
+ */
+
+import type { Scenario } from '../../types';
+import { casualQsoScenario } from './casual-qso';
+import { potaQsoScenario } from './pota-qso';
+import { sotaQsoScenario } from './sota-qso';
+import { contestQsoScenario } from './contest-qso';
+
+// All available scenarios
+export const ALL_SCENARIOS: Scenario[] = [
+  casualQsoScenario,
+  potaQsoScenario,
+  sotaQsoScenario,
+  contestQsoScenario,
+];
+
+// Export individual scenarios for direct import if needed
+export { casualQsoScenario, potaQsoScenario, sotaQsoScenario, contestQsoScenario };
+
+/**
+ * Get a scenario by ID
+ */
+export function getScenarioById(id: string): Scenario | undefined {
+  return ALL_SCENARIOS.find((s) => s.id === id);
+}
+
+/**
+ * Get scenarios by category
+ */
+export function getScenariosByCategory(category: string): Scenario[] {
+  return ALL_SCENARIOS.filter((s) => s.category === category);
+}
+
+/**
+ * Get scenarios sorted by difficulty
+ */
+export function getScenariosByDifficulty(): Scenario[] {
+  return [...ALL_SCENARIOS].sort((a, b) => a.difficulty - b.difficulty);
+}

@@ -1,0 +1,249 @@
+/**
+ * QSOScene Component
+ *
+ * The main scene component that displays:
+ * - Two operators (avatars)
+ * - Speech bubbles between them
+ * - Input controls for guided/free modes
+ * - Control bar for playback
+ */
+
+import { useMemo } from 'react';
+import type { ScenarioState, ScenarioStep, OperatorConfig } from '../types';
+import { OperatorAvatar } from './OperatorAvatar';
+import { SpeechBubble, HintBubble, ExplanationBubble } from './SpeechBubble';
+import { ResponseSelector } from './ResponseSelector';
+import { FreeInput } from './FreeInput';
+import { ControlBar } from './ControlBar';
+
+interface QSOSceneProps {
+  state: ScenarioState;
+  currentStep: ScenarioStep | null;
+  visibleHints: string[];
+  onAdvance: () => void;
+  onTogglePlay: () => void;
+  onRequestHint: () => void;
+  onGuidedResponse: (optionId: string) => { feedback: string; isCorrect: boolean };
+  onFreeResponse: (input: string) => {
+    errors: string[];
+    warnings: string[];
+    suggestions: string[];
+    isValid: boolean;
+  };
+  interpolate: (text: string) => string;
+  onQGroupClick?: (code: string) => void;
+}
+
+export function QSOScene({
+  state,
+  currentStep,
+  visibleHints,
+  onAdvance,
+  onTogglePlay,
+  onRequestHint,
+  onGuidedResponse,
+  onFreeResponse,
+  interpolate,
+  onQGroupClick,
+}: QSOSceneProps) {
+  const { scenario, mode, completedSteps, isComplete, awaitingInput, hintIndex } = state;
+
+  // Configure operators based on scenario
+  const userOperator: OperatorConfig = useMemo(() => ({
+    name: state.userName,
+    callsign: state.userCallsign,
+    variant: 'user',
+    state: currentStep?.speaker === 'user' && !isComplete ? 'transmitting' : 'listening',
+  }), [state.userName, state.userCallsign, currentStep, isComplete]);
+
+  const otherOperator: OperatorConfig = useMemo(() => ({
+    name: scenario?.otherName || 'OM',
+    callsign: scenario?.otherCallsign || 'W1XXX',
+    variant: scenario?.category === 'pota'
+      ? 'pota'
+      : scenario?.category === 'sota'
+        ? 'sota'
+        : scenario?.category === 'contest'
+          ? 'contest'
+          : 'dx',
+    state: currentStep?.speaker === 'other' && !isComplete ? 'transmitting' : 'listening',
+  }), [scenario, currentStep, isComplete]);
+
+  // Check if current step has hints available
+  const hasMoreHints = currentStep?.hints
+    ? hintIndex < currentStep.hints.length
+    : false;
+
+  return (
+    <div className="flex flex-col h-full">
+      {/* Scene header - scenario info */}
+      {scenario && (
+        <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-3">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="font-bold">{scenario.title}</h2>
+              <p className="text-blue-100 text-sm">
+                {scenario.category === 'pota' && scenario.reference && (
+                  <span className="mr-2">📍 {scenario.reference}</span>
+                )}
+                {scenario.category === 'sota' && scenario.reference && (
+                  <span className="mr-2">🏔️ {scenario.reference}</span>
+                )}
+                {scenario.otherQth && scenario.otherQth}
+              </p>
+            </div>
+            <div className="text-right text-sm">
+              <div className="text-blue-100">Working:</div>
+              <div className="font-mono font-bold">{scenario.otherCallsign}</div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Main conversation area */}
+      <div className="flex-1 overflow-auto bg-gradient-to-b from-gray-50 to-white">
+        {/* Operators */}
+        <div className="sticky top-0 bg-white/90 backdrop-blur border-b border-gray-100 z-10">
+          <div className="flex items-center justify-between px-4 md:px-8 py-4">
+            <OperatorAvatar config={otherOperator} side="left" />
+
+            {/* Center indicator */}
+            <div className="flex flex-col items-center">
+              <div className="text-3xl">📻</div>
+              <div className="text-xs text-gray-500 mt-1">
+                {state.isPlaying ? 'On Air' : 'Standby'}
+              </div>
+            </div>
+
+            <OperatorAvatar config={userOperator} side="right" />
+          </div>
+        </div>
+
+        {/* Conversation bubbles */}
+        <div className="px-4 md:px-8 py-4 space-y-4 min-h-[200px]">
+          {/* Completed steps */}
+          {completedSteps.map((completed, index) => (
+            <div key={`${completed.step.id}-${index}`}>
+              <SpeechBubble
+                text={completed.userInput || interpolate(completed.step.text)}
+                speaker={completed.step.speaker}
+                type={completed.step.type}
+                animation="none"
+                onQGroupClick={onQGroupClick}
+              />
+              {/* Show explanation after step if available and in watch mode */}
+              {mode === 'watch' && completed.step.explanation && (
+                <ExplanationBubble explanation={completed.step.explanation} />
+              )}
+            </div>
+          ))}
+
+          {/* Current step (if not completed) */}
+          {currentStep && !isComplete && (
+            <div>
+              {/* Show the current step if it's from "other" or in watch mode */}
+              {(currentStep.speaker === 'other' || mode === 'watch') && (
+                <SpeechBubble
+                  text={interpolate(currentStep.text)}
+                  speaker={currentStep.speaker}
+                  type={currentStep.type}
+                  isActive={true}
+                  animation="appear"
+                  onQGroupClick={onQGroupClick}
+                />
+              )}
+
+              {/* Show explanation in watch mode */}
+              {mode === 'watch' && currentStep.explanation && (
+                <ExplanationBubble explanation={currentStep.explanation} />
+              )}
+
+              {/* Hints */}
+              {visibleHints.map((hint, index) => (
+                <HintBubble key={index} hint={hint} index={index} />
+              ))}
+            </div>
+          )}
+
+          {/* Completion message */}
+          {isComplete && state.feedback && (
+            <div className="flex justify-center my-6">
+              <div className="bg-green-50 border-2 border-green-200 rounded-xl p-6 max-w-md text-center">
+                <div className="text-4xl mb-3">🎉</div>
+                <h3 className="text-xl font-bold text-green-800 mb-2">
+                  QSO Complete!
+                </h3>
+                <p className="text-green-700 mb-4">{state.feedback.message}</p>
+
+                {/* Score display */}
+                <div className="flex justify-center gap-8 mb-4">
+                  <div>
+                    <div className="text-3xl font-bold text-green-600">
+                      {state.feedback.score}%
+                    </div>
+                    <div className="text-xs text-green-600">Score</div>
+                  </div>
+                  <div>
+                    <div className="text-3xl font-bold text-green-600">
+                      {state.feedback.correctResponses}/{state.feedback.totalResponses}
+                    </div>
+                    <div className="text-xs text-green-600">Correct</div>
+                  </div>
+                </div>
+
+                {/* Q-groups learned */}
+                {state.feedback.qGroupsUsed.length > 0 && (
+                  <div className="text-sm text-green-700 mb-3">
+                    <span className="font-medium">Q-codes practiced: </span>
+                    {state.feedback.qGroupsUsed.join(', ')}
+                  </div>
+                )}
+
+                {/* Suggestions */}
+                {state.feedback.suggestions.length > 0 && (
+                  <div className="text-sm text-gray-600 bg-white rounded-lg p-3">
+                    {state.feedback.suggestions.map((suggestion, i) => (
+                      <p key={i} className="mb-1 last:mb-0">💡 {suggestion}</p>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* User input area (guided/free modes) */}
+        {!isComplete && awaitingInput && currentStep?.speaker === 'user' && (
+          <div className="px-4 md:px-8 py-4 bg-gray-50 border-t border-gray-200">
+            {mode === 'guided' && currentStep.options && (
+              <ResponseSelector
+                options={currentStep.options}
+                onSelect={onGuidedResponse}
+                interpolate={interpolate}
+              />
+            )}
+
+            {mode === 'free' && (
+              <FreeInput
+                onSubmit={onFreeResponse}
+                placeholder={`Respond as ${state.userCallsign}...`}
+              />
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Control bar */}
+      <ControlBar
+        mode={mode}
+        isPlaying={state.isPlaying}
+        canShowHint={awaitingInput && !!currentStep?.hints?.length}
+        hasMoreHints={hasMoreHints}
+        isComplete={isComplete}
+        onTogglePlay={onTogglePlay}
+        onAdvance={onAdvance}
+        onRequestHint={onRequestHint}
+      />
+    </div>
+  );
+}
