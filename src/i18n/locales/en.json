@@ -27,7 +27,23 @@
     "qCodes": "Q-codes",
     "qCodesCount": "{{count}} Q-codes",
     "whatYouWillLearn": "What you'll learn:",
-    "working": "Working:"
+    "working": "Working:",
+    "casualQso": {
+      "title": "Your First Casual QSO",
+      "description": "Learn the basics of a typical amateur radio conversation. You'll answer a CQ call and have a friendly exchange with another ham."
+    },
+    "potaQso": {
+      "title": "POTA - Parks on the Air",
+      "description": "Learn how to contact a POTA activator. These QSOs are quicker than casual ones - the activator is trying to work many stations from a park."
+    },
+    "sotaQso": {
+      "title": "SOTA - Summits on the Air",
+      "description": "Contact a SOTA activator on a mountain summit. These operators often run low power with limited battery, so QSOs are quick and efficient."
+    },
+    "contestQso": {
+      "title": "Contest QSO",
+      "description": "Experience the fast pace of amateur radio contesting. Exchanges are brief and standardized - every second counts when you're trying to make hundreds of contacts!"
+    }
   },
 
   "categories": {
@@ -258,25 +274,6 @@
       "statement": "I have nothing for you",
       "explanation": "QRU means \"I have nothing for you.\" Often used at the end of a contact or to indicate no traffic.",
       "examples": ["QRU, 73", "QRU? (do you have anything else?)"]
-    }
-  },
-
-  "scenarios": {
-    "casualQso": {
-      "title": "Your First Casual QSO",
-      "description": "Learn the basics of a typical amateur radio conversation. You'll answer a CQ call and have a friendly exchange with another ham."
-    },
-    "potaQso": {
-      "title": "POTA - Parks on the Air",
-      "description": "Learn how to contact a POTA activator. These QSOs are quicker than casual ones - the activator is trying to work many stations from a park."
-    },
-    "sotaQso": {
-      "title": "SOTA - Summits on the Air",
-      "description": "Contact a SOTA activator on a mountain summit. These operators often run low power with limited battery, so QSOs are quick and efficient."
-    },
-    "contestQso": {
-      "title": "Contest QSO",
-      "description": "Experience the fast pace of amateur radio contesting. Exchanges are brief and standardized - every second counts when you're trying to make hundreds of contacts!"
     }
   },
 
