@@ -3,9 +3,11 @@
  *
  * Text input for free mode responses.
  * Shows validation feedback and suggestions.
+ * All text is localized.
  */
 
 import { useState, useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface FreeInputProps {
   onSubmit: (input: string) => {
@@ -20,9 +22,10 @@ interface FreeInputProps {
 
 export function FreeInput({
   onSubmit,
-  placeholder = 'Type your transmission...',
+  placeholder,
   disabled = false,
 }: FreeInputProps) {
+  const { t } = useTranslation();
   const [input, setInput] = useState('');
   const [feedback, setFeedback] = useState<{
     errors: string[];
@@ -77,7 +80,7 @@ export function FreeInput({
   return (
     <div className="space-y-3 py-4">
       <div className="text-center text-sm text-gray-600 mb-2">
-        Type your transmission:
+        {t('scene.typeTransmission')}
       </div>
 
       {/* Input area */}
@@ -87,7 +90,7 @@ export function FreeInput({
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder={placeholder}
+          placeholder={placeholder || t('scene.transmissionPlaceholder')}
           disabled={disabled}
           rows={2}
           className={`
@@ -102,7 +105,7 @@ export function FreeInput({
 
         {/* Character indicator */}
         <div className="absolute bottom-2 right-2 text-xs text-gray-400">
-          {input.length} chars
+          {input.length} {t('scene.chars')}
         </div>
       </div>
 
@@ -122,7 +125,7 @@ export function FreeInput({
           `}
         >
           <TransmitIcon />
-          Transmit
+          {t('controls.transmit')}
         </button>
       </div>
 
@@ -166,7 +169,7 @@ export function FreeInput({
 
       {/* Quick tips */}
       <div className="text-xs text-gray-500 text-center">
-        Press <kbd className="px-1.5 py-0.5 bg-gray-100 rounded">Enter</kbd> to transmit
+        {t('scene.pressEnter')}
       </div>
     </div>
   );

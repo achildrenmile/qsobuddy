@@ -3,9 +3,11 @@
  *
  * Displays an explanation popup for Q-groups.
  * Can be triggered by click or hover.
+ * All text is localized.
  */
 
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { QGroupDefinition } from '../types';
 import { getQGroup } from '../data/q-groups';
 
@@ -40,7 +42,7 @@ export function QGroupTooltip({ code, children, onLearn }: QGroupTooltipProps) {
 
       {isOpen && (
         <div className="absolute z-50 bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 md:w-80">
-          <QGroupPopup definition={definition} />
+          <QGroupPopup definition={definition} code={code} />
         </div>
       )}
     </span>
@@ -49,15 +51,24 @@ export function QGroupTooltip({ code, children, onLearn }: QGroupTooltipProps) {
 
 interface QGroupPopupProps {
   definition: QGroupDefinition;
+  code: string;
 }
 
-export function QGroupPopup({ definition }: QGroupPopupProps) {
+export function QGroupPopup({ definition, code }: QGroupPopupProps) {
+  const { t } = useTranslation();
+
+  // Try to get localized content, fall back to definition
+  const question = t(`qGroups.${code}.question`, { defaultValue: definition.question });
+  const statement = t(`qGroups.${code}.statement`, { defaultValue: definition.statement });
+  const explanation = t(`qGroups.${code}.explanation`, { defaultValue: definition.explanation });
+  const examples = t(`qGroups.${code}.examples`, { returnObjects: true, defaultValue: definition.examples }) as string[];
+
   return (
     <div className="bg-white rounded-lg shadow-xl border border-gray-200 p-4 text-left">
       {/* Header */}
       <div className="flex items-center gap-2 mb-2">
         <span className="font-mono font-bold text-lg text-blue-600">
-          {definition.code}
+          {code}
         </span>
         <span
           className={`text-xs px-2 py-0.5 rounded-full ${
@@ -68,38 +79,38 @@ export function QGroupPopup({ definition }: QGroupPopupProps) {
                 : 'bg-gray-100 text-gray-700'
           }`}
         >
-          {definition.frequency}
+          {t(`qGroups.${definition.frequency}`)}
         </span>
       </div>
 
       {/* Question form */}
       <div className="mb-2">
         <div className="text-xs text-gray-500 uppercase tracking-wide">
-          As a question
+          {t('qGroups.asQuestion')}
         </div>
-        <div className="text-sm text-gray-800">{definition.question}</div>
+        <div className="text-sm text-gray-800">{question}</div>
       </div>
 
       {/* Statement form */}
       <div className="mb-3">
         <div className="text-xs text-gray-500 uppercase tracking-wide">
-          As a statement
+          {t('qGroups.asStatement')}
         </div>
-        <div className="text-sm text-gray-800">{definition.statement}</div>
+        <div className="text-sm text-gray-800">{statement}</div>
       </div>
 
       {/* Explanation */}
       <div className="text-sm text-gray-600 bg-gray-50 rounded p-2 mb-2">
-        {definition.explanation}
+        {explanation}
       </div>
 
       {/* Examples */}
       <div>
         <div className="text-xs text-gray-500 uppercase tracking-wide mb-1">
-          Examples
+          {t('qGroups.examples')}
         </div>
         <ul className="text-xs text-gray-600 space-y-1">
-          {definition.examples.slice(0, 2).map((ex, i) => (
+          {(Array.isArray(examples) ? examples : definition.examples).slice(0, 2).map((ex, i) => (
             <li key={i} className="italic">
               "{ex}"
             </li>

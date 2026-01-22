@@ -2,8 +2,10 @@
  * ModeSelector Component
  *
  * Allows user to select between Watch, Guided, and Free modes.
+ * All text is localized.
  */
 
+import { useTranslation } from 'react-i18next';
 import type { Mode } from '../types';
 
 interface ModeSelectorProps {
@@ -17,31 +19,18 @@ export function ModeSelector({
   onSelectMode,
   disabled = false,
 }: ModeSelectorProps) {
-  const modes: { id: Mode; label: string; description: string; icon: string }[] = [
-    {
-      id: 'watch',
-      label: 'Watch',
-      description: 'Observe a complete QSO step by step',
-      icon: '👁️',
-    },
-    {
-      id: 'guided',
-      label: 'Guided',
-      description: 'Choose from suggested responses',
-      icon: '🎯',
-    },
-    {
-      id: 'free',
-      label: 'Free',
-      description: 'Type your own responses',
-      icon: '✍️',
-    },
+  const { t } = useTranslation();
+
+  const modes: { id: Mode; icon: string }[] = [
+    { id: 'watch', icon: '👁️' },
+    { id: 'guided', icon: '🎯' },
+    { id: 'free', icon: '✍️' },
   ];
 
   return (
     <div className="space-y-3">
       <div className="text-center text-sm text-gray-600">
-        Select your practice mode:
+        {t('modes.select')}
       </div>
 
       <div className="flex flex-wrap justify-center gap-2 md:gap-4">
@@ -70,10 +59,10 @@ export function ModeSelector({
                   isActive ? 'text-green-700' : 'text-gray-700'
                 }`}
               >
-                {mode.label}
+                {t(`modes.${mode.id}.name`)}
               </span>
               <span className="text-xs text-gray-500 text-center mt-1 hidden md:block">
-                {mode.description}
+                {t(`modes.${mode.id}.description`)}
               </span>
             </button>
           );
@@ -82,7 +71,7 @@ export function ModeSelector({
 
       {/* Mode description for mobile */}
       <div className="text-center text-xs text-gray-500 md:hidden">
-        {modes.find((m) => m.id === currentMode)?.description}
+        {t(`modes.${currentMode}.description`)}
       </div>
     </div>
   );

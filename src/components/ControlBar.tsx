@@ -3,8 +3,10 @@
  *
  * Play/Pause controls and hint button.
  * Used in watch mode for playback control.
+ * All text is localized.
  */
 
+import { useTranslation } from 'react-i18next';
 import type { Mode } from '../types';
 
 interface ControlBarProps {
@@ -28,6 +30,8 @@ export function ControlBar({
   onRequestHint,
   onAdvance,
 }: ControlBarProps) {
+  const { t } = useTranslation();
+
   return (
     <div className="flex items-center justify-center gap-4 py-4 px-6 bg-gray-100 border-t border-gray-200">
       {/* Watch mode controls */}
@@ -48,12 +52,12 @@ export function ControlBar({
             {isPlaying ? (
               <>
                 <PauseIcon />
-                Pause
+                {t('controls.pause')}
               </>
             ) : (
               <>
                 <PlayIcon />
-                Play
+                {t('controls.play')}
               </>
             )}
           </button>
@@ -66,7 +70,7 @@ export function ControlBar({
                 bg-gray-200 hover:bg-gray-300 text-gray-700 transition-colors"
             >
               <StepIcon />
-              Next
+              {t('controls.next')}
             </button>
           )}
         </>
@@ -87,14 +91,14 @@ export function ControlBar({
           `}
         >
           <HintIcon />
-          {hasMoreHints ? 'Show Hint' : 'No More Hints'}
+          {hasMoreHints ? t('controls.showHint') : t('controls.noMoreHints')}
         </button>
       )}
 
       {/* Mode indicator */}
       <div className="ml-auto flex items-center gap-2 text-sm text-gray-600">
         <ModeIcon mode={mode} />
-        <span className="capitalize">{mode} Mode</span>
+        <span>{t(`modes.${mode}.name`)}</span>
       </div>
     </div>
   );

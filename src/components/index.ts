@@ -14,3 +14,4 @@ export { ResponseSelector } from './ResponseSelector';
 export { FreeInput } from './FreeInput';
 export { ScenarioSelector } from './ScenarioSelector';
 export { ModeSelector } from './ModeSelector';
+export { LanguageSelector } from './LanguageSelector';

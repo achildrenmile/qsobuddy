@@ -1,0 +1,317 @@
+{
+  "app": {
+    "title": "QSO Buddy",
+    "subtitle": "Lerne Amateurfunk-QSOs",
+    "description": "Lerne Amateurfunk-Gespräche (QSOs) durch interaktive, comic-artige Szenarien. Perfekt für neue Funkamateure oder erfahrene Operatoren, die POTA, SOTA oder Contest-Betrieb üben möchten."
+  },
+
+  "welcome": {
+    "title": "Willkommen bei QSO Buddy! 👋",
+    "description": "Lerne Amateurfunk-Gespräche (QSOs) durch interaktive, comic-artige Szenarien. Perfekt für neue Funkamateure oder erfahrene Operatoren, die POTA, SOTA oder Contest-Betrieb üben möchten."
+  },
+
+  "nav": {
+    "home": "Startseite",
+    "scenarios": "Szenarien",
+    "progress": "Fortschritt"
+  },
+
+  "scenarios": {
+    "choose": "Wähle ein Szenario",
+    "selectType": "Wähle einen QSO-Typ zum Üben",
+    "difficulty": "Schwierigkeit",
+    "duration": "Dauer",
+    "minutes": "Min.",
+    "objectives": "Lernziele",
+    "objectivesCount": "{{count}} Lernziele",
+    "qCodes": "Q-Gruppen",
+    "qCodesCount": "{{count}} Q-Gruppen",
+    "whatYouWillLearn": "Was du lernen wirst:",
+    "working": "Arbeitest mit:"
+  },
+
+  "categories": {
+    "casual": "Alltags-QSOs",
+    "pota": "Parks on the Air",
+    "sota": "Summits on the Air",
+    "contest": "Contest-Betrieb"
+  },
+
+  "modes": {
+    "select": "Wähle deinen Übungsmodus:",
+    "watch": {
+      "name": "Beobachten",
+      "description": "Beobachte ein komplettes QSO Schritt für Schritt"
+    },
+    "guided": {
+      "name": "Geführt",
+      "description": "Wähle aus vorgeschlagenen Antworten"
+    },
+    "free": {
+      "name": "Frei",
+      "description": "Tippe deine eigenen Antworten"
+    }
+  },
+
+  "controls": {
+    "play": "Abspielen",
+    "pause": "Pause",
+    "next": "Weiter",
+    "showHint": "Hinweis zeigen",
+    "noMoreHints": "Keine weiteren Hinweise",
+    "startPractice": "Übung starten →",
+    "tryAgain": "Nochmal versuchen",
+    "chooseAnother": "Anderes Szenario wählen",
+    "transmit": "Senden"
+  },
+
+  "station": {
+    "title": "Deine Station",
+    "callsign": "Dein Rufzeichen",
+    "callsignPlaceholder": "DL1ABC",
+    "name": "Dein Name",
+    "namePlaceholder": "Max"
+  },
+
+  "progress": {
+    "qCodesLearned": "Gelernte Q-Gruppen:",
+    "score": "Punkte",
+    "correct": "Richtig"
+  },
+
+  "scene": {
+    "onAir": "Auf Sendung",
+    "standby": "Bereitschaft",
+    "chooseResponse": "Wähle deine Antwort:",
+    "typeTransmission": "Tippe deine Sendung:",
+    "transmissionPlaceholder": "Tippe deine Sendung...",
+    "respondAs": "Antworte als {{callsign}}...",
+    "chars": "Zeichen",
+    "pressEnter": "Drücke Enter zum Senden"
+  },
+
+  "completion": {
+    "title": "QSO abgeschlossen!",
+    "score": "Punkte",
+    "correct": "Richtig",
+    "qCodesPracticed": "Geübte Q-Gruppen:"
+  },
+
+  "feedback": {
+    "excellent": "Ausgezeichnet! Du hast das QSO wie ein Profi gemeistert.",
+    "good": "Gut gemacht! Du hast das QSO erfolgreich abgeschlossen.",
+    "okay": "Guter Versuch! Noch ein paar Übungsdurchläufe werden helfen.",
+    "needsPractice": "QSOs erfordern Übung. Versuche den geführten Modus, um den Ablauf zu lernen.",
+    "tryGuidedMode": "Versuche dieses Szenario nochmal im geführten Modus",
+    "reviewHints": "Guter Fortschritt! Schau dir die Hinweise für schwierige Schritte an",
+    "qGroupsProgress": "Du hast {{learned}} von {{total}} Q-Gruppen in diesem Szenario gelernt"
+  },
+
+  "validation": {
+    "includeCallsign": "Gib das Rufzeichen der Station an, die du rufst",
+    "startWithCallsign": "Beginne mit deren Rufzeichen: {{callsign}}",
+    "useThisIs": "Verwende \"hier ist\" vor deinem Rufzeichen",
+    "sayThisIs": "Sage \"hier ist\" gefolgt von deinem Rufzeichen",
+    "includeSignalReport": "Gib einen Signalrapport an",
+    "giveSignalReport": "Gib ihnen einen Signalrapport wie \"5 und 9\"",
+    "include73": "Füge 73 (beste Grüße) beim Abschied hinzu",
+    "say73": "Sage \"73\" um ihnen alles Gute zu wünschen",
+    "giveReport59": "Contest-Signalrapporte sind immer 59"
+  },
+
+  "hints": {
+    "prefix": "Hinweis {{number}}:",
+    "learn": "Lernen",
+    "cqExplanation": "CQ ist ein allgemeiner Ruf an jede Station",
+    "callsignTwice": "Das Rufzeichen wird zweimal gegeben, dann phonetisch",
+    "standingBy": "\"Standing by\" bedeutet, sie hören auf Antworten",
+    "startWithTheirCall": "Beginne mit deren Rufzeichen, dann sage \"hier ist\" und dein Rufzeichen",
+    "phoneticsHelp": "Phonetische Buchstabierung hilft beim korrekten Aufnehmen",
+    "signalReport": "\"5 und 9\" ist ein Signalrapport: 5 für Lesbarkeit, 9 für Signalstärke",
+    "giveReportNameQth": "Gib ihnen einen Signalrapport (wie \"5 und 9\")",
+    "tellNameLocation": "Nenne deinen Namen und Standort",
+    "keepFriendly": "Bleib freundlich und gesprächig",
+    "casualTopics": "Alltägliche QSOs beinhalten oft Smalltalk über Wetter, Ausrüstung usw.",
+    "thankThem": "Bedanke dich für das QSO",
+    "endWithCallsign": "Beende mit deinem Rufzeichen und \"Ende\""
+  },
+
+  "quickTips": {
+    "watchMode": {
+      "title": "Beobachten-Modus",
+      "description": "Beobachte komplette QSOs Schritt für Schritt. Perfekt zum Lernen des Ablaufs."
+    },
+    "guidedMode": {
+      "title": "Geführter Modus",
+      "description": "Wähle aus vorgeschlagenen Antworten. Erhalte Feedback zu deinen Entscheidungen."
+    },
+    "freeMode": {
+      "title": "Freier Modus",
+      "description": "Tippe deine eigenen Antworten. Das System prüft deine Eingaben."
+    }
+  },
+
+  "footer": {
+    "tagline": "QSO Buddy - Lerne Amateurfunk-QSOs auf die unterhaltsame Art! 📻",
+    "clickQCode": "Klicke auf einen Q-Gruppen-Code um seine Bedeutung zu erfahren."
+  },
+
+  "qGroups": {
+    "common": "häufig",
+    "occasional": "gelegentlich",
+    "rare": "selten",
+    "asQuestion": "Als Frage",
+    "asStatement": "Als Aussage",
+    "examples": "Beispiele",
+    "QTH": {
+      "question": "Wo ist dein Standort?",
+      "statement": "Mein Standort ist...",
+      "explanation": "QTH bezeichnet deinen Standort oder deine Stadt. Wenn jemand \"QTH?\" fragt, möchte er wissen, wo du bist.",
+      "examples": ["Mein QTH ist München", "QTH? (Frage: wo bist du?)"]
+    },
+    "QSL": {
+      "question": "Kannst du den Empfang bestätigen?",
+      "statement": "Ich bestätige den Empfang",
+      "explanation": "QSL bedeutet \"Ich bestätige\". Bezeichnet auch QSL-Karten - Postkarten zur Bestätigung eines Kontakts.",
+      "examples": ["QSL auf deinen Signalrapport", "QSL? (hast du empfangen?)", "Bitte QSL via Büro"]
+    },
+    "QRZ": {
+      "question": "Wer ruft mich?",
+      "statement": "Du wirst gerufen von...",
+      "explanation": "QRZ bedeutet \"Wer ruft?\" Wird verwendet, wenn man jemanden hört, aber das Rufzeichen verpasst hat.",
+      "examples": ["QRZ? (wer hat gerufen?)", "QRZ die rufende Station"]
+    },
+    "QSO": {
+      "question": "Kannst du mit ... direkt kommunizieren?",
+      "statement": "Ich kann direkt kommunizieren mit...",
+      "explanation": "QSO bezeichnet einen Kontakt oder ein Gespräch zwischen zwei Stationen.",
+      "examples": ["Danke für das QSO", "Das ist mein erstes QSO heute", "Schönes QSO, 73!"]
+    },
+    "QRM": {
+      "question": "Wirst du gestört?",
+      "statement": "Ich werde gestört",
+      "explanation": "QRM bezeichnet künstliche Störungen von anderen Stationen oder elektrischen Geräten.",
+      "examples": ["Ich habe hier etwas QRM", "QRM auf der Frequenz"]
+    },
+    "QRN": {
+      "question": "Hast du Probleme mit Atmosphärischen Störungen?",
+      "statement": "Ich habe Probleme mit atmosphärischen Störungen",
+      "explanation": "QRN bezeichnet natürliche Störungen wie Gewitter oder atmosphärisches Rauschen.",
+      "examples": ["Starkes QRN von nahem Gewitter", "QRN erschwert die Aufnahme"]
+    },
+    "QSB": {
+      "question": "Schwankt mein Signal?",
+      "statement": "Dein Signal schwankt",
+      "explanation": "QSB zeigt Signalschwankungen an - die Signalstärke variiert auf und ab.",
+      "examples": ["Du hast etwas QSB", "Aufnahme schwierig wegen QSB"]
+    },
+    "QRP": {
+      "question": "Soll ich die Leistung verringern?",
+      "statement": "Leistung verringern / Betrieb mit niedriger Leistung",
+      "explanation": "QRP bedeutet Betrieb mit niedriger Leistung, typischerweise 5 Watt oder weniger.",
+      "examples": ["Ich arbeite QRP, 5 Watt", "QRP-Station hier", "Schöner QRP-Kontakt!"]
+    },
+    "QRO": {
+      "question": "Soll ich die Leistung erhöhen?",
+      "statement": "Leistung erhöhen / Betrieb mit hoher Leistung",
+      "explanation": "QRO bedeutet Betrieb mit hoher Leistung, das Gegenteil von QRP.",
+      "examples": ["Heute QRO unterwegs, 100 Watt", "Bitte QRO wenn möglich"]
+    },
+    "QRV": {
+      "question": "Bist du bereit?",
+      "statement": "Ich bin bereit",
+      "explanation": "QRV bedeutet bereit zum Empfang oder bereit zur Kommunikation.",
+      "examples": ["QRV? (bist du bereit?)", "QRV für den Contest"]
+    },
+    "QRT": {
+      "question": "Soll ich aufhören zu senden?",
+      "statement": "Ich beende die Sendung / Gehe vom Funk",
+      "explanation": "QRT bedeutet Sendung beenden oder vom Funk gehen.",
+      "examples": ["Gehe QRT zum Abendessen", "QRT, 73!", "Zeit für QRT"]
+    },
+    "QSY": {
+      "question": "Soll ich die Frequenz wechseln?",
+      "statement": "Wechsle zu Frequenz... / Ich wechsle die Frequenz",
+      "explanation": "QSY bedeutet die Frequenz wechseln. Wird verwendet um ein Gespräch auf eine andere Frequenz zu verlegen.",
+      "examples": ["QSY auf 14.250", "Lass uns 5 rauf QSY-en", "QSY? (sollen wir wechseln?)"]
+    },
+    "QRX": {
+      "question": "Wann rufst du wieder?",
+      "statement": "Ich rufe dich wieder um... / Bitte warten",
+      "explanation": "QRX bedeutet \"bitte warten\". Wird verwendet um jemanden zu bitten zu warten.",
+      "examples": ["QRX eine Minute", "QRX ich prüfe kurz", "QRX bitte"]
+    },
+    "QRS": {
+      "question": "Soll ich langsamer geben?",
+      "statement": "Gib langsamer",
+      "explanation": "QRS ist die Bitte langsamer zu geben, oft bei CW (Morsetelegrafie) verwendet.",
+      "examples": ["QRS bitte", "QRS für bessere Aufnahme"]
+    },
+    "QRQ": {
+      "question": "Soll ich schneller geben?",
+      "statement": "Gib schneller",
+      "explanation": "QRQ ist die Bitte schneller zu geben, das Gegenteil von QRS.",
+      "examples": ["QRQ OK (du kannst schneller geben)", "QRQ auf 25 BpM"]
+    },
+    "QRU": {
+      "question": "Hast du etwas für mich?",
+      "statement": "Ich habe nichts für dich",
+      "explanation": "QRU bedeutet \"Ich habe nichts für dich.\" Oft am Ende eines Kontakts verwendet.",
+      "examples": ["QRU, 73", "QRU? (hast du noch etwas?)"]
+    }
+  },
+
+  "scenarios": {
+    "casualQso": {
+      "title": "Dein erstes Alltags-QSO",
+      "description": "Lerne die Grundlagen eines typischen Amateurfunk-Gesprächs. Du wirst einen CQ-Ruf beantworten und einen freundlichen Austausch mit einem anderen Funkamateur haben."
+    },
+    "potaQso": {
+      "title": "POTA - Parks on the Air",
+      "description": "Lerne wie du einen POTA-Aktivierer kontaktierst. Diese QSOs sind schneller als normale - der Aktivierer versucht viele Stationen aus einem Park zu arbeiten."
+    },
+    "sotaQso": {
+      "title": "SOTA - Summits on the Air",
+      "description": "Kontaktiere einen SOTA-Aktivierer auf einem Berggipfel. Diese Operatoren arbeiten oft mit niedriger Leistung bei begrenzter Batterie, daher sind QSOs schnell und effizient."
+    },
+    "contestQso": {
+      "title": "Contest-QSO",
+      "description": "Erlebe das schnelle Tempo des Amateurfunk-Contests. Austausche sind kurz und standardisiert - jede Sekunde zählt wenn du versuchst hunderte Kontakte zu machen!"
+    }
+  },
+
+  "scenarioContent": {
+    "casualQso": {
+      "objectives": [
+        "Einen CQ-Ruf korrekt beantworten",
+        "Signalrapporte geben und empfangen",
+        "Namen und Standorte (QTH) austauschen",
+        "Das QSO ordnungsgemäß mit 73 beenden"
+      ]
+    },
+    "potaQso": {
+      "objectives": [
+        "Einen POTA-CQ-Ruf erkennen",
+        "Park-Referenznummern verstehen (K-####)",
+        "Einen schnellen Signalaustausch durchführen",
+        "Wissen was \"Hunter\" und \"Aktivierer\" bedeuten"
+      ]
+    },
+    "sotaQso": {
+      "objectives": [
+        "Einen SOTA-CQ-Ruf erkennen",
+        "Das Summit-Referenzformat verstehen",
+        "Wissen was QRP bedeutet",
+        "Einen effizienten Signalaustausch durchführen"
+      ]
+    },
+    "contestQso": {
+      "objectives": [
+        "Das Contest-Austauschformat verstehen",
+        "Das schnelle Tempo von Contests lernen",
+        "Wissen was \"Exchange\" bei Contests bedeutet",
+        "Das \"TU QRZ\"-Muster üben"
+      ]
+    }
+  }
+}

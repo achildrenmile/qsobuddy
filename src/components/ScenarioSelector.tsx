@@ -3,8 +3,10 @@
  *
  * Displays available scenarios as cards for selection.
  * Shows difficulty, duration, and learning objectives.
+ * All text is localized.
  */
 
+import { useTranslation } from 'react-i18next';
 import type { Scenario, ScenarioCategory } from '../types';
 
 interface ScenarioSelectorProps {
@@ -18,22 +20,35 @@ export function ScenarioSelector({
   onSelect,
   selectedId,
 }: ScenarioSelectorProps) {
-  // Group scenarios by category
-  const categories: { id: ScenarioCategory; label: string; icon: string }[] = [
-    { id: 'casual', label: 'Casual QSOs', icon: '💬' },
-    { id: 'pota', label: 'Parks on the Air', icon: '🌲' },
-    { id: 'sota', label: 'Summits on the Air', icon: '⛰️' },
-    { id: 'contest', label: 'Contest Operating', icon: '🏆' },
+  const { t } = useTranslation();
+
+  // Category metadata with icons
+  const categories: { id: ScenarioCategory; icon: string }[] = [
+    { id: 'casual', icon: '💬' },
+    { id: 'pota', icon: '🌲' },
+    { id: 'sota', icon: '⛰️' },
+    { id: 'contest', icon: '🏆' },
   ];
+
+  // Map scenario ID to translation key
+  const getScenarioKey = (id: string): string => {
+    const keyMap: Record<string, string> = {
+      'casual-qso': 'casualQso',
+      'pota-qso': 'potaQso',
+      'sota-qso': 'sotaQso',
+      'contest-qso': 'contestQso',
+    };
+    return keyMap[id] || id;
+  };
 
   return (
     <div className="space-y-6">
       <div className="text-center">
         <h2 className="text-2xl font-bold text-gray-800 mb-2">
-          Choose a Scenario
+          {t('scenarios.choose')}
         </h2>
         <p className="text-gray-600">
-          Select a QSO type to practice
+          {t('scenarios.selectType')}
         </p>
       </div>
 
@@ -41,6 +56,7 @@ export function ScenarioSelector({
         {scenarios.map((scenario) => {
           const category = categories.find((c) => c.id === scenario.category);
           const isSelected = selectedId === scenario.id;
+          const scenarioKey = getScenarioKey(scenario.id);
 
           return (
             <button
@@ -60,10 +76,10 @@ export function ScenarioSelector({
                   <span className="text-2xl">{category?.icon}</span>
                   <div>
                     <h3 className="font-bold text-gray-800">
-                      {scenario.title}
+                      {t(`scenarios.${scenarioKey}.title`)}
                     </h3>
                     <span className="text-xs text-gray-500">
-                      {category?.label}
+                      {t(`categories.${scenario.category}`)}
                     </span>
                   </div>
                 </div>
@@ -85,23 +101,23 @@ export function ScenarioSelector({
 
               {/* Description */}
               <p className="text-sm text-gray-600 mb-3">
-                {scenario.description}
+                {t(`scenarios.${scenarioKey}.description`)}
               </p>
 
               {/* Meta info */}
               <div className="flex items-center gap-4 text-xs text-gray-500">
                 <span className="flex items-center gap-1">
                   <ClockIcon />
-                  ~{scenario.duration} min
+                  ~{scenario.duration} {t('scenarios.minutes')}
                 </span>
                 <span className="flex items-center gap-1">
                   <BookIcon />
-                  {scenario.objectives.length} objectives
+                  {t('scenarios.objectivesCount', { count: scenario.objectives.length })}
                 </span>
                 {scenario.qGroupsCovered.length > 0 && (
                   <span className="flex items-center gap-1">
                     <CodeIcon />
-                    {scenario.qGroupsCovered.length} Q-codes
+                    {t('scenarios.qCodesCount', { count: scenario.qGroupsCovered.length })}
                   </span>
                 )}
               </div>
@@ -110,10 +126,10 @@ export function ScenarioSelector({
               {isSelected && (
                 <div className="mt-3 pt-3 border-t border-gray-200">
                   <div className="text-xs font-semibold text-gray-700 mb-2">
-                    What you'll learn:
+                    {t('scenarios.whatYouWillLearn')}
                   </div>
                   <ul className="text-xs text-gray-600 space-y-1">
-                    {scenario.objectives.map((obj, i) => (
+                    {(t(`scenarioContent.${scenarioKey}.objectives`, { returnObjects: true }) as string[]).map((obj, i) => (
                       <li key={i} className="flex items-start gap-2">
                         <span className="text-green-500 mt-0.5">✓</span>
                         {obj}

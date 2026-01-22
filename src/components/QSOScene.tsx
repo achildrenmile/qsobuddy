@@ -9,6 +9,7 @@
  */
 
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ScenarioState, ScenarioStep, OperatorConfig } from '../types';
 import { OperatorAvatar } from './OperatorAvatar';
 import { SpeechBubble, HintBubble, ExplanationBubble } from './SpeechBubble';
@@ -46,6 +47,7 @@ export function QSOScene({
   interpolate,
   onQGroupClick,
 }: QSOSceneProps) {
+  const { t } = useTranslation();
   const { scenario, mode, completedSteps, isComplete, awaitingInput, hintIndex } = state;
 
   // Configure operators based on scenario
@@ -93,7 +95,7 @@ export function QSOScene({
               </p>
             </div>
             <div className="text-right text-sm">
-              <div className="text-blue-100">Working:</div>
+              <div className="text-blue-100">{t('scenarios.working')}</div>
               <div className="font-mono font-bold">{scenario.otherCallsign}</div>
             </div>
           </div>
@@ -111,7 +113,7 @@ export function QSOScene({
             <div className="flex flex-col items-center">
               <div className="text-3xl">📻</div>
               <div className="text-xs text-gray-500 mt-1">
-                {state.isPlaying ? 'On Air' : 'Standby'}
+                {state.isPlaying ? t('scene.onAir') : t('scene.standby')}
               </div>
             </div>
 
@@ -171,7 +173,7 @@ export function QSOScene({
               <div className="bg-green-50 border-2 border-green-200 rounded-xl p-6 max-w-md text-center">
                 <div className="text-4xl mb-3">🎉</div>
                 <h3 className="text-xl font-bold text-green-800 mb-2">
-                  QSO Complete!
+                  {t('completion.title')}
                 </h3>
                 <p className="text-green-700 mb-4">{state.feedback.message}</p>
 
@@ -181,20 +183,20 @@ export function QSOScene({
                     <div className="text-3xl font-bold text-green-600">
                       {state.feedback.score}%
                     </div>
-                    <div className="text-xs text-green-600">Score</div>
+                    <div className="text-xs text-green-600">{t('completion.score')}</div>
                   </div>
                   <div>
                     <div className="text-3xl font-bold text-green-600">
                       {state.feedback.correctResponses}/{state.feedback.totalResponses}
                     </div>
-                    <div className="text-xs text-green-600">Correct</div>
+                    <div className="text-xs text-green-600">{t('completion.correct')}</div>
                   </div>
                 </div>
 
                 {/* Q-groups learned */}
                 {state.feedback.qGroupsUsed.length > 0 && (
                   <div className="text-sm text-green-700 mb-3">
-                    <span className="font-medium">Q-codes practiced: </span>
+                    <span className="font-medium">{t('completion.qCodesPracticed')} </span>
                     {state.feedback.qGroupsUsed.join(', ')}
                   </div>
                 )}
@@ -226,7 +228,7 @@ export function QSOScene({
             {mode === 'free' && (
               <FreeInput
                 onSubmit={onFreeResponse}
-                placeholder={`Respond as ${state.userCallsign}...`}
+                placeholder={t('scene.respondAs', { callsign: state.userCallsign })}
               />
             )}
           </div>

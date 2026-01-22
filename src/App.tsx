@@ -3,16 +3,22 @@
  *
  * An interactive, comic-style web application that teaches
  * amateur radio operators how to conduct proper QSOs.
+ *
+ * Primary language: German (de)
+ * Secondary language: English (en)
  */
 
 import { useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useScenario } from './hooks/useScenario';
 import { useQGroupTracker } from './hooks/useQGroupTracker';
 import { QSOScene } from './components/QSOScene';
 import { ScenarioSelector } from './components/ScenarioSelector';
 import { ModeSelector } from './components/ModeSelector';
+import { LanguageSelector } from './components/LanguageSelector';
 import { ALL_SCENARIOS } from './data/scenarios';
 import type { Scenario } from './types';
+import './i18n';
 import './index.css';
 
 /**
@@ -21,6 +27,8 @@ import './index.css';
 type AppView = 'home' | 'setup' | 'practice';
 
 function App() {
+  const { t } = useTranslation();
+
   // Current view
   const [view, setView] = useState<AppView>('home');
 
@@ -86,22 +94,27 @@ function App() {
             >
               <span className="text-3xl">📻</span>
               <div>
-                <h1 className="text-xl font-bold text-gray-800">QSO Buddy</h1>
-                <p className="text-xs text-gray-500">Learn Amateur Radio QSOs</p>
+                <h1 className="text-xl font-bold text-gray-800">{t('app.title')}</h1>
+                <p className="text-xs text-gray-500">{t('app.subtitle')}</p>
               </div>
             </button>
 
-            {/* Q-group progress indicator */}
-            <div className="flex items-center gap-2 text-sm">
-              <span className="text-gray-500">Q-codes learned:</span>
-              <span className="font-bold text-blue-600">
-                {qGroupTracker.learnedQGroups.length}/{qGroupTracker.totalQGroups}
-              </span>
-              <div className="w-20 h-2 bg-gray-200 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-blue-500 transition-all duration-300"
-                  style={{ width: `${qGroupTracker.progress}%` }}
-                />
+            <div className="flex items-center gap-4">
+              {/* Language selector */}
+              <LanguageSelector compact />
+
+              {/* Q-group progress indicator */}
+              <div className="flex items-center gap-2 text-sm">
+                <span className="text-gray-500 hidden sm:inline">{t('progress.qCodesLearned')}</span>
+                <span className="font-bold text-blue-600">
+                  {qGroupTracker.learnedQGroups.length}/{qGroupTracker.totalQGroups}
+                </span>
+                <div className="w-16 sm:w-20 h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-blue-500 transition-all duration-300"
+                    style={{ width: `${qGroupTracker.progress}%` }}
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -116,12 +129,10 @@ function App() {
             {/* Welcome section */}
             <div className="text-center mb-8 py-6">
               <h2 className="text-3xl font-bold text-gray-800 mb-3">
-                Welcome to QSO Buddy! 👋
+                {t('welcome.title')}
               </h2>
               <p className="text-gray-600 max-w-xl mx-auto">
-                Learn how to conduct amateur radio conversations (QSOs) through
-                interactive, comic-style scenarios. Perfect for new hams or
-                anyone wanting to practice POTA, SOTA, or contest operating.
+                {t('welcome.description')}
               </p>
             </div>
 
@@ -146,7 +157,7 @@ function App() {
                     className="px-8 py-3 bg-green-500 hover:bg-green-600 text-white font-bold rounded-lg
                       transform hover:scale-105 transition-all duration-200 shadow-md hover:shadow-lg"
                   >
-                    Start Practice →
+                    {t('controls.startPractice')}
                   </button>
                 </div>
               </div>
@@ -154,11 +165,11 @@ function App() {
 
             {/* User settings */}
             <div className="mt-8 p-4 bg-white rounded-xl shadow-sm border border-gray-200">
-              <h3 className="font-bold text-gray-700 mb-3">Your Station</h3>
+              <h3 className="font-bold text-gray-700 mb-3">{t('station.title')}</h3>
               <div className="grid gap-4 md:grid-cols-2">
                 <div>
                   <label className="block text-sm text-gray-600 mb-1">
-                    Your Callsign
+                    {t('station.callsign')}
                   </label>
                   <input
                     type="text"
@@ -170,12 +181,12 @@ function App() {
                     }
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg
                       font-mono uppercase focus:ring-2 focus:ring-blue-400 focus:border-blue-400"
-                    placeholder="W5XXX"
+                    placeholder={t('station.callsignPlaceholder')}
                   />
                 </div>
                 <div>
                   <label className="block text-sm text-gray-600 mb-1">
-                    Your Name
+                    {t('station.name')}
                   </label>
                   <input
                     type="text"
@@ -185,7 +196,7 @@ function App() {
                     }
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg
                       focus:ring-2 focus:ring-blue-400 focus:border-blue-400"
-                    placeholder="Alex"
+                    placeholder={t('station.namePlaceholder')}
                   />
                 </div>
               </div>
@@ -195,18 +206,18 @@ function App() {
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               <QuickTip
                 icon="👁️"
-                title="Watch Mode"
-                description="Observe complete QSOs step-by-step. Great for learning the flow."
+                title={t('quickTips.watchMode.title')}
+                description={t('quickTips.watchMode.description')}
               />
               <QuickTip
                 icon="🎯"
-                title="Guided Mode"
-                description="Choose from suggested responses. Get feedback on your choices."
+                title={t('quickTips.guidedMode.title')}
+                description={t('quickTips.guidedMode.description')}
               />
               <QuickTip
                 icon="✍️"
-                title="Free Mode"
-                description="Type your own responses. The system validates your input."
+                title={t('quickTips.freeMode.title')}
+                description={t('quickTips.freeMode.description')}
               />
             </div>
           </div>
@@ -236,14 +247,14 @@ function App() {
                   className="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-lg
                     transition-colors"
                 >
-                  Try Again
+                  {t('controls.tryAgain')}
                 </button>
                 <button
                   onClick={handleBackToHome}
                   className="px-6 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium rounded-lg
                     transition-colors"
                 >
-                  Choose Another Scenario
+                  {t('controls.chooseAnother')}
                 </button>
               </div>
             )}
@@ -254,11 +265,9 @@ function App() {
       {/* Footer */}
       {view === 'home' && (
         <footer className="max-w-4xl mx-auto px-4 py-8 text-center text-sm text-gray-500">
-          <p>
-            QSO Buddy - Learn amateur radio QSOs the fun way! 📻
-          </p>
+          <p>{t('footer.tagline')}</p>
           <p className="mt-1">
-            Click on any <span className="text-blue-600 font-mono">Q-code</span> to learn what it means.
+            {t('footer.clickQCode')}
           </p>
         </footer>
       )}

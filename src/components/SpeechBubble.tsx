@@ -9,6 +9,7 @@
  * - Hints/explanations: gray
  */
 
+import { useTranslation } from 'react-i18next';
 import type { TransmissionType, Speaker } from '../types';
 import { QGroupTooltip } from './QGroupTooltip';
 import { findQGroupsInText } from '../data/q-groups';
@@ -165,10 +166,12 @@ interface HintBubbleProps {
 }
 
 export function HintBubble({ hint, index }: HintBubbleProps) {
+  const { t } = useTranslation();
+
   return (
     <div className="flex justify-center my-2">
       <div className="bg-gray-100 border border-gray-300 rounded-lg px-4 py-2 max-w-md text-center">
-        <span className="text-gray-500 text-sm mr-2">Hint {index + 1}:</span>
+        <span className="text-gray-500 text-sm mr-2">{t('hints.prefix', { number: index + 1 })}</span>
         <span className="text-gray-700 text-sm">{hint}</span>
       </div>
     </div>
@@ -183,6 +186,8 @@ interface ExplanationBubbleProps {
 }
 
 export function ExplanationBubble({ explanation }: ExplanationBubbleProps) {
+  const { t } = useTranslation();
+
   return (
     <div className="flex justify-center my-3">
       <div className="bg-amber-50 border border-amber-200 rounded-lg px-4 py-3 max-w-lg">
@@ -190,7 +195,7 @@ export function ExplanationBubble({ explanation }: ExplanationBubbleProps) {
           <span className="text-xl">📖</span>
           <div>
             <div className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-1">
-              Learn
+              {t('hints.learn')}
             </div>
             <p className="text-sm text-amber-900">{explanation}</p>
           </div>

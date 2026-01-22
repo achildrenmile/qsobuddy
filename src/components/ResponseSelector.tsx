@@ -3,9 +3,11 @@
  *
  * For guided mode: displays response options as clickable cards.
  * Shows feedback after selection.
+ * All text is localized.
  */
 
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ResponseOption } from '../types';
 
 interface ResponseSelectorProps {
@@ -21,6 +23,7 @@ export function ResponseSelector({
   interpolate,
   disabled = false,
 }: ResponseSelectorProps) {
+  const { t } = useTranslation();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
@@ -44,7 +47,7 @@ export function ResponseSelector({
   return (
     <div className="space-y-3 py-4">
       <div className="text-center text-sm text-gray-600 mb-2">
-        Choose your response:
+        {t('scene.chooseResponse')}
       </div>
 
       <div className="grid gap-2 md:gap-3">
