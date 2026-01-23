@@ -250,9 +250,10 @@ export function QSOScene({
       <ControlBar
         mode={mode}
         isPlaying={state.isPlaying}
-        canShowHint={awaitingInput && !!currentStep?.hints?.length}
+        canShowHint={!!currentStep?.hints?.length}
         hasMoreHints={hasMoreHints}
         isComplete={isComplete}
+        awaitingInput={awaitingInput}
         onTogglePlay={onTogglePlay}
         onAdvance={onAdvance}
         onRequestHint={onRequestHint}

@@ -135,7 +135,8 @@
     "startPractice": "Übung starten →",
     "tryAgain": "Nochmal versuchen",
     "chooseAnother": "Anderes Szenario wählen",
-    "transmit": "Senden"
+    "transmit": "Senden",
+    "continue": "Weiter"
   },
   "station": {
     "title": "Deine Station",

@@ -15,6 +15,7 @@ interface ControlBarProps {
   canShowHint: boolean;
   hasMoreHints: boolean;
   isComplete: boolean;
+  awaitingInput: boolean;
   onTogglePlay: () => void;
   onRequestHint: () => void;
   onAdvance: () => void;
@@ -26,6 +27,7 @@ export function ControlBar({
   canShowHint,
   hasMoreHints,
   isComplete,
+  awaitingInput,
   onTogglePlay,
   onRequestHint,
   onAdvance,
@@ -77,22 +79,39 @@ export function ControlBar({
       )}
 
       {/* Guided/Free mode controls */}
-      {mode !== 'watch' && !isComplete && canShowHint && (
-        <button
-          onClick={onRequestHint}
-          disabled={!hasMoreHints}
-          className={`
-            flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg font-medium
-            transition-colors min-h-[44px]
-            ${hasMoreHints
-              ? 'bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white'
-              : 'bg-gray-300 dark:bg-slate-700 text-gray-500 dark:text-slate-500 cursor-not-allowed'
-            }
-          `}
-        >
-          <HintIcon />
-          <span className="hidden sm:inline">{hasMoreHints ? t('controls.showHint') : t('controls.noMoreHints')}</span>
-        </button>
+      {mode !== 'watch' && !isComplete && (
+        <>
+          {/* Continue button when not waiting for user input */}
+          {!awaitingInput && (
+            <button
+              onClick={onAdvance}
+              className="flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg font-medium
+                bg-green-500 hover:bg-green-600 active:bg-green-700 text-white transition-colors min-h-[44px]"
+            >
+              <StepIcon />
+              <span className="hidden xs:inline">{t('controls.continue')}</span>
+            </button>
+          )}
+
+          {/* Hint button when waiting for user input */}
+          {awaitingInput && canShowHint && (
+            <button
+              onClick={onRequestHint}
+              disabled={!hasMoreHints}
+              className={`
+                flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg font-medium
+                transition-colors min-h-[44px]
+                ${hasMoreHints
+                  ? 'bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white'
+                  : 'bg-gray-300 dark:bg-slate-700 text-gray-500 dark:text-slate-500 cursor-not-allowed'
+                }
+              `}
+            >
+              <HintIcon />
+              <span className="hidden sm:inline">{hasMoreHints ? t('controls.showHint') : t('controls.noMoreHints')}</span>
+            </button>
+          )}
+        </>
       )}
 
       {/* Mode indicator - hidden on very small screens */}

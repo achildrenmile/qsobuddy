@@ -46,13 +46,17 @@ export function loadScenario(
   state: ScenarioState,
   scenario: Scenario
 ): ScenarioState {
+  // Check if the first step is a user step
+  const firstStep = scenario.steps.find((s) => s.id === scenario.startStep);
+  const awaitingInput = state.mode !== 'watch' && firstStep?.speaker === 'user';
+
   return {
     ...state,
     scenario,
     currentStepId: scenario.startStep,
     completedSteps: [],
     isPlaying: false,
-    awaitingInput: false,
+    awaitingInput,
     hintIndex: 0,
     isComplete: false,
     feedback: undefined,
@@ -388,12 +392,16 @@ export function updateUserSettings(
 export function resetScenario(state: ScenarioState): ScenarioState {
   if (!state.scenario) return state;
 
+  // Check if the first step is a user step
+  const firstStep = state.scenario.steps.find((s) => s.id === state.scenario!.startStep);
+  const awaitingInput = state.mode !== 'watch' && firstStep?.speaker === 'user';
+
   return {
     ...state,
     currentStepId: state.scenario.startStep,
     completedSteps: [],
     isPlaying: false,
-    awaitingInput: false,
+    awaitingInput,
     hintIndex: 0,
     isComplete: false,
     feedback: undefined,

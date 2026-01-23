@@ -135,7 +135,8 @@
     "startPractice": "Start Practice →",
     "tryAgain": "Try Again",
     "chooseAnother": "Choose Another Scenario",
-    "transmit": "Transmit"
+    "transmit": "Transmit",
+    "continue": "Continue"
   },
   "station": {
     "title": "Your Station",
