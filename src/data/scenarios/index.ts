@@ -18,6 +18,7 @@ import { emergencyBreakinQsoScenario } from './emergency-breakin-qso';
 import { maydayQsoScenario } from './mayday-qso';
 import { silentEmergencyQsoScenario } from './silent-emergency-qso';
 import { ssbCallingQsoScenario } from './ssb-calling-qso';
+import { roundtableQsoScenario } from './roundtable-qso';
 
 // All available scenarios
 export const ALL_SCENARIOS: Scenario[] = [
@@ -33,10 +34,11 @@ export const ALL_SCENARIOS: Scenario[] = [
   maydayQsoScenario,
   silentEmergencyQsoScenario,
   ssbCallingQsoScenario,
+  roundtableQsoScenario,
 ];
 
 // Export individual scenarios for direct import if needed
-export { casualQsoScenario, potaQsoScenario, sotaQsoScenario, contestQsoScenario, repeaterQsoScenario, satelliteQsoScenario, weakSignalQsoScenario, pirateStationQsoScenario, emergencyBreakinQsoScenario, maydayQsoScenario, silentEmergencyQsoScenario, ssbCallingQsoScenario };
+export { casualQsoScenario, potaQsoScenario, sotaQsoScenario, contestQsoScenario, repeaterQsoScenario, satelliteQsoScenario, weakSignalQsoScenario, pirateStationQsoScenario, emergencyBreakinQsoScenario, maydayQsoScenario, silentEmergencyQsoScenario, ssbCallingQsoScenario, roundtableQsoScenario };
 
 /**
  * Get a scenario by ID

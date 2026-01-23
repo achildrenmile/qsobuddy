@@ -75,6 +75,10 @@
     "ssbCallingQso": {
       "title": "2m SSB Anruffrequenz",
       "description": "Lerne die korrekte Nutzung von 2m SSB Anruffrequenzen. Übe den Erstkontakt auf 144.300 MHz und das sofortige Wechseln auf eine andere Frequenz für das eigentliche QSO - halte die Anruffrequenz für andere frei."
+    },
+    "roundtableQso": {
+      "title": "2m SSB Ortsgruppen-Runde",
+      "description": "Lerne die Teilnahme an einer lokalen 2m SSB Runde mit mehreren Stationen. Übe das Einchecken, Warten auf deine Runde, kurze Durchgaben und das korrekte Weitergeben an die nächste Station."
     }
   },
 
@@ -426,6 +430,15 @@
         "Die Anruffrequenz zügig verlassen",
         "Das QSO auf der neuen Frequenz abschließen",
         "Verstehen warum Anruffrequenzen frei bleiben müssen"
+      ]
+    },
+    "roundtableQso": {
+      "objectives": [
+        "Korrekt in eine Runde einchecken",
+        "Auf die eigene Runde warten",
+        "Durchgaben kurz und themenrelevant halten",
+        "Korrekt an die nächste Station weitergeben",
+        "Unterbrechungen angemessen einsetzen"
       ]
     }
   },
@@ -1951,6 +1964,233 @@
           "return-to-calling": {
             "text": "73! Gehe zurück auf 144.300 zum Hören. [CALLSIGN].",
             "feedback": "Auch gut - du kannst zur Anruffrequenz zurückkehren um weitere Aktivität zu beobachten."
+          }
+        }
+      }
+    },
+    "roundtable-qso": {
+      "net-opens": {
+        "text": "Guten Abend allerseits, hier ist OE2NCS, Franz in Salzburg, eröffne unsere Dienstag-Abend 2-Meter-Runde auf 144.250. Wir haben bereits einige Stationen bereit. Weitere Stationen die teilnehmen möchten, bitte jetzt mit Rufzeichen melden.",
+        "hints": [
+          "Das ist die Eröffnung einer lokalen Runde",
+          "Die Netzleitung bittet um Anmeldungen",
+          "Gib dein Rufzeichen um teilzunehmen"
+        ],
+        "explanation": "Eine Runde ist ein informelles Netz wo mehrere Stationen abwechselnd sprechen. Die Netzleitung (NCS) eröffnet das Netz und verwaltet die Rotation. Wenn aufgefordert, melde dich mit deinem Rufzeichen an."
+      },
+      "other-checkins": {
+        "text": "OE2NCS, hier ist OE5KPN, Kurt in Linz... Und OE6RDD, Rudi in Graz meldet sich an.",
+        "hints": [
+          "Zwei andere Stationen haben sich angemeldet",
+          "Kurt (OE5KPN) ist in Linz",
+          "Rudi (OE6RDD) ist in Graz",
+          "Jetzt ist deine Chance dich anzumelden"
+        ],
+        "explanation": "Andere Stationen melden sich kurz mit Rufzeichen, Name und Standort an. Halte Anmeldungen kurz - gerade genug damit die Netzleitung weiß wer da ist."
+      },
+      "user-checkin": {
+        "text": "OE2NCS, [CALLSIGN], [NAME] in [QTH] meldet sich an.",
+        "hints": [
+          "Halte Anmeldungen kurz",
+          "Rufzeichen, Name und Standort reichen",
+          "Gespräche kommen in deiner Runde"
+        ],
+        "explanation": "Beim Anmelden in einer Runde sei kurz. Identifiziere dich nur damit die Netzleitung dich in die Rotation aufnehmen kann. Das eigentliche Gespräch kommt während der Runden.",
+        "options": {
+          "proper-checkin": {
+            "text": "OE2NCS, [CALLSIGN], [NAME] in [QTH] meldet sich an.",
+            "feedback": "Perfekte Anmeldung! Kurz, klar, mit allen wesentlichen Infos."
+          },
+          "just-callsign": {
+            "text": "[CALLSIGN] meldet sich an.",
+            "feedback": "Akzeptabel, aber Name und QTH sind freundlicher in einer lokalen Runde."
+          },
+          "too-long": {
+            "text": "Guten Abend Franz und alle! Hier ist [CALLSIGN], [NAME] hier in [QTH]. Schön heute dabei zu sein, das Wetter hier ist wunderbar...",
+            "feedback": "Zu lang für eine Anmeldung! Heb dir das Gespräch für deine Runde auf."
+          }
+        }
+      },
+      "ncs-acknowledges": {
+        "text": "QSL, willkommen [CALLSIGN]. Wir haben Kurt OE5KPN, Rudi OE6RDD, und [NAME] [CALLSIGN]. Noch jemand? ... Okay, lasst uns beginnen. Kurt, OE5KPN, du hast zuerst die Frequenz. Bitte Kurt.",
+        "hints": [
+          "Die Netzleitung hat deine Anmeldung bestätigt",
+          "Die Reihenfolge ist festgelegt",
+          "Kurt (OE5KPN) wird zuerst sprechen",
+          "Hör Kurt zu, dann Rudi, dann bist du dran"
+        ],
+        "explanation": "Die Netzleitung legt die Rotationsreihenfolge fest. In einer Runde spricht jede Station der Reihe nach. Hör aufmerksam zu - wenn die Station vor dir fertig ist, bist du dran."
+      },
+      "kurt-speaks": {
+        "text": "Danke Franz. Guten Abend allerseits, hier Kurt in Linz. Schön dass die Gruppe zusammen ist. Wetter ist gut hier, etwa 18 Grad. Habe am Wochenende an der Antenne gearbeitet, endlich die 4-Element Yagi oben. Bekomme jetzt gute Signale. Das wars von mir. Rudi, OE6RDD, an dich.",
+        "hints": [
+          "Kurt spricht kurz über seine Station und Aktivitäten",
+          "Er gibt direkt an die nächste Station weiter (Rudi)",
+          "Das ist korrekte Runden-Etikette",
+          "Hör jetzt Rudi zu, dann bist du dran"
+        ],
+        "explanation": "In einer Runde spricht jede Station kurz und gibt dann weiter. Kurt teilte ein kurzes Update und gab an Rudi weiter. Beachte wie er die nächste Station mit Name und Rufzeichen nannte."
+      },
+      "rudi-speaks": {
+        "text": "Danke Kurt, Glückwunsch zur Antenne! Rudi in Graz hier. Alles gut, nichts Besonderes zu berichten, einfach froh dabei zu sein. Hatte vorhin etwas QRM von einem Nachbar-Netzteil aber das hat sich gelegt. [NAME], [CALLSIGN], an dich.",
+        "hints": [
+          "Rudi spricht kurz und gibt an dich weiter",
+          "Du bist als nächstes in der Rotation",
+          "Halte deine Durchgabe kurz wie die anderen",
+          "Gib zurück an die Netzleitung oder die nächste Station"
+        ],
+        "explanation": "Rudi hielt es kurz und gab an dich weiter. Er erwähnte QRM (Störungen) was ein häufiges Thema ist. Jetzt bist du dran. Halte es ähnlich lang und gib zurück."
+      },
+      "user-speaks": {
+        "text": "Danke Rudi. [NAME] in [QTH] hier. Guten Abend allerseits. Erstes Mal bei dieser Runde. Arbeite mit etwa 25 Watt hier. Schön euch alle zu hören. Zurück an dich Franz, OE2NCS.",
+        "hints": [
+          "Halte es kurz wie die anderen",
+          "Teile ein kurzes Update oder Gruß",
+          "Gib zurück an die Netzleitung (Franz)",
+          "Sag deren Rufzeichen beim Weitergeben"
+        ],
+        "explanation": "In deiner Runde sprich kurz und gib an die nächste Station weiter. Da du der letzte vor der Netzleitung bist, gib zurück an Franz. Nenne immer an wen du weitergibst mit Name oder Rufzeichen.",
+        "options": {
+          "proper-turn": {
+            "text": "Danke Rudi. [NAME] in [QTH] hier. Guten Abend allerseits. Erstes Mal bei dieser Runde, schön euch alle zu hören. Zurück an dich Franz, OE2NCS.",
+            "feedback": "Ausgezeichnet! Kurz, freundlich und korrekt zurück an die Netzleitung gegeben."
+          },
+          "with-equipment": {
+            "text": "Danke Rudi. [NAME] hier in [QTH]. Arbeite mit 25 Watt in eine kleine Yagi. Gute Signale von allen heute Abend. Franz, OE2NCS, zurück an dich.",
+            "feedback": "Gut! Etwas über dein Setup zu teilen ist angemessen."
+          },
+          "too-long": {
+            "text": "Danke Rudi. Also ich hatte in letzter Zeit einige Antennenprobleme und wollte fragen ob jemand Erfahrung hat mit...",
+            "feedback": "Zu lang! Halte Runden-Durchgaben kurz. Wenn du eine Frage hast, halte sie kurz oder warte auf einen passenden Moment."
+          },
+          "forgot-pass": {
+            "text": "Danke Rudi. [NAME] in [QTH]. Guten Abend allerseits.",
+            "feedback": "Du hast vergessen weiterzugeben! Gib immer weiter um die Rotation fortzusetzen."
+          }
+        }
+      },
+      "ncs-round-two": {
+        "text": "Danke [NAME], willkommen in der Gruppe! Franz hier zurück in Salzburg. Gute Signale von allen heute Abend. Kurt, die neue Antenne klingt toll. Okay, hat jemand noch etwas hinzuzufügen? Machen wir noch eine kurze Runde. Kurt, bitte.",
+        "hints": [
+          "Die Netzleitung begrüßt dich und führt die Runde fort",
+          "Eine zweite Runde beginnt",
+          "Hör wieder Kurt und Rudi zu",
+          "Du musst vielleicht eine Unterbrechung nutzen wenn du etwas Dringendes hast"
+        ],
+        "explanation": "Runden haben oft mehrere Durchgänge. Die Netzleitung kann auch eine Runde nehmen um zu kommentieren. Hör wann andere fertig sind - wenn du etwas Dringendes hast, kannst du höflich unterbrechen."
+      },
+      "kurt-round-two": {
+        "text": "Danke Franz. Nur kurz - [NAME], willkommen in der Runde! Wir sind jeden Dienstag um 20 Uhr Lokalzeit hier, falls du regelmäßig teilnehmen möchtest. Rudi, bitte.",
+        "hints": [
+          "Kurt begrüßt dich und gibt Info zum regelmäßigen Termin",
+          "Rudi ist als nächstes, dann du",
+          "Dienstag 20 Uhr ist der regelmäßige Termin"
+        ],
+        "explanation": "Lokale Runden haben oft einen festen Termin. Kurt teilt diese Info mit dir als neuer Teilnehmer. Diese Art freundlicher Interaktion macht Runden angenehm."
+      },
+      "rudi-has-qrm": {
+        "text": "Danke Ku... [Störungen]... sorry, QRM ist wieder da. Ich... [mehr Störungen]... sage nur 73 für jetzt. [NAME], an dich.",
+        "hints": [
+          "Rudi hat wieder Störungen (QRM)",
+          "Er kürzt seine Runde wegen der Störungen ab",
+          "Du bist jetzt dran",
+          "Du könntest seine QRM-Situation erwähnen"
+        ],
+        "explanation": "QRM (menschengemachte Störungen) kann auch lokale Runden unterbrechen. Rudi handhabt es professionell indem er kurz bleibt. Du kannst die Situation kurz in deiner Runde erwähnen."
+      },
+      "user-round-two": {
+        "text": "Danke Rudi, hoffe das QRM legt sich. [NAME] hier. Danke Kurt für die Info über Dienstags - ich versuche regelmäßig dabei zu sein. Sonst nichts von mir. Franz, OE2NCS.",
+        "hints": [
+          "Erwähne Rudis QRM wenn du möchtest",
+          "Danke Kurt für die Termin-Info",
+          "Halte es kurz",
+          "Gib zurück an die Netzleitung"
+        ],
+        "explanation": "In Runden kannst du auf das Gesagte anderer antworten. Rudis Störungen zu erwähnen und Kurt zu danken zeigt dass du zuhörst - eine wichtige Runden-Fähigkeit.",
+        "options": {
+          "acknowledge-qrm": {
+            "text": "Danke Rudi, hoffe das QRM legt sich. [NAME] hier. Danke Kurt für die Info über Dienstags - ich versuche regelmäßig teilzunehmen. Sonst nichts von mir. Franz, OE2NCS.",
+            "feedback": "Super! Du hast Rudis Situation anerkannt und auf Kurt geantwortet. Gute Runden-Teilnahme."
+          },
+          "brief-pass": {
+            "text": "[NAME] hier, nichts hinzuzufügen. Freue mich auf nächsten Dienstag. Zurück an dich Franz.",
+            "feedback": "Gut - kurz ist okay wenn du nichts Bestimmtes hast."
+          },
+          "ask-question": {
+            "text": "Danke. Kurze Frage - welche Zeitzone ist 20 Uhr? Ich bin manchmal unterwegs. Franz, bitte.",
+            "feedback": "Gut - eine kurze Frage ist akzeptabel. Halte Fragen in Runden kurz."
+          }
+        }
+      },
+      "ncs-closing": {
+        "text": "Danke [NAME]. Franz hier. Nun, ich denke wir schließen für heu—",
+        "hints": [
+          "Franz beginnt das Netz zu schließen",
+          "Aber jemand wird gleich unterbrechen"
+        ],
+        "explanation": "Die Netzleitung schließt, aber manchmal will eine späte Station teilnehmen oder jemand hat etwas Dringendes. Hör auf die Unterbrechung."
+      },
+      "late-break": {
+        "text": "Break break! OE9LPT.",
+        "hints": [
+          "Eine neue Station unterbricht",
+          "OE9LPT möchte spät teilnehmen",
+          "\"Break\" ist die korrekte Art zu unterbrechen",
+          "Die Netzleitung wird sie bestätigen"
+        ],
+        "explanation": "\"Break\" ist die richtige Art höflich in einer Runde zu unterbrechen. Die Station gibt ihr Rufzeichen damit die Netzleitung weiß wer ruft. Das ist QSK - Unterbrechungs-Betrieb."
+      },
+      "ncs-acknowledges-break": {
+        "text": "OE9LPT, bitte.",
+        "hints": [
+          "Die Netzleitung bestätigt die unterbrechende Station",
+          "Sie wird kurz sprechen"
+        ],
+        "explanation": "Die Netzleitung bestätigt die Unterbrechung prompt. Das hält Ordnung während späte Anmeldungen oder dringender Verkehr erlaubt sind."
+      },
+      "late-station-speaks": {
+        "text": "Danke Franz. Leo in Bregenz, bin gerade heim gekommen und wollte der Gruppe kurz Hallo sagen. Sorry dass ich spät bin. 73 an alle. OE9LPT.",
+        "hints": [
+          "Leo kam spät aber hielt es kurz",
+          "Er entschuldigte sich für die Verspätung",
+          "Das ist richtige Etikette für späte Anmeldungen"
+        ],
+        "explanation": "Späte Anmeldungen sollten kurz sein - nur ein kurzes Hallo und 73. Leo macht es gut indem er anerkennt dass er spät ist und es kurz hält."
+      },
+      "ncs-final-close": {
+        "text": "Danke Leo, freut mich dass du dabei bist. Okay allerseits, das wars für die heutige Runde. Danke an Kurt OE5KPN, Rudi OE6RDD, [CALLSIGN] [NAME], und Leo OE9LPT fürs Teilnehmen. Gleiche Zeit nächsten Dienstag. 73 an alle, OE2NCS schließt das Netz und geht QRT.",
+        "hints": [
+          "Die Netzleitung schließt offiziell",
+          "Alle Teilnehmer werden namentlich erwähnt",
+          "QRT bedeutet das Netz endet",
+          "Sag ein kurzes 73 zum Abschluss"
+        ],
+        "explanation": "Die Netzleitung schließt mit Dank an alle Teilnehmer und kündigt QRT an (geht vom Band). Es ist höflich mit einem kurzen 73 zu antworten."
+      },
+      "user-closing": {
+        "text": "73 Franz, danke für die Runde. [CALLSIGN].",
+        "hints": [
+          "Halte es kurz - nur 73",
+          "Danke der Netzleitung",
+          "Gib dein Rufzeichen"
+        ],
+        "explanation": "Du hast erfolgreich an deiner ersten Runde teilgenommen! Wichtige Fähigkeiten: kurz anmelden, anderen zuhören, Durchgaben kurz halten, korrekt weitergeben und verstehen wie Unterbrechungen funktionieren. Runden sind toll um lokale Amateurfunk-Gemeinschaft aufzubauen.",
+        "options": {
+          "brief-73": {
+            "text": "73 Franz, danke für die Runde. [CALLSIGN].",
+            "feedback": "Perfekt! Ein kurzes 73 und Dank ist der richtige Abschluss."
+          },
+          "just-73": {
+            "text": "73, [CALLSIGN].",
+            "feedback": "Gut - kurz und korrekt."
+          },
+          "to-everyone": {
+            "text": "73 an alle, schön euch kennengelernt zu haben. Bis nächsten Dienstag! [CALLSIGN].",
+            "feedback": "Auch gut - freundlicher Abschluss für einen Erstteilnehmer."
+          },
+          "too-long": {
+            "text": "Vielen Dank Franz für die Leitung des Netzes, und danke Kurt für die Antennen-Tipps, und Rudi ich hoffe dein QRM legt sich, und Leo freut mich...",
+            "feedback": "Zu lang! Alle schließen ab. Halte finale 73s kurz."
           }
         }
       }

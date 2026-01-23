@@ -47,6 +47,7 @@ export function ScenarioSelector({
       'mayday-qso': 'maydayQso',
       'silent-emergency-qso': 'silentEmergencyQso',
       'ssb-calling-qso': 'ssbCallingQso',
+      'roundtable-qso': 'roundtableQso',
     };
     return keyMap[id] || id;
   };
