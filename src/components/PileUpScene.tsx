@@ -302,20 +302,20 @@ export function PileUpScene({ scenario, onComplete, onBack }: PileUpSceneProps) 
       </div>
 
       {/* Bottom stats bar */}
-      <div className="bg-white border-t border-gray-200 p-4">
-        <div className="flex justify-between items-center">
+      <div className="bg-white border-t border-gray-200 p-3 sm:p-4">
+        <div className="flex justify-between items-center gap-2">
           <button
             onClick={onBack}
-            className="text-gray-500 hover:text-gray-700 text-sm"
+            className="text-gray-500 hover:text-gray-700 active:text-gray-900 text-sm min-h-[44px] px-2"
           >
-            ← {t('pileup.exit')}
+            ← <span className="hidden xs:inline">{t('pileup.exit')}</span>
           </button>
-          <div className="flex gap-4 text-sm">
+          <div className="flex gap-2 sm:gap-4 text-xs sm:text-sm">
             <span className="text-gray-600">
-              {t('pileup.worked')}: {state.workedStations.length}
+              <span className="hidden sm:inline">{t('pileup.worked')}: </span>{state.workedStations.length}
             </span>
             <span className="text-green-600 font-medium">
-              {t('pileup.accuracy')}:{' '}
+              <span className="hidden sm:inline">{t('pileup.accuracy')}: </span>
               {state.totalAttempts > 0
                 ? Math.round((state.correctSelections / state.totalAttempts) * 100)
                 : 0}
@@ -401,8 +401,8 @@ function CallerBubble({
           )}
         </div>
 
-        {/* Transmission text preview */}
-        <span className="text-sm opacity-75 truncate max-w-[150px]">
+        {/* Transmission text preview - hidden on small screens */}
+        <span className="hidden sm:inline text-sm opacity-75 truncate max-w-[100px] sm:max-w-[150px]">
           "{caller.text}"
         </span>
       </div>

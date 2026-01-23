@@ -301,6 +301,7 @@ function HelpTopicCard({ topic, isExpanded, onToggle, onNavigateToTopic }: HelpT
 
 /**
  * Floating help button
+ * Uses safe area insets for mobile devices with notches/home indicators
  */
 interface HelpButtonProps {
   onClick: () => void;
@@ -312,11 +313,15 @@ export function HelpButton({ onClick }: HelpButtonProps) {
   return (
     <button
       onClick={onClick}
-      className="fixed bottom-4 right-4 w-12 h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg hover:shadow-xl transition-all flex items-center justify-center z-30"
+      className="fixed w-14 h-14 sm:w-12 sm:h-12 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white rounded-full shadow-lg hover:shadow-xl active:shadow-md transition-all flex items-center justify-center z-30"
+      style={{
+        bottom: 'max(1rem, env(safe-area-inset-bottom, 0px) + 0.5rem)',
+        right: 'max(1rem, env(safe-area-inset-right, 0px) + 0.5rem)',
+      }}
       aria-label={t('help.openHelp')}
       title={t('help.openHelp')}
     >
-      <span className="text-xl">?</span>
+      <span className="text-xl sm:text-lg font-bold">?</span>
     </button>
   );
 }

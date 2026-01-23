@@ -33,7 +33,7 @@ export function ControlBar({
   const { t } = useTranslation();
 
   return (
-    <div className="flex items-center justify-center gap-4 py-4 px-6 bg-gray-100 border-t border-gray-200">
+    <div className="flex items-center justify-center gap-2 sm:gap-4 py-3 sm:py-4 px-4 sm:px-6 bg-gray-100 border-t border-gray-200">
       {/* Watch mode controls */}
       {mode === 'watch' && !isComplete && (
         <>
@@ -41,23 +41,23 @@ export function ControlBar({
           <button
             onClick={onTogglePlay}
             className={`
-              flex items-center gap-2 px-4 py-2 rounded-lg font-medium
-              transition-colors
+              flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg font-medium
+              transition-colors min-h-[44px]
               ${isPlaying
-                ? 'bg-yellow-500 hover:bg-yellow-600 text-white'
-                : 'bg-green-500 hover:bg-green-600 text-white'
+                ? 'bg-yellow-500 hover:bg-yellow-600 active:bg-yellow-700 text-white'
+                : 'bg-green-500 hover:bg-green-600 active:bg-green-700 text-white'
               }
             `}
           >
             {isPlaying ? (
               <>
                 <PauseIcon />
-                {t('controls.pause')}
+                <span className="hidden xs:inline">{t('controls.pause')}</span>
               </>
             ) : (
               <>
                 <PlayIcon />
-                {t('controls.play')}
+                <span className="hidden xs:inline">{t('controls.play')}</span>
               </>
             )}
           </button>
@@ -66,11 +66,11 @@ export function ControlBar({
           {!isPlaying && (
             <button
               onClick={onAdvance}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium
-                bg-gray-200 hover:bg-gray-300 text-gray-700 transition-colors"
+              className="flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg font-medium
+                bg-gray-200 hover:bg-gray-300 active:bg-gray-400 text-gray-700 transition-colors min-h-[44px]"
             >
               <StepIcon />
-              {t('controls.next')}
+              <span className="hidden xs:inline">{t('controls.next')}</span>
             </button>
           )}
         </>
@@ -82,21 +82,21 @@ export function ControlBar({
           onClick={onRequestHint}
           disabled={!hasMoreHints}
           className={`
-            flex items-center gap-2 px-4 py-2 rounded-lg font-medium
-            transition-colors
+            flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg font-medium
+            transition-colors min-h-[44px]
             ${hasMoreHints
-              ? 'bg-amber-500 hover:bg-amber-600 text-white'
+              ? 'bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white'
               : 'bg-gray-200 text-gray-400 cursor-not-allowed'
             }
           `}
         >
           <HintIcon />
-          {hasMoreHints ? t('controls.showHint') : t('controls.noMoreHints')}
+          <span className="hidden sm:inline">{hasMoreHints ? t('controls.showHint') : t('controls.noMoreHints')}</span>
         </button>
       )}
 
-      {/* Mode indicator */}
-      <div className="ml-auto flex items-center gap-2 text-sm text-gray-600">
+      {/* Mode indicator - hidden on very small screens */}
+      <div className="ml-auto hidden sm:flex items-center gap-2 text-sm text-gray-600">
         <ModeIcon mode={mode} />
         <span>{t(`modes.${mode}.name`)}</span>
       </div>

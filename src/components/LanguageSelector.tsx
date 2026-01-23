@@ -24,18 +24,21 @@ export function LanguageSelector({ compact = false }: LanguageSelectorProps) {
 
   if (compact) {
     // Compact version: just show flags as buttons
+    // Touch-friendly with minimum 44x44px touch targets
     return (
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-0.5">
         {(Object.entries(SUPPORTED_LANGUAGES) as [SupportedLanguage, { name: string; flag: string }][]).map(
           ([code, { flag }]) => (
             <button
               key={code}
               onClick={() => handleChange(code)}
               className={`
-                text-lg p-1 rounded transition-all
+                text-lg sm:text-xl p-2 sm:p-2.5 rounded-lg transition-all
+                min-h-[44px] min-w-[44px] flex items-center justify-center
+                active:scale-95
                 ${currentLang === code
                   ? 'bg-blue-100 ring-2 ring-blue-400'
-                  : 'hover:bg-gray-100'
+                  : 'hover:bg-gray-100 active:bg-gray-200'
                 }
               `}
               title={SUPPORTED_LANGUAGES[code].name}

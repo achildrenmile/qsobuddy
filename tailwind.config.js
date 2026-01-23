@@ -6,6 +6,9 @@ export default {
   ],
   theme: {
     extend: {
+      screens: {
+        'xs': '375px', // Extra small devices (small phones)
+      },
       colors: {
         // Custom colors for QSO transmissions
         'qso-cq': {

@@ -33,7 +33,7 @@ export function ModeSelector({
         {t('modes.select')}
       </div>
 
-      <div className="flex flex-wrap justify-center gap-2 md:gap-4">
+      <div className="flex flex-wrap justify-center gap-2 sm:gap-3 md:gap-4">
         {modes.map((mode) => {
           const isActive = currentMode === mode.id;
 
@@ -43,13 +43,14 @@ export function ModeSelector({
               onClick={() => onSelectMode(mode.id)}
               disabled={disabled}
               className={`
-                flex flex-col items-center p-3 md:p-4 rounded-xl border-2
-                min-w-[100px] md:min-w-[120px]
+                flex flex-col items-center p-3 sm:p-4 rounded-xl border-2
+                min-w-[90px] sm:min-w-[100px] md:min-w-[120px]
+                min-h-[80px] sm:min-h-[90px]
                 transition-all duration-200
                 ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
                 ${isActive
                   ? 'border-green-500 bg-green-50 shadow-md'
-                  : 'border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50'
+                  : 'border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50 active:bg-gray-100'
                 }
               `}
             >

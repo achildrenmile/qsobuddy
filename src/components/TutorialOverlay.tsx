@@ -231,11 +231,11 @@ export function TutorialOverlay({
           />
         </div>
 
-        {/* Navigation */}
-        <div className="p-4 bg-gray-50 flex items-center justify-between">
+        {/* Navigation - touch-friendly buttons */}
+        <div className="p-3 sm:p-4 bg-gray-50 flex items-center justify-between gap-2">
           <button
             onClick={onSkip}
-            className="text-sm text-gray-500 hover:text-gray-700 transition-colors"
+            className="text-sm text-gray-500 hover:text-gray-700 active:text-gray-900 transition-colors min-h-[44px] px-3"
           >
             {t('tutorial.skip')}
           </button>
@@ -244,14 +244,14 @@ export function TutorialOverlay({
             {!isFirstStep && (
               <button
                 onClick={onPrevious}
-                className="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-800 transition-colors"
+                className="px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-800 active:text-gray-900 transition-colors min-h-[44px]"
               >
                 {t('tutorial.previous')}
               </button>
             )}
             <button
               onClick={onNext}
-              className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-lg transition-colors"
+              className="px-5 sm:px-6 py-2.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-sm font-bold rounded-lg transition-colors min-h-[44px]"
             >
               {isLastStep ? t('tutorial.finish') : t('tutorial.next')}
             </button>
@@ -259,8 +259,8 @@ export function TutorialOverlay({
         </div>
       </div>
 
-      {/* Keyboard hints */}
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 flex gap-4 text-white/60 text-xs z-30">
+      {/* Keyboard hints - hidden on mobile/touch devices */}
+      <div className="hidden sm:flex fixed bottom-4 left-1/2 -translate-x-1/2 gap-4 text-white/60 text-xs z-30">
         <span>
           <kbd className="px-1.5 py-0.5 bg-white/20 rounded">←</kbd>{' '}
           <kbd className="px-1.5 py-0.5 bg-white/20 rounded">→</kbd>{' '}
