@@ -123,6 +123,12 @@
     "qGroupsProgress": "You learned {{learned}} of {{total}} Q-groups in this scenario"
   },
 
+  "errors": {
+    "noOptionsAvailable": "No options available",
+    "invalidOption": "Invalid option",
+    "noCurrentStep": "No current step"
+  },
+
   "validation": {
     "includeCallsign": "Include the callsign of the station you're calling",
     "startWithCallsign": "Start with their callsign: {{callsign}}",
@@ -132,7 +138,13 @@
     "giveSignalReport": "Give them a signal report like \"5 by 9\"",
     "include73": "Include 73 (best regards) when closing",
     "say73": "Say \"73\" to wish them well",
-    "giveReport59": "Contest signal reports are always 59"
+    "giveReport59": "Contest signal reports are always 59",
+    "overAndOut": "\"Over and out\" is contradictory - use \"over\" (expecting reply) or \"out/clear\" (done), not both",
+    "rogerWilco": "\"Roger Wilco\" is more military/aviation. In ham radio, \"roger\" or \"copy\" is sufficient",
+    "usePhonetics": "Consider using phonetics for callsigns to improve clarity",
+    "missing": "Missing: {{item}}",
+    "considerIncluding": "Consider including: {{item}}",
+    "formatCouldBeImproved": "Response format could be improved"
   },
 
   "hints": {

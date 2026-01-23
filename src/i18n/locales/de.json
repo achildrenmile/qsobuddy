@@ -123,6 +123,12 @@
     "qGroupsProgress": "Du hast {{learned}} von {{total}} Q-Gruppen in diesem Szenario gelernt"
   },
 
+  "errors": {
+    "noOptionsAvailable": "Keine Optionen verfügbar",
+    "invalidOption": "Ungültige Option",
+    "noCurrentStep": "Kein aktueller Schritt"
+  },
+
   "validation": {
     "includeCallsign": "Gib das Rufzeichen der Station an, die du rufst",
     "startWithCallsign": "Beginne mit deren Rufzeichen: {{callsign}}",
@@ -132,7 +138,13 @@
     "giveSignalReport": "Gib ihnen einen Signalrapport wie \"5 und 9\"",
     "include73": "Füge 73 (beste Grüße) beim Abschied hinzu",
     "say73": "Sage \"73\" um ihnen alles Gute zu wünschen",
-    "giveReport59": "Contest-Signalrapporte sind immer 59"
+    "giveReport59": "Contest-Signalrapporte sind immer 59",
+    "overAndOut": "\"Over and out\" ist widersprüchlich - verwende \"over\" (erwarte Antwort) oder \"out/Ende\" (fertig), nicht beides",
+    "rogerWilco": "\"Roger Wilco\" ist eher Militär/Luftfahrt. Im Amateurfunk reicht \"roger\" oder \"verstanden\"",
+    "usePhonetics": "Erwäge phonetische Buchstabierung für Rufzeichen zur besseren Verständlichkeit",
+    "missing": "Fehlend: {{item}}",
+    "considerIncluding": "Erwäge hinzuzufügen: {{item}}",
+    "formatCouldBeImproved": "Das Antwortformat könnte verbessert werden"
   },
 
   "hints": {

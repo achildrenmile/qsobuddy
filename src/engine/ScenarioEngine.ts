@@ -196,14 +196,15 @@ export function processGuidedResponse(
   state: ScenarioState,
   optionId: string
 ): { state: ScenarioState; feedback: string; isCorrect: boolean } {
+  const t = i18n.t.bind(i18n);
   const currentStep = getCurrentStep(state);
   if (!currentStep || !currentStep.options) {
-    return { state, feedback: 'No options available', isCorrect: false };
+    return { state, feedback: t('errors.noOptionsAvailable'), isCorrect: false };
   }
 
   const option = currentStep.options.find((o) => o.id === optionId);
   if (!option) {
-    return { state, feedback: 'Invalid option', isCorrect: false };
+    return { state, feedback: t('errors.invalidOption'), isCorrect: false };
   }
 
   const interpolatedText = interpolateText(option.text, state);
@@ -244,13 +245,14 @@ export function processFreeResponse(
   suggestions: string[];
   isValid: boolean;
 } {
+  const t = i18n.t.bind(i18n);
   const currentStep = getCurrentStep(state);
   const errors: string[] = [];
   const warnings: string[] = [];
   const suggestions: string[] = [];
 
   if (!currentStep) {
-    return { state, errors: ['No current step'], warnings, suggestions, isValid: false };
+    return { state, errors: [t('errors.noCurrentStep')], warnings, suggestions, isValid: false };
   }
 
   // Validate input

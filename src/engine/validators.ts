@@ -5,6 +5,8 @@
  * Checks callsign format, Q-group usage, and QSO structure.
  */
 
+import i18n from '../i18n';
+
 /**
  * Validate that a string looks like a valid amateur callsign
  * Simplified pattern - covers most common formats
@@ -97,27 +99,22 @@ export function checkEtiquette(
   text: string,
   _context: { speaker: 'user'; type: string }
 ): string[] {
+  const t = i18n.t.bind(i18n);
   const suggestions: string[] = [];
 
   // Check for common issues
   if (text.includes('over and out')) {
-    suggestions.push(
-      '"Over and out" is contradictory - use "over" (expecting reply) or "out/clear" (done), not both'
-    );
+    suggestions.push(t('validation.overAndOut'));
   }
 
   if (text.toLowerCase().includes('roger wilco')) {
-    suggestions.push(
-      '"Roger Wilco" is more military/aviation. In ham radio, "roger" or "copy" is sufficient'
-    );
+    suggestions.push(t('validation.rogerWilco'));
   }
 
   // Encourage phonetics for callsigns
   const callsigns = extractCallsigns(text);
   if (callsigns.length > 0 && !usesPhonetics(text)) {
-    suggestions.push(
-      'Consider using phonetics for callsigns to improve clarity'
-    );
+    suggestions.push(t('validation.usePhonetics'));
   }
 
   return suggestions;
@@ -135,6 +132,7 @@ export function rateResponse(
     pattern?: string;
   }
 ): { score: number; feedback: string[] } {
+  const t = i18n.t.bind(i18n);
   let score = 100;
   const feedback: string[] = [];
 
@@ -143,7 +141,7 @@ export function rateResponse(
     for (const item of expected.mustContain) {
       if (!text.toLowerCase().includes(item.toLowerCase())) {
         score -= 30;
-        feedback.push(`Missing: ${item}`);
+        feedback.push(t('validation.missing', { item }));
       }
     }
   }
@@ -153,7 +151,7 @@ export function rateResponse(
     for (const item of expected.shouldContain) {
       if (!text.toLowerCase().includes(item.toLowerCase())) {
         score -= 10;
-        feedback.push(`Consider including: ${item}`);
+        feedback.push(t('validation.considerIncluding', { item }));
       }
     }
   }
@@ -163,7 +161,7 @@ export function rateResponse(
     const regex = new RegExp(expected.pattern, 'i');
     if (!regex.test(text)) {
       score -= 20;
-      feedback.push('Response format could be improved');
+      feedback.push(t('validation.formatCouldBeImproved'));
     }
   }
 

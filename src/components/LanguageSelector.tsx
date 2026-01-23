@@ -18,8 +18,8 @@ export function LanguageSelector({ compact = false }: LanguageSelectorProps) {
   useTranslation();
   const currentLang = getCurrentLanguage();
 
-  const handleChange = (lang: SupportedLanguage) => {
-    changeLanguage(lang);
+  const handleChange = async (lang: SupportedLanguage) => {
+    await changeLanguage(lang);
   };
 
   if (compact) {
