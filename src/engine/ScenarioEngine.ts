@@ -9,6 +9,7 @@
  * - Mode-specific behavior (watch/guided/free)
  */
 
+import i18n from '../i18n';
 import type {
   Scenario,
   ScenarioStep,
@@ -404,6 +405,7 @@ function calculateFeedback(
   completedSteps: CompletedStep[],
   scenario: Scenario
 ): ScenarioFeedback {
+  const t = i18n.t.bind(i18n);
   const userSteps = completedSteps.filter((s) => s.step.speaker === 'user');
   const correctResponses = userSteps.filter((s) => s.wasCorrect !== false).length;
   const totalResponses = userSteps.length;
@@ -424,25 +426,28 @@ function calculateFeedback(
   // Generate suggestions based on performance
   const suggestions: string[] = [];
   if (score < 70) {
-    suggestions.push('Try this scenario again in guided mode for more practice');
+    suggestions.push(t('feedback.tryGuidedMode'));
   }
   if (score >= 70 && score < 90) {
-    suggestions.push('Good progress! Review the hints for steps you found challenging');
+    suggestions.push(t('feedback.reviewHints'));
   }
   if (scenario.qGroupsCovered.length > qGroupsUsed.length) {
-    suggestions.push(`You learned ${qGroupsUsed.length} of ${scenario.qGroupsCovered.length} Q-groups in this scenario`);
+    suggestions.push(t('feedback.qGroupsProgress', {
+      learned: qGroupsUsed.length,
+      total: scenario.qGroupsCovered.length,
+    }));
   }
 
   // Generate message
   let message = '';
   if (score >= 90) {
-    message = 'Excellent work! You handled that QSO like a pro.';
+    message = t('feedback.excellent');
   } else if (score >= 70) {
-    message = 'Good job! You completed the QSO successfully.';
+    message = t('feedback.good');
   } else if (score >= 50) {
-    message = 'Nice try! A few more practice runs will help.';
+    message = t('feedback.okay');
   } else {
-    message = 'QSOs take practice. Try the guided mode to learn the flow.';
+    message = t('feedback.needsPractice');
   }
 
   return {

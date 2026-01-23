@@ -5,7 +5,8 @@
  * Provides all actions and state needed for the UI.
  */
 
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import type {
   ScenarioState,
   Scenario,
@@ -27,6 +28,7 @@ import {
   resetScenario,
   interpolateText,
 } from '../engine/ScenarioEngine';
+import { translateScenarioStep } from '../utils/scenarioTranslations';
 
 export interface UseScenarioReturn {
   // State
@@ -56,6 +58,8 @@ export interface UseScenarioReturn {
 
 export function useScenario(): UseScenarioReturn {
   const [state, setState] = useState<ScenarioState>(createInitialState);
+  // Use translation hook to trigger re-render on language change
+  useTranslation();
 
   // Timer ref for auto-advance in watch mode
   const timerRef = useRef<number | null>(null);
@@ -180,10 +184,25 @@ export function useScenario(): UseScenarioReturn {
     [state]
   );
 
+  // Get translated current step
+  const currentStep = useMemo(() => {
+    const step = getCurrentStep(state);
+    if (!step || !state.scenario) return step;
+    return translateScenarioStep(state.scenario.id, step);
+  }, [state]);
+
+  // Get translated visible hints
+  const visibleHints = useMemo(() => {
+    const step = getCurrentStep(state);
+    if (!step || !state.scenario) return getVisibleHints(state);
+    const translatedStep = translateScenarioStep(state.scenario.id, step);
+    return (translatedStep.hints || []).slice(0, state.hintIndex);
+  }, [state]);
+
   return {
     state,
-    currentStep: getCurrentStep(state),
-    visibleHints: getVisibleHints(state),
+    currentStep,
+    visibleHints,
 
     loadScenario: handleLoadScenario,
     advance: handleAdvance,
