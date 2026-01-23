@@ -63,6 +63,10 @@
     "emergencyBreakinQso": {
       "title": "Notfall-Einbruch",
       "description": "Lerne den Umgang mit Prioritäts- oder Notfallverkehr der in dein QSO einbricht. Übe sofortige Bestätigung, Freigabe der Frequenz und Disziplin auf dem Band."
+    },
+    "maydayQso": {
+      "title": "MAYDAY Notruf",
+      "description": "Lerne wie du korrekt reagierst wenn du einen MAYDAY-Notruf hörst. Übe sofortiges Erkennen, richtige Bestätigung, nur wesentliche Fragen stellen und Frequenzdisziplin einhalten."
     }
   },
 
@@ -387,6 +391,15 @@
         "Die Frequenz umgehend freigeben",
         "Antworten minimal und effizient halten",
         "QSO angemessen fortsetzen oder beenden"
+      ]
+    },
+    "maydayQso": {
+      "objectives": [
+        "Einen MAYDAY-Notruf sofort erkennen",
+        "Alle anderen Sendungen stoppen",
+        "Den MAYDAY-Ruf korrekt bestätigen",
+        "Nur wesentliche Fragen stellen",
+        "Frequenzdisziplin einhalten"
       ]
     }
   },
@@ -1411,6 +1424,176 @@
           "qrt": {
             "text": "Hier ist [CALLSIGN] und geht QRT. 73 an alle.",
             "feedback": "Auch in Ordnung - du kannst nach der Unterbrechung deine Sitzung beenden."
+          }
+        }
+      }
+    },
+    "mayday-qso": {
+      "mayday-call": {
+        "text": "MAYDAY MAYDAY MAYDAY. Hier ist Segelyacht Aurora, Segelyacht Aurora, Segelyacht Aurora. MAYDAY. Position 44 Grad 52 Minuten Nord, 13 Grad 47 Minuten Ost. Wir haben Wassereinbruch und brauchen sofortige Hilfe. Zwei Personen an Bord. Kommen.",
+        "hints": [
+          "MAYDAY ist das internationale Notrufsignal - höchste Priorität",
+          "Das Schiff gibt Position, Art des Notfalls und Personenzahl an",
+          "Das ist echter Notfallverkehr - antworte wenn du helfen kannst"
+        ],
+        "explanation": "MAYDAY (vom französischen \"m'aider\" - hilf mir) ist der schwerwiegendste Notruf. Er wird dreimal wiederholt, gefolgt von der Schiffskennung dreimal, dann nochmal \"MAYDAY\", Position, Art der Not und Personenzahl."
+      },
+      "user-acknowledge": {
+        "text": "MAYDAY Aurora, MAYDAY Aurora. Hier ist [CALLSIGN]. Habe deinen MAYDAY empfangen. Ich höre dich. Kommen.",
+        "hints": [
+          "Sage \"MAYDAY\" gefolgt vom Schiffsnamen",
+          "Identifiziere dich",
+          "Bestätige dass du ihren Notruf empfangen hast",
+          "Halte es kurz und klar"
+        ],
+        "explanation": "Bei der Bestätigung eines MAYDAY sprich das Schiff mit \"MAYDAY [Schiffsname]\" an um zu bestätigen dass du auf den Notruf antwortest. Lass sie wissen dass du sie empfängst.",
+        "options": {
+          "correct-ack": {
+            "text": "MAYDAY Aurora, MAYDAY Aurora. Hier ist [CALLSIGN]. Habe deinen MAYDAY empfangen. Ich höre dich. Kommen.",
+            "feedback": "Korrektes MAYDAY-Bestätigungsformat. Du lässt sie wissen dass Hilfe zuhört."
+          },
+          "short-ack": {
+            "text": "Aurora, hier ist [CALLSIGN], ich empfange deinen MAYDAY. Stehe bereit.",
+            "feedback": "Akzeptable Bestätigung. Die Notstation weiß dass jemand sie gehört hat."
+          },
+          "too-casual": {
+            "text": "Aurora, hallo, was ist los? Brauchst du Hilfe?",
+            "feedback": "Zu locker für MAYDAY. Verwende das richtige Notkommunikationsformat."
+          }
+        },
+        "validation": {
+          "acknowledgeMayday": "Bestätige den MAYDAY ordnungsgemäß",
+          "useMaydayAurora": "Verwende \"MAYDAY Aurora\" und bestätige den Empfang"
+        }
+      },
+      "distress-response": {
+        "text": "[CALLSIGN], Aurora. Danke. Wir haben die Küstenwache auf Kanal 16 kontaktiert. Kannst du unsere Position an Schiffe in der Nähe weiterleiten? Wir sind 12 Seemeilen südwestlich von Rovinj, Kroatien.",
+        "hints": [
+          "Sie haben die Küstenwache kontaktiert - zuständige Behörden sind informiert",
+          "Sie bitten um Weiterleitungshilfe",
+          "Sie geben mehr Standortdetails"
+        ],
+        "explanation": "Das Notschiff hat die zuständigen Behörden (Küstenwache) kontaktiert. Sie bitten dich bei der Weitergabe ihrer Position zu helfen. Das ist eine legitime Anfrage bei der du helfen kannst."
+      },
+      "user-confirm-relay": {
+        "text": "Aurora, [CALLSIGN]. Verstanden. Ich werde deine Position weiterleiten: 12 Seemeilen südwestlich von Rovinj. Ist die Küstenwache unterwegs? Kommen.",
+        "hints": [
+          "Bestätige dass du ihre Anfrage verstanden hast",
+          "Wiederhole kritische Informationen (Position)",
+          "Stelle nur wesentliche Fragen",
+          "Überhäufe sie nicht mit Fragen"
+        ],
+        "explanation": "In Notsituationen halte die Kommunikation minimal und wesentlich. Wiederhole kritische Informationen zur Bestätigung der Genauigkeit. Stelle nur Fragen die direkt bei der Rettung helfen.",
+        "options": {
+          "confirm-relay": {
+            "text": "Aurora, [CALLSIGN]. Verstanden. Werde deine Position weiterleiten: 12 Seemeilen südwestlich von Rovinj, Kroatien. Kommt die Küstenwache? Kommen.",
+            "feedback": "Gut. Du hast die Position bestätigt und eine wesentliche Frage gestellt."
+          },
+          "just-confirm": {
+            "text": "Aurora, [CALLSIGN]. Habe deine Position. Stehe zur Weiterleitung bereit. Kommen.",
+            "feedback": "Gut. Kurz und bestätigt dass du helfen wirst."
+          },
+          "too-many-questions": {
+            "text": "Aurora, was ist passiert? Wie groß ist das Leck? Was für ein Boot ist das? Wie lange könnt ihr noch schwimmen?",
+            "feedback": "Zu viele Fragen. Frage nur was wesentlich ist. Sie müssen sich auf ihren Notfall konzentrieren."
+          }
+        }
+      },
+      "distress-update": {
+        "text": "[CALLSIGN], Aurora. Küstenwache bestätigt sie kommen. Geschätzt 30 Minuten. Wir pumpen aber Wasser kommt schneller rein. Werden diese Frequenz weiter abhören. Bitte alle Stationen bitten Frequenz freizuhalten.",
+        "hints": [
+          "Hilfe ist unterwegs - 30 Minuten",
+          "Situation ist ernst aber wird gehandhabt",
+          "Sie bitten die Frequenz freizuhalten"
+        ],
+        "explanation": "Das Notschiff gibt ein Status-Update. Hilfe kommt. Sie bitten die Frequenz für Notfallverkehr freizuhalten. Das ist dein Zeichen bei der Frequenzdisziplin zu helfen."
+      },
+      "user-broadcast": {
+        "text": "An alle Stationen, an alle Stationen. Hier ist [CALLSIGN]. MAYDAY im Gange. Segelyacht Aurora in Not, 12 Meilen südwestlich von Rovinj. Alle Stationen bitte diese Frequenz für Notfallverkehr freihalten. [CALLSIGN].",
+        "hints": [
+          "Sprich alle Stationen an",
+          "Kündige MAYDAY-Verkehr im Gange an",
+          "Gib kurze Situationszusammenfassung",
+          "Bitte um Freihaltung der Frequenz"
+        ],
+        "explanation": "Wenn du gebeten wirst eine Frequenz während eines Notfalls freizuhalten, mache eine kurze Durchsage um andere Stationen zu informieren. Das verhindert dass gutmeinende Stationen die Notfallkommunikation stören.",
+        "options": {
+          "proper-broadcast": {
+            "text": "An alle Stationen, an alle Stationen. Hier ist [CALLSIGN]. MAYDAY im Gange. Yacht Aurora in Not südwestlich von Rovinj. Bitte Frequenz für Notfallverkehr freihalten. [CALLSIGN].",
+            "feedback": "Ausgezeichnet. Du hast die Situation durchgegeben und um Frequenzdisziplin gebeten."
+          },
+          "short-broadcast": {
+            "text": "An alle Stationen, MAYDAY-Verkehr im Gange. Diese Frequenz bitte freihalten. [CALLSIGN].",
+            "feedback": "Gut. Kurz aber effektiv."
+          },
+          "no-broadcast": {
+            "text": "[Nichts sagen - nur mithören]",
+            "feedback": "Du wurdest gebeten die Frequenz freizuhalten. Eine kurze Durchsage hilft anderen Stationen das zu wissen."
+          }
+        }
+      },
+      "other-station-asks": {
+        "text": "Station die über MAYDAY ruft, hier ist I4XXX. Was passiert? Kannst du mehr Details geben? Ich bin bei Triest.",
+        "hints": [
+          "Eine andere Station hat deine Durchsage gehört",
+          "Sie fragen nach Informationen",
+          "Halte die Antwort kurz - fang nicht an zu plaudern"
+        ],
+        "explanation": "Andere Stationen können deine Durchsage hören und wollen Informationen. Gib nur wesentliche Details und erinnere sie die Frequenz freizuhalten."
+      },
+      "user-brief-response": {
+        "text": "I4XXX, [CALLSIGN]. Yacht Aurora hat Wassereinbruch, 12 Meilen SW Rovinj. Küstenwache unterwegs. Bitte nur mithören, Frequenz freihalten. [CALLSIGN].",
+        "hints": [
+          "Halte es kurz",
+          "Gib nur wesentliche Fakten",
+          "Erinnere sie die Frequenz freizuhalten",
+          "Fang kein Gespräch an"
+        ],
+        "explanation": "Wenn andere Stationen nachfragen, gib kurze wesentliche Informationen und erinnere sie an den Notfall. Führe keine ausgedehnte Konversation.",
+        "options": {
+          "brief-info": {
+            "text": "I4XXX, [CALLSIGN]. Yacht hat Wassereinbruch, 12 Meilen SW Rovinj. Küstenwache kommt. Nur mithören bitte, Frequenz freihalten.",
+            "feedback": "Perfekt. Kurze wesentliche Information, Erinnerung nur mitzuhören."
+          },
+          "redirect": {
+            "text": "I4XXX, MAYDAY-Verkehr. Frequenz freihalten, nur mithören. [CALLSIGN].",
+            "feedback": "Gut. Direkt und bewahrt die Disziplin."
+          },
+          "long-explanation": {
+            "text": "I4XXX, also da ist dieses Segelboot namens Aurora und sie sinken irgendwo bei Kroatien, die Küstenwache kommt aber es dauert vielleicht 30 Minuten...",
+            "feedback": "Zu lang. Halte Notfallkommunikation kurz und klar."
+          }
+        }
+      },
+      "rescue-arrives": {
+        "text": "[CALLSIGN], Aurora. Küstenwache-Schiff jetzt in Sicht. Sie nähern sich. Danke für deine Hilfe. Wir wechseln auf Kanal 16 für Koordination. Aurora beendet auf dieser Frequenz.",
+        "hints": [
+          "Rettung ist angekommen",
+          "Sie wechseln auf den Küstenwache-Kanal",
+          "Der Notfall auf dieser Frequenz endet"
+        ],
+        "explanation": "Die Küstenwache ist angekommen. Das Notschiff wechselt auf den richtigen Schifffahrtskanal für die Rettungskoordination. Der Notfallverkehr auf dieser Amateurfunkfrequenz endet."
+      },
+      "user-final": {
+        "text": "Aurora, [CALLSIGN]. Freut mich dass Hilfe da ist. Viel Glück und sichere Rettung. An alle Stationen, MAYDAY-Verkehr auf dieser Frequenz beendet. [CALLSIGN] Ende.",
+        "hints": [
+          "Bestätige dem Notschiff kurz",
+          "Kündige an dass der MAYDAY-Verkehr beendet ist",
+          "Gib die Frequenz für normalen Betrieb frei"
+        ],
+        "explanation": "Du hast eine MAYDAY-Situation korrekt gehandhabt: sofortige Bestätigung, Weitergabe von Informationen, Einhaltung der Frequenzdisziplin und professionelles Verhalten durchgehend. Diese Fähigkeiten könnten Leben retten.",
+        "options": {
+          "proper-close": {
+            "text": "Aurora, [CALLSIGN]. Freut mich dass Hilfe da ist. Viel Glück. An alle Stationen, MAYDAY-Verkehr beendet. Frequenz frei. [CALLSIGN].",
+            "feedback": "Ausgezeichnet. Kurze Bestätigung an das Schiff, Ankündigung dass der Notfall beendet ist."
+          },
+          "short-close": {
+            "text": "Aurora, viel Glück. An alle Stationen, MAYDAY beendet. [CALLSIGN] Ende.",
+            "feedback": "Gut. Kurz und professionell."
+          },
+          "too-casual": {
+            "text": "Puh, zum Glück ist das vorbei! Also Leute, wir können jetzt wieder normal weitermachen...",
+            "feedback": "Behalte professionelles Auftreten auch wenn der Notfall beendet ist."
           }
         }
       }

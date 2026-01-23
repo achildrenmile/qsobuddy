@@ -15,6 +15,7 @@ import { satelliteQsoScenario } from './satellite-qso';
 import { weakSignalQsoScenario } from './weak-signal-qso';
 import { pirateStationQsoScenario } from './pirate-station-qso';
 import { emergencyBreakinQsoScenario } from './emergency-breakin-qso';
+import { maydayQsoScenario } from './mayday-qso';
 
 // All available scenarios
 export const ALL_SCENARIOS: Scenario[] = [
@@ -27,10 +28,11 @@ export const ALL_SCENARIOS: Scenario[] = [
   weakSignalQsoScenario,
   pirateStationQsoScenario,
   emergencyBreakinQsoScenario,
+  maydayQsoScenario,
 ];
 
 // Export individual scenarios for direct import if needed
-export { casualQsoScenario, potaQsoScenario, sotaQsoScenario, contestQsoScenario, repeaterQsoScenario, satelliteQsoScenario, weakSignalQsoScenario, pirateStationQsoScenario, emergencyBreakinQsoScenario };
+export { casualQsoScenario, potaQsoScenario, sotaQsoScenario, contestQsoScenario, repeaterQsoScenario, satelliteQsoScenario, weakSignalQsoScenario, pirateStationQsoScenario, emergencyBreakinQsoScenario, maydayQsoScenario };
 
 /**
  * Get a scenario by ID

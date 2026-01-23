@@ -44,6 +44,7 @@ export function ScenarioSelector({
       'weak-signal-qso': 'weakSignalQso',
       'pirate-station-qso': 'pirateStationQso',
       'emergency-breakin-qso': 'emergencyBreakinQso',
+      'mayday-qso': 'maydayQso',
     };
     return keyMap[id] || id;
   };

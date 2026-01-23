@@ -63,6 +63,10 @@
     "emergencyBreakinQso": {
       "title": "Emergency Break-In",
       "description": "Learn how to handle priority or emergency traffic breaking into your QSO. Practice immediate acknowledgement, yielding the frequency, and maintaining discipline on the air."
+    },
+    "maydayQso": {
+      "title": "MAYDAY Emergency Call",
+      "description": "Learn how to correctly respond when hearing a MAYDAY distress call. Practice immediate recognition, proper acknowledgement, asking only essential questions, and maintaining frequency discipline."
     }
   },
 
@@ -387,6 +391,15 @@
         "Yield the frequency promptly",
         "Keep responses minimal and efficient",
         "Resume or end QSO appropriately"
+      ]
+    },
+    "maydayQso": {
+      "objectives": [
+        "Recognize a MAYDAY distress call immediately",
+        "Stop all other transmissions",
+        "Acknowledge the MAYDAY call correctly",
+        "Ask only essential questions",
+        "Maintain frequency discipline"
       ]
     }
   },
@@ -1411,6 +1424,176 @@
           "qrt": {
             "text": "This is [CALLSIGN] going QRT. 73 to all.",
             "feedback": "Also fine - you may choose to end your session after the interruption."
+          }
+        }
+      }
+    },
+    "mayday-qso": {
+      "mayday-call": {
+        "text": "MAYDAY MAYDAY MAYDAY. This is sailing vessel Aurora, sailing vessel Aurora, sailing vessel Aurora. MAYDAY. Position 44 degrees 52 minutes North, 13 degrees 47 minutes East. We are taking on water and require immediate assistance. Two persons on board. Over.",
+        "hints": [
+          "MAYDAY is the international distress signal - highest priority",
+          "The vessel gives position, nature of emergency, and persons aboard",
+          "This is real emergency traffic - respond if you can assist"
+        ],
+        "explanation": "MAYDAY (from French \"m'aider\" - help me) is the most serious distress call. It's repeated three times, followed by vessel identification three times, then \"MAYDAY\" again, position, nature of distress, and number of persons."
+      },
+      "user-acknowledge": {
+        "text": "MAYDAY Aurora, MAYDAY Aurora. This is [CALLSIGN]. Received your MAYDAY. I am copying you. Over.",
+        "hints": [
+          "Say \"MAYDAY\" followed by the vessel name",
+          "Identify yourself",
+          "Confirm you received their distress call",
+          "Keep it short and clear"
+        ],
+        "explanation": "When acknowledging a MAYDAY, address the vessel with \"MAYDAY [vessel name]\" to confirm you're responding to the distress call. Let them know you're copying (receiving) them.",
+        "options": {
+          "correct-ack": {
+            "text": "MAYDAY Aurora, MAYDAY Aurora. This is [CALLSIGN]. Received your MAYDAY. I am copying you. Over.",
+            "feedback": "Correct MAYDAY acknowledgement format. You let them know help is listening."
+          },
+          "short-ack": {
+            "text": "Aurora, this is [CALLSIGN], I copy your MAYDAY. Standing by.",
+            "feedback": "Acceptable acknowledgement. The distress station knows someone heard them."
+          },
+          "too-casual": {
+            "text": "Aurora, hi there, what's happening? Do you need help?",
+            "feedback": "Too casual for MAYDAY. Use proper distress communication format."
+          }
+        },
+        "validation": {
+          "acknowledgeMayday": "Acknowledge the MAYDAY properly",
+          "useMaydayAurora": "Use \"MAYDAY Aurora\" and confirm you received the call"
+        }
+      },
+      "distress-response": {
+        "text": "[CALLSIGN], Aurora. Thank you. We have contacted Coast Guard on channel 16. Can you relay our position to any nearby vessels? We are 12 nautical miles southwest of Rovinj, Croatia.",
+        "hints": [
+          "They have contacted Coast Guard - proper authorities notified",
+          "They request relay assistance",
+          "They give more location details"
+        ],
+        "explanation": "The distress vessel has contacted proper authorities (Coast Guard). They're asking you to help relay their position. This is a legitimate request you can assist with."
+      },
+      "user-confirm-relay": {
+        "text": "Aurora, [CALLSIGN]. Understood. I will relay your position: 12 nautical miles southwest of Rovinj. Is Coast Guard en route? Over.",
+        "hints": [
+          "Confirm you understood their request",
+          "Repeat critical information (position)",
+          "Ask only essential questions",
+          "Don't overwhelm them with questions"
+        ],
+        "explanation": "In distress situations, keep communications minimal and essential. Repeat back critical information to confirm accuracy. Only ask questions that directly help the rescue.",
+        "options": {
+          "confirm-relay": {
+            "text": "Aurora, [CALLSIGN]. Understood. I will relay your position: 12 nautical miles southwest of Rovinj, Croatia. Is Coast Guard responding? Over.",
+            "feedback": "Good. You confirmed the position and asked one essential question."
+          },
+          "just-confirm": {
+            "text": "Aurora, [CALLSIGN]. Copy your position. Standing by to relay. Over.",
+            "feedback": "Good. Short and confirms you will assist."
+          },
+          "too-many-questions": {
+            "text": "Aurora, what happened? How big is the leak? What kind of boat are you? How long can you stay afloat?",
+            "feedback": "Too many questions. Only ask what is essential. They need to focus on their emergency."
+          }
+        }
+      },
+      "distress-update": {
+        "text": "[CALLSIGN], Aurora. Coast Guard confirms they are dispatching. Estimated 30 minutes. We are pumping but taking water faster. Will keep this frequency monitored. Please ask all stations to keep frequency clear.",
+        "hints": [
+          "Help is on the way - 30 minutes",
+          "Situation is serious but being managed",
+          "They request frequency be kept clear"
+        ],
+        "explanation": "The distress vessel provides a status update. Help is coming. They request the frequency be kept clear for emergency traffic. This is your cue to help enforce frequency discipline."
+      },
+      "user-broadcast": {
+        "text": "All stations, all stations. This is [CALLSIGN]. MAYDAY in progress. Sailing vessel Aurora in distress, 12 miles southwest of Rovinj. All stations please keep this frequency clear for emergency traffic. [CALLSIGN].",
+        "hints": [
+          "Address all stations",
+          "Announce MAYDAY traffic in progress",
+          "Give brief situation summary",
+          "Request frequency be kept clear"
+        ],
+        "explanation": "When asked to help keep a frequency clear during an emergency, make a brief broadcast to inform other stations. This prevents well-meaning stations from interfering with emergency communications.",
+        "options": {
+          "proper-broadcast": {
+            "text": "All stations, all stations. This is [CALLSIGN]. MAYDAY in progress. Vessel Aurora in distress southwest of Rovinj. Please keep frequency clear for emergency traffic. [CALLSIGN].",
+            "feedback": "Excellent. You broadcast the situation and requested frequency discipline."
+          },
+          "short-broadcast": {
+            "text": "All stations, MAYDAY traffic in progress. Keep this frequency clear. [CALLSIGN].",
+            "feedback": "Good. Short but effective."
+          },
+          "no-broadcast": {
+            "text": "[Say nothing - just monitor]",
+            "feedback": "You were asked to help keep the frequency clear. A brief broadcast helps other stations know."
+          }
+        }
+      },
+      "other-station-asks": {
+        "text": "Station calling about MAYDAY, this is I4XXX. What is happening? Can you give more details? I am near Trieste.",
+        "hints": [
+          "Another station heard your broadcast",
+          "They're asking for information",
+          "Keep response brief - don't start chatting"
+        ],
+        "explanation": "Other stations may hear your broadcast and want information. Provide only essential details and remind them to keep the frequency clear."
+      },
+      "user-brief-response": {
+        "text": "I4XXX, [CALLSIGN]. Vessel Aurora taking water, 12 miles SW Rovinj. Coast Guard en route. Please monitor only, keep frequency clear. [CALLSIGN].",
+        "hints": [
+          "Keep it brief",
+          "Give only essential facts",
+          "Remind them to keep frequency clear",
+          "Don't start a conversation"
+        ],
+        "explanation": "When other stations inquire, provide brief essential information and remind them of the emergency. Do not engage in extended conversation.",
+        "options": {
+          "brief-info": {
+            "text": "I4XXX, [CALLSIGN]. Vessel taking water, 12 miles SW Rovinj. Coast Guard responding. Monitor only please, keep frequency clear.",
+            "feedback": "Perfect. Brief essential information, reminder to monitor only."
+          },
+          "redirect": {
+            "text": "I4XXX, MAYDAY traffic. Keep frequency clear, monitor only. [CALLSIGN].",
+            "feedback": "Good. Direct and maintains discipline."
+          },
+          "long-explanation": {
+            "text": "I4XXX, so there's this sailing boat called Aurora and they're sinking somewhere near Croatia, the Coast Guard is coming but it might take 30 minutes...",
+            "feedback": "Too long. Keep emergency communications brief and clear."
+          }
+        }
+      },
+      "rescue-arrives": {
+        "text": "[CALLSIGN], Aurora. Coast Guard vessel now in sight. They are approaching. Thank you for your assistance. We will switch to channel 16 for coordination. Aurora clear on this frequency.",
+        "hints": [
+          "Rescue has arrived",
+          "They are switching to Coast Guard channel",
+          "The emergency on this frequency is concluding"
+        ],
+        "explanation": "The Coast Guard has arrived. The distress vessel is switching to the proper maritime channel for rescue coordination. The emergency traffic on this amateur frequency is concluding."
+      },
+      "user-final": {
+        "text": "Aurora, [CALLSIGN]. Glad help arrived. Good luck and safe rescue. All stations, MAYDAY traffic concluded on this frequency. [CALLSIGN] clear.",
+        "hints": [
+          "Acknowledge the distress vessel briefly",
+          "Announce that MAYDAY traffic is concluded",
+          "Release the frequency for normal use"
+        ],
+        "explanation": "You handled a MAYDAY situation correctly: immediate acknowledgement, relaying information, maintaining frequency discipline, and professional conduct throughout. These skills could help save lives.",
+        "options": {
+          "proper-close": {
+            "text": "Aurora, [CALLSIGN]. Glad help arrived. Good luck. All stations, MAYDAY traffic concluded. Frequency clear. [CALLSIGN].",
+            "feedback": "Excellent. Brief acknowledgement to vessel, announcement that emergency is concluded."
+          },
+          "short-close": {
+            "text": "Aurora, good luck. All stations, MAYDAY concluded. [CALLSIGN] clear.",
+            "feedback": "Good. Brief and professional."
+          },
+          "too-casual": {
+            "text": "Whew, glad that's over! So everyone, we can go back to normal now...",
+            "feedback": "Maintain professional demeanor even when emergency concludes."
           }
         }
       }
