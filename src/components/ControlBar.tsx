@@ -85,11 +85,11 @@ export function ControlBar({
           {!awaitingInput && (
             <button
               onClick={onAdvance}
-              className="flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg font-medium
-                bg-green-500 hover:bg-green-600 active:bg-green-700 text-white transition-colors min-h-[44px]"
+              className="flex items-center gap-2 px-6 py-3 rounded-lg font-bold text-lg
+                bg-green-500 hover:bg-green-600 active:bg-green-700 text-white transition-colors min-h-[48px] shadow-lg"
             >
               <StepIcon />
-              <span className="hidden xs:inline">{t('controls.continue')}</span>
+              <span>{t('controls.continue')}</span>
             </button>
           )}
 
