@@ -60,10 +60,10 @@ export function ScenarioSelector({
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <h2 className="text-2xl font-bold text-slate-100 mb-2">
+        <h2 className="text-2xl font-bold text-gray-800 dark:text-slate-100 mb-2">
           {t('scenarios.choose')}
         </h2>
-        <p className="text-slate-400">
+        <p className="text-gray-600 dark:text-slate-400">
           {t('scenarios.selectType')}
         </p>
       </div>
@@ -81,8 +81,8 @@ export function ScenarioSelector({
               className={`
                 text-left p-4 rounded-xl border-2 transition-all duration-200
                 ${isSelected
-                  ? 'border-green-500 bg-green-500/20 ring-2 ring-green-500/30'
-                  : 'border-dark-border bg-dark-secondary hover:border-slate-500 hover:shadow-md'
+                  ? 'border-green-500 bg-green-50 dark:bg-green-500/20 ring-2 ring-green-200 dark:ring-green-500/30'
+                  : 'border-gray-200 dark:border-dark-border bg-white dark:bg-dark-secondary hover:border-gray-300 dark:hover:border-slate-500 hover:shadow-md'
                 }
               `}
             >
@@ -91,10 +91,10 @@ export function ScenarioSelector({
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">{category?.icon}</span>
                   <div>
-                    <h3 className="font-bold text-slate-100">
+                    <h3 className="font-bold text-gray-800 dark:text-slate-100">
                       {t(`scenarios.${scenarioKey}.title`)}
                     </h3>
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-gray-500 dark:text-slate-500">
                       {t(`categories.${scenario.category}`)}
                     </span>
                   </div>
@@ -108,7 +108,7 @@ export function ScenarioSelector({
                       className={`w-2 h-2 rounded-full ${
                         level <= scenario.difficulty
                           ? 'bg-yellow-400'
-                          : 'bg-slate-600'
+                          : 'bg-gray-200 dark:bg-slate-600'
                       }`}
                     />
                   ))}
@@ -116,12 +116,12 @@ export function ScenarioSelector({
               </div>
 
               {/* Description */}
-              <p className="text-sm text-slate-400 mb-3">
+              <p className="text-sm text-gray-600 dark:text-slate-400 mb-3">
                 {t(`scenarios.${scenarioKey}.description`)}
               </p>
 
               {/* Meta info */}
-              <div className="flex items-center gap-4 text-xs text-slate-500">
+              <div className="flex items-center gap-4 text-xs text-gray-500 dark:text-slate-500">
                 <span className="flex items-center gap-1">
                   <ClockIcon />
                   ~{scenario.duration} {t('scenarios.minutes')}
@@ -140,14 +140,14 @@ export function ScenarioSelector({
 
               {/* Learning objectives (collapsed by default, shown on selection) */}
               {isSelected && (
-                <div className="mt-3 pt-3 border-t border-dark-border">
-                  <div className="text-xs font-semibold text-slate-300 mb-2">
+                <div className="mt-3 pt-3 border-t border-gray-200 dark:border-dark-border">
+                  <div className="text-xs font-semibold text-gray-700 dark:text-slate-300 mb-2">
                     {t('scenarios.whatYouWillLearn')}
                   </div>
-                  <ul className="text-xs text-slate-400 space-y-1">
+                  <ul className="text-xs text-gray-600 dark:text-slate-400 space-y-1">
                     {(t(`scenarioContent.${scenarioKey}.objectives`, { returnObjects: true }) as string[]).map((obj, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <span className="text-green-400 mt-0.5">✓</span>
+                        <span className="text-green-500 dark:text-green-400 mt-0.5">✓</span>
                         {obj}
                       </li>
                     ))}

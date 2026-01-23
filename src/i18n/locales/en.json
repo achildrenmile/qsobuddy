@@ -4,6 +4,11 @@
     "subtitle": "Learn Amateur Radio QSOs",
     "description": "Learn how to conduct amateur radio conversations (QSOs) through interactive, comic-style scenarios. Perfect for new hams or anyone wanting to practice POTA, SOTA, or contest operating."
   },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "auto": "Auto"
+  },
   "welcome": {
     "title": "Welcome to QSO Buddy! 👋",
     "description": "Learn how to conduct amateur radio conversations (QSOs) through interactive, comic-style scenarios. Perfect for new hams or anyone wanting to practice POTA, SOTA, or contest operating."

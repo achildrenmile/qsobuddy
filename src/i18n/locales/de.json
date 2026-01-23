@@ -4,6 +4,11 @@
     "subtitle": "Lerne Amateurfunk-QSOs",
     "description": "Lerne Amateurfunk-Gespräche (QSOs) durch interaktive, comic-artige Szenarien. Perfekt für neue Funkamateure oder erfahrene Operatoren, die POTA, SOTA oder Contest-Betrieb üben möchten."
   },
+  "theme": {
+    "light": "Hell",
+    "dark": "Dunkel",
+    "auto": "Automatisch"
+  },
   "welcome": {
     "title": "Willkommen bei QSO Buddy! 👋",
     "description": "Lerne Amateurfunk-Gespräche (QSOs) durch interaktive, comic-artige Szenarien. Perfekt für neue Funkamateure oder erfahrene Operatoren, die POTA, SOTA oder Contest-Betrieb üben möchten."

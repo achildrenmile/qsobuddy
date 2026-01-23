@@ -16,9 +16,14 @@
   }
 
   body {
-    @apply bg-dark-primary text-slate-100;
+    @apply bg-gray-100 text-gray-900;
     font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto,
       'Helvetica Neue', Arial, sans-serif;
+  }
+
+  /* Dark mode body */
+  .dark body {
+    @apply bg-dark-primary text-slate-100;
   }
 
   /* Smooth scrolling */
