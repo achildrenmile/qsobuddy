@@ -3597,5 +3597,130 @@
       "content5": "Du bist bereit! Wähle ein Szenario und starte dein erstes QSO. Viel Spaß und 73!",
       "complete": "Geschafft!"
     }
+  },
+  "help": {
+    "title": "Hilfe",
+    "close": "Schließen",
+    "searchPlaceholder": "Suche nach Themen...",
+    "allTopics": "Alle",
+    "noResults": "Keine passenden Themen gefunden.",
+    "relatedTopics": "Verwandte Themen",
+    "footer": "Drücke Esc zum Schließen",
+    "openHelp": "Hilfe öffnen",
+    "categories": {
+      "basics": "Grundlagen",
+      "modes": "Modi",
+      "qsoFlow": "QSO-Ablauf",
+      "qCodes": "Q-Gruppen",
+      "phonetics": "Buchstabieren",
+      "ui": "Bedienung",
+      "tips": "Tipps"
+    },
+    "topics": {
+      "whatIsQso": {
+        "title": "Was ist ein QSO?",
+        "content": "Ein QSO ist ein Funkkontakt zwischen Amateurfunkstationen. Der Begriff stammt aus den Q-Gruppen und bedeutet \"Ich kann mit ... verkehren\".\n\nEin QSO besteht typischerweise aus:\n• Anruf (CQ oder direkter Anruf)\n• Antwort mit Rufzeichen\n• Austausch von Informationen\n• Verabschiedung mit 73"
+      },
+      "callsigns": {
+        "title": "Rufzeichen verstehen",
+        "content": "Jeder lizenzierte Funkamateur hat ein einzigartiges Rufzeichen. Es besteht aus:\n\n• Präfix: Zeigt das Land (DL = Deutschland, OE = Österreich)\n• Ziffer: Oft die Region\n• Suffix: Persönliche Buchstaben\n\nBeispiele:\nDL1ABC - Deutschland\nOE5XYZ - Österreich\nHB9QRS - Schweiz"
+      },
+      "signalReports": {
+        "title": "Signalrapporte (RST)",
+        "content": "Signalrapporte beschreiben die Empfangsqualität:\n\n• R (Readability): Lesbarkeit 1-5\n• S (Strength): Signalstärke 1-9\n• T (Tone): Nur bei CW\n\nBei SSB verwendet man meist RS:\n• 59 = Perfekt verständlich, sehr stark\n• 55 = Gut verständlich, mittel\n• 33 = Schwer verständlich, schwach"
+      },
+      "qsoStructure": {
+        "title": "Aufbau eines QSO",
+        "content": "Ein typisches QSO folgt diesem Ablauf:\n\n1. CQ-Ruf oder Antwort auf CQ\n2. Begrüßung und Rufzeichenbestätigung\n3. Austausch: Namen, QTH, Signalrapport\n4. Optionaler Plausch (Wetter, Equipment)\n5. Verabschiedung mit 73\n6. Rufzeichennennung am Ende"
+      },
+      "watchMode": {
+        "title": "Beobachten-Modus",
+        "content": "Im Beobachten-Modus siehst du ein komplettes QSO automatisch ablaufen. Ideal zum Lernen!\n\n• Beobachte den Ablauf\n• Lies die Erklärungen\n• Klicke auf Q-Gruppen für Details\n• Kein Zeitdruck, kein Eingeben"
+      },
+      "guidedMode": {
+        "title": "Geführter Modus",
+        "content": "Im geführten Modus wählst du aus vorgegebenen Antworten:\n\n• Mehrere Optionen werden angezeigt\n• Wähle die passendste Antwort\n• Sofortiges Feedback\n• Lerne durch Ausprobieren"
+      },
+      "freeMode": {
+        "title": "Freier Modus",
+        "content": "Im freien Modus gibst du deine Antworten selbst ein:\n\n• Tippe deine Antwort\n• Das System prüft auf Korrektheit\n• Hinweise bei Fehlern\n• Beste Vorbereitung auf echte QSOs"
+      },
+      "pileupMode": {
+        "title": "Pile-Up Modus",
+        "content": "Im Pile-Up Modus übst du das Arbeiten mit mehreren Anrufern:\n\n• Mehrere Stationen rufen gleichzeitig\n• Wähle eine Station aus\n• Gib den korrekten Report\n• Steigere deine Geschwindigkeit\n\nWichtig für DX und Contest-Betrieb!"
+      },
+      "cqCalling": {
+        "title": "CQ rufen",
+        "content": "CQ ist der allgemeine Anruf an alle Stationen:\n\n\"CQ CQ CQ, hier ist [Rufzeichen], [Rufzeichen buchstabiert], CQ und kommen.\"\n\n• 2-3 mal CQ\n• Rufzeichen 2 mal, einmal phonetisch\n• \"kommen\" oder \"over\" am Ende\n• Dann auf Antwort warten"
+      },
+      "answeringCq": {
+        "title": "Auf CQ antworten",
+        "content": "Wenn du einen CQ-Ruf hörst:\n\n\"[Deren Rufzeichen], hier ist [Dein Rufzeichen], [buchstabiert].\"\n\n• Erst deren Rufzeichen nennen\n• Dann dein Rufzeichen\n• Phonetisch buchstabieren\n• Kurz und klar sein"
+      },
+      "exchangeInfo": {
+        "title": "Informationen austauschen",
+        "content": "Nach der Verbindungsaufnahme tauscht ihr Infos aus:\n\n• Name (\"Hier ist Klaus\")\n• QTH/Standort (\"QTH Berlin\")\n• Signalrapport (\"Du bist 59\")\n• Optional: Wetter, Equipment, etc.\n\nHöre gut zu und notiere die Infos!"
+      },
+      "endingQso": {
+        "title": "QSO beenden",
+        "content": "Ein QSO wird freundlich beendet:\n\n\"Vielen Dank für das QSO, [Name]. 73 und alles Gute. [Rufzeichen], Ende.\"\n\n• 73 = Beste Grüße\n• Rufzeichen am Ende nennen\n• QRT oder Ende signalisiert Abschluss"
+      },
+      "turnTaking": {
+        "title": "Gesprächsführung",
+        "content": "Im Funk spricht nur einer:\n\n• \"Kommen\" oder \"over\" = Du bist dran\n• Warte bis die Gegenstelle fertig ist\n• Unterbrich nicht\n• Bei Problemen: \"Break\" oder \"QRZ?\""
+      },
+      "qCodesIntro": {
+        "title": "Was sind Q-Gruppen?",
+        "content": "Q-Gruppen sind internationale Abkürzungen:\n\n• Beginnen alle mit Q\n• Ursprünglich für Morsetelegrafie\n• Heute auch in Sprache verwendet\n• Können Frage oder Aussage sein\n\nAls Frage mit ? am Ende,\nals Aussage mit Information dahinter."
+      },
+      "commonQCodes": {
+        "title": "Wichtige Q-Gruppen",
+        "content": "Die häufigsten Q-Gruppen:\n\n• QTH - Standort (\"QTH Berlin\")\n• QSL - Bestätigung (\"QSL, verstanden\")\n• QRZ - Wer ruft? (\"QRZ?\")\n• QRM - Störung durch andere Stationen\n• QRN - Atmosphärische Störungen\n• QSB - Schwund (Fading)\n• QRT - Ich beende die Sendung\n• QRV - Ich bin bereit"
+      },
+      "qCodesQuestions": {
+        "title": "Frage oder Aussage?",
+        "content": "Q-Gruppen können beides sein:\n\nAls Frage:\n• QTH? = Wo bist du?\n• QSL? = Hast du verstanden?\n\nAls Aussage:\n• QTH Berlin = Ich bin in Berlin\n• QSL = Verstanden\n\nDer Kontext zeigt die Bedeutung."
+      },
+      "phoneticsAlphabet": {
+        "title": "NATO Buchstabieralphabet",
+        "content": "Zum eindeutigen Buchstabieren:\n\nA-Alpha, B-Bravo, C-Charlie,\nD-Delta, E-Echo, F-Foxtrot,\nG-Golf, H-Hotel, I-India,\nJ-Juliet, K-Kilo, L-Lima,\nM-Mike, N-November, O-Oscar,\nP-Papa, Q-Quebec, R-Romeo,\nS-Sierra, T-Tango, U-Uniform,\nV-Victor, W-Whiskey, X-X-ray,\nY-Yankee, Z-Zulu"
+      },
+      "phoneticsNumbers": {
+        "title": "Zahlen sprechen",
+        "content": "Zahlen werden einzeln gesprochen:\n\n0 - Zero/Null\n1 - One/Eins\n2 - Two/Zwo (nicht Zwei!)\n3 - Three/Drei\n4 - Four/Vier\n5 - Five/Fünf\n6 - Six/Sechs\n7 - Seven/Sieben\n8 - Eight/Acht\n9 - Niner/Neun\n\nZwo statt Zwei zur Unterscheidung von Drei."
+      },
+      "whenPhonetics": {
+        "title": "Wann buchstabieren?",
+        "content": "Phonetisch buchstabieren bei:\n\n• Rufzeichen (immer empfohlen)\n• Namen bei schlechtem Empfang\n• Ungewöhnlichen Wörtern\n• QTH bei erstem Kontakt\n• Wenn die Gegenstelle nachfragt\n\nBei gutem Signal reicht oft normales Sprechen."
+      },
+      "uiScenarios": {
+        "title": "Szenarien auswählen",
+        "content": "Auf der Startseite findest du verschiedene Szenarien:\n\n• Lässiges QSO - Einfacher Einstieg\n• POTA/SOTA - Outdoor-Aktivierungen\n• Contest - Schnelle Kontakte\n• Repeater - Relais-Betrieb\n• Satellit - Spezielle Technik\n\nWähle nach Interesse und Erfahrung."
+      },
+      "uiProgress": {
+        "title": "Fortschritt verfolgen",
+        "content": "Dein Q-Gruppen-Fortschritt wird angezeigt:\n\n• Balken zeigt gelernte Q-Gruppen\n• Klicke darauf für das Glossar\n• Grün = gelernt\n• Grau = noch offen\n\nMit jedem QSO lernst du mehr!"
+      },
+      "uiSettings": {
+        "title": "Einstellungen",
+        "content": "Auf der Startseite kannst du einstellen:\n\n• Dein Rufzeichen\n• Deinen Namen\n• Die Sprache (DE/EN)\n\nDein Rufzeichen wird in den Übungen verwendet, damit es realistischer wird."
+      },
+      "tipsBeginners": {
+        "title": "Tipps für Anfänger",
+        "content": "So gelingt der Einstieg:\n\n1. Starte mit \"Beobachten\" Modus\n2. Wähle einfache Szenarien\n3. Lerne die wichtigsten Q-Gruppen\n4. Übe das Buchstabieren\n5. Keine Angst vor Fehlern!\n\nJeder hat mal angefangen."
+      },
+      "tipsPractice": {
+        "title": "Effektiv üben",
+        "content": "So wirst du besser:\n\n• Regelmäßig kurze Sessions\n• Steigere langsam den Schwierigkeitsgrad\n• Wechsle zwischen Modi\n• Wiederhole schwierige Szenarien\n• Höre echten Funkverkehr (WebSDR)"
+      },
+      "tipsEtiquette": {
+        "title": "Funk-Etikette",
+        "content": "Gute Umgangsformen im Funk:\n\n• Immer höflich und freundlich\n• Nicht unterbrechen\n• Rufzeichen korrekt nennen\n• Auf Fragen antworten\n• 73 zum Abschluss\n• Bei Störungen geduldig bleiben"
+      },
+      "tipsPotaSota": {
+        "title": "POTA & SOTA Tipps",
+        "content": "Bei Outdoor-Aktivierungen:\n\n• Park/Gipfel-Referenz bereithalten\n• Kurze, effiziente Kontakte\n• Signal-Report und Referenz austauschen\n• Bei Pile-Up: Ruhig bleiben\n• Logs zeitnah hochladen\n\nPOTA = Parks on the Air\nSOTA = Summits on the Air"
+      }
+    }
   }
 }

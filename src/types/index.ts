@@ -617,3 +617,79 @@ export interface TutorialProgress {
   /** Modules that have been viewed */
   viewedModules: TutorialModule[];
 }
+
+// ============================================================================
+// HELP SYSTEM
+// ============================================================================
+
+/**
+ * Help topic categories
+ */
+export type HelpCategory =
+  | 'basics'
+  | 'modes'
+  | 'qso-flow'
+  | 'q-codes'
+  | 'phonetics'
+  | 'ui'
+  | 'tips';
+
+/**
+ * A single help topic
+ */
+export interface HelpTopic {
+  /** Unique topic ID */
+  id: string;
+
+  /** Category for organization */
+  category: HelpCategory;
+
+  /** Translation key for title */
+  titleKey: string;
+
+  /** Translation key for content */
+  contentKey: string;
+
+  /** Keywords for search (translation keys) */
+  keywords: string[];
+
+  /** Related topic IDs */
+  relatedTopics?: string[];
+
+  /** Contexts where this topic is relevant */
+  relevantContexts?: HelpContext[];
+}
+
+/**
+ * Context for contextual help
+ */
+export interface HelpContext {
+  /** Current view/screen */
+  view?: string;
+
+  /** Current mode */
+  mode?: Mode;
+
+  /** Current scenario category */
+  scenarioCategory?: ScenarioCategory;
+
+  /** Current QSO phase */
+  qsoPhase?: TransmissionType;
+}
+
+/**
+ * Help panel state
+ */
+export interface HelpState {
+  /** Whether help panel is open */
+  isOpen: boolean;
+
+  /** Currently selected category */
+  selectedCategory: HelpCategory | 'all';
+
+  /** Search query */
+  searchQuery: string;
+
+  /** Currently expanded topic ID */
+  expandedTopicId: string | null;
+}

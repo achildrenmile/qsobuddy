@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { useScenario } from './hooks/useScenario';
 import { useQGroupTracker } from './hooks/useQGroupTracker';
 import { useTutorial } from './hooks/useTutorial';
+import { useHelp } from './hooks/useHelp';
 import { QSOScene } from './components/QSOScene';
 import { ScenarioSelector } from './components/ScenarioSelector';
 import { ModeSelector } from './components/ModeSelector';
@@ -21,6 +22,7 @@ import { LegalPage } from './components/LegalPage';
 import { QGroupGlossary } from './components/QGroupGlossary';
 import { PileUpScene } from './components/PileUpScene';
 import { TutorialOverlay } from './components/TutorialOverlay';
+import { HelpPanel, HelpButton } from './components/HelpPanel';
 import { ALL_SCENARIOS } from './data/scenarios';
 import { ALL_PILEUP_SCENARIOS } from './data/pileup-scenarios/dx-pileup';
 import type { Scenario, PileUpScenario } from './types';
@@ -52,6 +54,9 @@ function App() {
 
   // Tutorial for onboarding
   const tutorial = useTutorial();
+
+  // Help system
+  const help = useHelp();
 
   // Handle scenario selection
   const handleSelectScenario = useCallback((s: Scenario) => {
@@ -467,6 +472,24 @@ function App() {
           isLastStep={tutorial.currentStepNumber === tutorial.totalSteps}
         />
       )}
+
+      {/* Help Button - always visible unless tutorial is active */}
+      {!tutorial.state.isActive && (
+        <HelpButton onClick={help.toggle} />
+      )}
+
+      {/* Help Panel */}
+      <HelpPanel
+        isOpen={help.state.isOpen}
+        selectedCategory={help.state.selectedCategory}
+        searchQuery={help.state.searchQuery}
+        expandedTopicId={help.state.expandedTopicId}
+        topics={help.filteredTopics}
+        onClose={help.close}
+        onSetCategory={help.setCategory}
+        onSetSearchQuery={help.setSearchQuery}
+        onExpandTopic={help.expandTopic}
+      />
     </div>
   );
 }

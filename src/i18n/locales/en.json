@@ -3597,5 +3597,130 @@
       "content5": "You're ready! Choose a scenario and start your first QSO. Have fun and 73!",
       "complete": "All done!"
     }
+  },
+  "help": {
+    "title": "Help",
+    "close": "Close",
+    "searchPlaceholder": "Search topics...",
+    "allTopics": "All",
+    "noResults": "No matching topics found.",
+    "relatedTopics": "Related topics",
+    "footer": "Press Esc to close",
+    "openHelp": "Open help",
+    "categories": {
+      "basics": "Basics",
+      "modes": "Modes",
+      "qsoFlow": "QSO Flow",
+      "qCodes": "Q-Codes",
+      "phonetics": "Phonetics",
+      "ui": "Interface",
+      "tips": "Tips"
+    },
+    "topics": {
+      "whatIsQso": {
+        "title": "What is a QSO?",
+        "content": "A QSO is a radio contact between amateur radio stations. The term comes from Q-codes and means \"I can communicate with...\".\n\nA QSO typically consists of:\n• Call (CQ or direct call)\n• Response with callsign\n• Exchange of information\n• Farewell with 73"
+      },
+      "callsigns": {
+        "title": "Understanding Callsigns",
+        "content": "Every licensed amateur has a unique callsign consisting of:\n\n• Prefix: Shows the country (W = USA, G = UK)\n• Number: Often the region\n• Suffix: Personal letters\n\nExamples:\nW1ABC - USA\nG3XYZ - UK\nVK2QRS - Australia"
+      },
+      "signalReports": {
+        "title": "Signal Reports (RST)",
+        "content": "Signal reports describe reception quality:\n\n• R (Readability): 1-5\n• S (Strength): 1-9\n• T (Tone): CW only\n\nFor SSB, RS is used:\n• 59 = Perfectly readable, very strong\n• 55 = Good readability, moderate\n• 33 = Difficult to read, weak"
+      },
+      "qsoStructure": {
+        "title": "QSO Structure",
+        "content": "A typical QSO follows this flow:\n\n1. CQ call or response to CQ\n2. Greeting and callsign confirmation\n3. Exchange: Name, QTH, signal report\n4. Optional chat (weather, equipment)\n5. Farewell with 73\n6. Final callsign"
+      },
+      "watchMode": {
+        "title": "Watch Mode",
+        "content": "In Watch mode, you observe a complete QSO automatically. Ideal for learning!\n\n• Watch the flow\n• Read explanations\n• Click Q-codes for details\n• No time pressure, no input needed"
+      },
+      "guidedMode": {
+        "title": "Guided Mode",
+        "content": "In Guided mode, you choose from given responses:\n\n• Multiple options are shown\n• Select the best answer\n• Instant feedback\n• Learn by trying"
+      },
+      "freeMode": {
+        "title": "Free Mode",
+        "content": "In Free mode, you type your own responses:\n\n• Type your answer\n• System checks correctness\n• Hints on errors\n• Best preparation for real QSOs"
+      },
+      "pileupMode": {
+        "title": "Pile-Up Mode",
+        "content": "In Pile-Up mode, you practice working multiple callers:\n\n• Multiple stations call simultaneously\n• Select one station\n• Give the correct report\n• Increase your speed\n\nImportant for DX and contest operating!"
+      },
+      "cqCalling": {
+        "title": "Calling CQ",
+        "content": "CQ is the general call to all stations:\n\n\"CQ CQ CQ, this is [callsign], [callsign phonetically], CQ and standing by.\"\n\n• Say CQ 2-3 times\n• Callsign twice, once phonetically\n• \"standing by\" or \"over\" at the end\n• Then wait for responses"
+      },
+      "answeringCq": {
+        "title": "Answering CQ",
+        "content": "When you hear a CQ call:\n\n\"[Their callsign], this is [Your callsign], [spelled phonetically].\"\n\n• Say their callsign first\n• Then your callsign\n• Spell phonetically\n• Be brief and clear"
+      },
+      "exchangeInfo": {
+        "title": "Exchanging Information",
+        "content": "After making contact, you exchange info:\n\n• Name (\"My name is John\")\n• QTH/Location (\"QTH New York\")\n• Signal report (\"You're 59\")\n• Optional: Weather, equipment, etc.\n\nListen carefully and take notes!"
+      },
+      "endingQso": {
+        "title": "Ending a QSO",
+        "content": "A QSO is ended politely:\n\n\"Thanks for the QSO, [Name]. 73 and all the best. [Callsign], clear.\"\n\n• 73 = Best regards\n• Say your callsign at the end\n• QRT or clear signals you're done"
+      },
+      "turnTaking": {
+        "title": "Turn-Taking",
+        "content": "In radio, only one speaks:\n\n• \"Over\" or \"go ahead\" = Your turn\n• Wait until they're finished\n• Don't interrupt\n• If problems: \"Break\" or \"QRZ?\""
+      },
+      "qCodesIntro": {
+        "title": "What are Q-Codes?",
+        "content": "Q-codes are international abbreviations:\n\n• All start with Q\n• Originally for Morse telegraphy\n• Now used in voice too\n• Can be question or statement\n\nAs a question with ? at the end,\nas a statement with information following."
+      },
+      "commonQCodes": {
+        "title": "Common Q-Codes",
+        "content": "The most frequent Q-codes:\n\n• QTH - Location (\"QTH Berlin\")\n• QSL - Confirmation (\"QSL, understood\")\n• QRZ - Who's calling? (\"QRZ?\")\n• QRM - Man-made interference\n• QRN - Atmospheric noise\n• QSB - Fading\n• QRT - I'm ending transmission\n• QRV - I'm ready"
+      },
+      "qCodesQuestions": {
+        "title": "Question or Statement?",
+        "content": "Q-codes can be either:\n\nAs a question:\n• QTH? = Where are you?\n• QSL? = Did you understand?\n\nAs a statement:\n• QTH Berlin = I'm in Berlin\n• QSL = Understood\n\nContext shows the meaning."
+      },
+      "phoneticsAlphabet": {
+        "title": "NATO Phonetic Alphabet",
+        "content": "For clear spelling:\n\nA-Alpha, B-Bravo, C-Charlie,\nD-Delta, E-Echo, F-Foxtrot,\nG-Golf, H-Hotel, I-India,\nJ-Juliet, K-Kilo, L-Lima,\nM-Mike, N-November, O-Oscar,\nP-Papa, Q-Quebec, R-Romeo,\nS-Sierra, T-Tango, U-Uniform,\nV-Victor, W-Whiskey, X-X-ray,\nY-Yankee, Z-Zulu"
+      },
+      "phoneticsNumbers": {
+        "title": "Speaking Numbers",
+        "content": "Numbers are spoken individually:\n\n0 - Zero\n1 - One\n2 - Two\n3 - Three (tree)\n4 - Four (fower)\n5 - Five (fife)\n6 - Six\n7 - Seven\n8 - Eight\n9 - Niner\n\nNiner avoids confusion with German \"nein\" (no)."
+      },
+      "whenPhonetics": {
+        "title": "When to Spell Phonetically?",
+        "content": "Use phonetics for:\n\n• Callsigns (always recommended)\n• Names with poor reception\n• Unusual words\n• QTH on first contact\n• When asked to repeat\n\nWith good signal, normal speech often suffices."
+      },
+      "uiScenarios": {
+        "title": "Selecting Scenarios",
+        "content": "On the home page you'll find various scenarios:\n\n• Casual QSO - Easy start\n• POTA/SOTA - Outdoor activations\n• Contest - Quick contacts\n• Repeater - Relay operation\n• Satellite - Special techniques\n\nChoose by interest and experience."
+      },
+      "uiProgress": {
+        "title": "Tracking Progress",
+        "content": "Your Q-code progress is shown:\n\n• Bar shows learned Q-codes\n• Click to open glossary\n• Green = learned\n• Gray = not yet\n\nEvery QSO teaches you more!"
+      },
+      "uiSettings": {
+        "title": "Settings",
+        "content": "On the home page you can set:\n\n• Your callsign\n• Your name\n• Language (DE/EN)\n\nYour callsign is used in exercises for realism."
+      },
+      "tipsBeginners": {
+        "title": "Tips for Beginners",
+        "content": "How to get started:\n\n1. Start with Watch mode\n2. Choose easy scenarios\n3. Learn key Q-codes\n4. Practice phonetics\n5. Don't fear mistakes!\n\nEveryone started somewhere."
+      },
+      "tipsPractice": {
+        "title": "Effective Practice",
+        "content": "How to improve:\n\n• Regular short sessions\n• Gradually increase difficulty\n• Switch between modes\n• Repeat challenging scenarios\n• Listen to real traffic (WebSDR)"
+      },
+      "tipsEtiquette": {
+        "title": "Radio Etiquette",
+        "content": "Good manners on the air:\n\n• Always polite and friendly\n• Don't interrupt\n• Say callsigns correctly\n• Answer questions\n• 73 at the end\n• Be patient with interference"
+      },
+      "tipsPotaSota": {
+        "title": "POTA & SOTA Tips",
+        "content": "For outdoor activations:\n\n• Have park/summit reference ready\n• Short, efficient contacts\n• Exchange signal report and reference\n• In pile-ups: Stay calm\n• Upload logs promptly\n\nPOTA = Parks on the Air\nSOTA = Summits on the Air"
+      }
+    }
   }
 }
