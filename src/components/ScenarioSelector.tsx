@@ -49,6 +49,7 @@ export function ScenarioSelector({
       'ssb-calling-qso': 'ssbCallingQso',
       'roundtable-qso': 'roundtableQso',
       '80m-evening-qso': 'eightyMeterEveningQso',
+      '160m-nighttime-qso': 'topBandNighttimeQso',
     };
     return keyMap[id] || id;
   };

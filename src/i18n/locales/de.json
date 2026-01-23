@@ -83,6 +83,10 @@
     "eightyMeterEveningQso": {
       "title": "80m Abend-Runde",
       "description": "Lerne den entspannten Stil von 80-Meter Abend-Ragchews. Übe das Beitreten zu einem bestehenden Gruppen-QSO, längere gesprächige Durchgaben und den Umgang mit QRM und QRN typisch für dieses Band."
+    },
+    "topBandNighttimeQso": {
+      "title": "160m Nacht-QSO",
+      "description": "Lerne den geduldigen, sorgfältigen Betriebsstil für 160 Meter - das \"Top Band\". Übe das Arbeiten sehr schwacher Signale, den Umgang mit hohem Rauschpegel und den Austausch wesentlicher Informationen unter schwierigen Bedingungen."
     }
   },
 
@@ -452,6 +456,15 @@
         "Mit QRM und QRN elegant umgehen",
         "An Gruppen-Diskussionen mit mehreren Stationen teilnehmen",
         "Sich korrekt von einem Gruppen-QSO verabschieden"
+      ]
+    },
+    "topBandNighttimeQso": {
+      "objectives": [
+        "Vor dem Senden sorgfältig zuhören",
+        "Langsam und deutlich sprechen",
+        "Bei Bedarf um Wiederholung bitten",
+        "Austausche kurz aber vollständig halten",
+        "Geduld bei schwachen Signalen üben"
       ]
     }
   },
@@ -2490,6 +2503,208 @@
         "text": "[CALLSIGN], OE3SPW, OE1HWS. 73 [NAME], freu mich darauf dich wieder zu hören. Gute Nacht allerseits. Hier ist OE1HWS, Hans in Wien, geht QRT. Gute Nacht!",
         "hints": [],
         "explanation": "Hans schließt das QSO mit einem warmen Abschied. So enden 80m Abend-Ragchews typischerweise - freundlich, persönlich, mit der Hoffnung sich bald wiederzusehen. Du hast die beste Seite der sozialen Seite des Amateurfunks erlebt."
+      }
+    },
+    "160m-nighttime-qso": {
+      "weak-cq": {
+        "text": "[Sehr schwaches, schwankendes Signal] ...Q... Q... C... Q... hier ist... Golf... Vier... Tango... Papa... Bravo... G4TPB... ruft... CQ... auf... ein... sechzig... Meter... und... hört...",
+        "hints": [
+          "Das ist ein sehr schwaches Signal - höre genau hin",
+          "160m Signale sind oft kaum über dem Rauschen",
+          "Die Station ist G4TPB und ruft CQ",
+          "Beachte das langsame, bewusste Tempo - normal für 160m"
+        ],
+        "explanation": "160 Meter (1.8-2.0 MHz) wird \"Topband\" genannt und ist das anspruchsvollste KW-Amateurfunkband. Signale sind oft sehr schwach, Rauschpegel hoch, und Geduld unerlässlich. Das langsame Ruftempo hilft durch das Rauschen zu kopieren."
+      },
+      "user-listens": {
+        "text": "[Höre sorgfältig um das Rufzeichen zu bestätigen bevor du rufst...]",
+        "hints": [
+          "Auf 160m ist es klug zu bestätigen dass du das Rufzeichen richtig gehört hast",
+          "Auf ein weiteres CQ zu warten hilft zu verifizieren",
+          "Aber wenn die Ausbreitung kurz ist, könnte jetzt rufen besser sein"
+        ],
+        "explanation": "Auf 160m können Signale schnell schwinden. Wenn du sicher bist das Rufzeichen gehört zu haben, könnte schnelles Rufen klug sein. Wenn unsicher, warte auf eine Wiederholung. Beide Ansätze haben ihre Berechtigung.",
+        "options": {
+          "listen-more": {
+            "text": "[Warte und höre auf ein weiteres CQ um das Rufzeichen zu bestätigen]",
+            "feedback": "Guter Instinkt! Auf 160m ist es weise zu bestätigen was du gehört hast bevor du rufst."
+          },
+          "call-now": {
+            "text": "G4TPB, hier ist [CALLSIGN].",
+            "feedback": "Du bist zuversichtlich dass du richtig kopiert hast. Mal sehen ob er dich hört."
+          }
+        }
+      },
+      "second-cq": {
+        "text": "[Signal etwas stärker] CQ... CQ... CQ... hier ist... G4TPB... Golf... Vier... Tango... Papa... Bravo... in Cornwall... ruft CQ... ein sechzig... und hört...",
+        "hints": [
+          "Das Signal ist jetzt etwas stärker - QSB zu deinem Vorteil",
+          "Du hörst deutlich G4TPB in Cornwall",
+          "Das ist deine Chance zu rufen",
+          "Sprich langsam und deutlich wenn du rufst"
+        ],
+        "explanation": "QSB (Schwund) auf 160m kann in beide Richtungen wirken - Signale werden stärker und schwächer. Wenn das Signal auf seinem Peak ist, ist oft die beste Zeit zu rufen. Die Station ist eindeutig G4TPB in Cornwall, England."
+      },
+      "user-calls": {
+        "text": "G4TPB... G4TPB... hier ist... [CALLSIGN]... [CALLSIGN_PHONETIC]... ruft...",
+        "hints": [
+          "Sprich langsam - viel langsamer als normal",
+          "Gib dein Rufzeichen zweimal mit Buchstabierung",
+          "Pausiere zwischen den Elementen",
+          "Lass ihn durch das Rauschen kopieren"
+        ],
+        "explanation": "Auf 160m ist langsames Sprechen essentiell. QRS (langsamer) ist der Standard-Modus. Gib dein Rufzeichen mehrmals mit Buchstabierung. Die andere Station strengt sich an dich durch das Rauschen zu hören.",
+        "options": {
+          "slow-call": {
+            "text": "G4TPB... G4TPB... hier ist... [CALLSIGN]... [CALLSIGN_PHONETIC]... ruft...",
+            "feedback": "Perfekt! Langsam, klar, mit Buchstabierung. Genau richtig für 160m."
+          },
+          "normal-speed": {
+            "text": "G4TPB, hier ist [CALLSIGN], [CALLSIGN_PHONETIC].",
+            "feedback": "Akzeptabel, aber auf 160m ist noch langsamer oft besser. Mal sehen ob er kopiert."
+          },
+          "too-fast": {
+            "text": "G4TPB [CALLSIGN] [CALLSIGN]",
+            "feedback": "Zu schnell für 160m Bedingungen! Langsamer und mit Buchstabierung - schwache Signale brauchen Klarheit."
+          }
+        }
+      },
+      "partial-copy": {
+        "text": "[Schwach, mit QRN-Krachen] Station die ruft... ich habe... Oscar... Echo... Acht... irgendwas... bitte... wiederhole... dein... Rufzeichen... QRZ?... G4TPB...",
+        "hints": [
+          "Er hat OE8 gehört aber den Rest verpasst",
+          "QRZ bedeutet \"wer ruft mich?\"",
+          "Wiederhole dein Rufzeichen langsam und deutlich",
+          "Das ist normal auf 160m - Geduld ist der Schlüssel"
+        ],
+        "explanation": "Teilweises Kopieren ist sehr üblich auf 160m. Er hat den ersten Teil (OE8) gehört aber braucht den Rest. QRZ fragt nach deinem Rufzeichen. Wiederhole langsam und sei nicht frustriert - das ist normaler Topband-Betrieb."
+      },
+      "user-repeats-call": {
+        "text": "G4TPB... mein Rufzeichen ist... [CALLSIGN]... ich wiederhole... [CALLSIGN_PHONETIC]... [CALLSIGN]...",
+        "hints": [
+          "Wiederhole dein volles Rufzeichen mit Buchstabierung",
+          "Sei geduldig - das ist normal",
+          "Langsam sprechen hilft ihm zu kopieren",
+          "Mehrfache Wiederholungen sind auf 160m üblich"
+        ],
+        "explanation": "Auf 160m erwarte mehrmaliges Wiederholen deines Rufzeichens. Werde nicht frustriert - der andere Operator arbeitet hart dich durch das Rauschen zu hören. Geduld ist essentiell.",
+        "options": {
+          "patient-repeat": {
+            "text": "G4TPB... mein Rufzeichen ist... [CALLSIGN]... ich wiederhole... [CALLSIGN_PHONETIC]... [CALLSIGN]...",
+            "feedback": "Exzellente Geduld! Mehrfaches Wiederholen mit Buchstabierung - perfekt für Topband."
+          },
+          "confirm-partial": {
+            "text": "G4TPB... du hast OE8 richtig... volles Rufzeichen ist... [CALLSIGN]... [CALLSIGN_PHONETIC]...",
+            "feedback": "Gute Technik - bestätigst was er richtig hat und ergänzt was fehlt."
+          }
+        }
+      },
+      "full-copy": {
+        "text": "[Signal schwankt rein und raus] [CALLSIGN]... QSL... guten Abend... du bist... vier... mal... zwei... hier... viel... QRN... heute Nacht... Name ist... Arthur... in Cornwall... wie kopiert?... G4TPB...",
+        "hints": [
+          "Er hat dein Rufzeichen kopiert - QSL bestätigt",
+          "4 mal 2 bedeutet Lesbarkeit 4, Stärke 2 - sehr schwach",
+          "Arthur ist in Cornwall, England",
+          "Er erwähnt QRN - atmosphärisches Rauschen"
+        ],
+        "explanation": "Ein 4x2 Rapport bedeutet lesbar aber schwach (4 bei Lesbarkeit, 2 bei Stärke). Das ist typisch für 160m. Beachte wie Arthur es kurz hält - nur wesentliche Informationen. QRN (atmosphärisches Rauschen) ist auf Topband immer ein Faktor."
+      },
+      "user-exchange": {
+        "text": "G4TPB... Arthur... du bist... drei... mal... eins... hier... sehr schwach... aber lesbar... Name ist... [NAME]... QTH ist... [QTH]... wie kopiert?... [CALLSIGN]...",
+        "hints": [
+          "Halte es sehr kurz - nur wesentliche Info",
+          "Rapport, Name, QTH - das ist genug",
+          "Sprich langsam und deutlich",
+          "Füge keine unnötigen Details hinzu"
+        ],
+        "explanation": "Auf 160m ist Kürze essentiell. Rapport, Name, QTH - das ist der Kern-Austausch. Jedes extra Wort ist eine weitere Chance dass etwas im Rauschen verloren geht. Halte es wesentlich.",
+        "options": {
+          "brief-exchange": {
+            "text": "G4TPB... Arthur... du bist... drei... mal... eins... sehr schwach... aber lesbar... Name... [NAME]... QTH... [QTH]... [CALLSIGN]...",
+            "feedback": "Perfekt! Nur wesentliche Information, langsam gesprochen. Klassischer 160m Stil."
+          },
+          "with-qrn-mention": {
+            "text": "G4TPB... QSL Arthur... drei mal eins hier... viel QRN... Name [NAME]... QTH [QTH]... G4TPB von [CALLSIGN]...",
+            "feedback": "Gut - das QRN erwähnen und es kurz halten. Gut gemacht."
+          },
+          "too-much-info": {
+            "text": "G4TPB, guten Abend Arthur! Schön dich auf Topband zu arbeiten. Du bist 3 mal 1 hier. Ich bin [NAME] in [QTH], laufe 100 Watt auf einen Dipol...",
+            "feedback": "Zu viel Information für 160m Bedingungen! Halte es kurz - jedes extra Wort riskiert im Rauschen verloren zu gehen."
+          }
+        }
+      },
+      "qsb-deep": {
+        "text": "[Signal sehr schwach, schwankend] [CALLSIGN]... QSL... [NAME]... in... [Statik]... kopiert... [Statik]... QS... B... tief... hier... du... schwankst... weg... versuche... nochmal... G4..T..P..B...",
+        "hints": [
+          "Das Signal ist deutlich abgefallen - tiefer QSB",
+          "Er kämpft die Verbindung zu halten",
+          "Das ist typische 160m Ausbreitung",
+          "Sei geduldig und warte dass das Signal zurückkommt"
+        ],
+        "explanation": "Tiefer QSB (Schwund) ist Alltag auf 160m. Signale können minutenlang ins Rauschen fallen. Arthur sagt dir dass der QSB auf seiner Seite stark ist. Geduld ist gefragt."
+      },
+      "user-waits": {
+        "text": "[Warte geduldig dass das Signal zurückkommt...]",
+        "hints": [
+          "Wenn Signale tief schwinden ist Geduld der Schlüssel",
+          "Wiederholtes Rufen hilft nicht",
+          "Warte dass sich die Ausbreitung verbessert",
+          "Eine kurze Bestätigung ist okay"
+        ],
+        "explanation": "Wenn 160m Signale ins Rauschen schwinden ist die einzige Lösung Geduld. Weiter zuhören - das Signal kommt oft zurück. Wiederholtes Rufen hilft nicht und könnte andere stören.",
+        "options": {
+          "wait-patiently": {
+            "text": "[Warte still dass das Signal zurückkommt]",
+            "feedback": "Richtig! Auf 160m sind manchmal Stille und Geduld die beste Antwort."
+          },
+          "send-qsb": {
+            "text": "G4TPB... QSB... warte... [CALLSIGN]...",
+            "feedback": "Auch gut - eine kurze Bestätigung dass du die Situation verstehst."
+          },
+          "keep-calling": {
+            "text": "G4TPB G4TPB G4TPB hier ist [CALLSIGN] wie kopiert?",
+            "feedback": "Nein - wenn das Signal im tiefen Schwund ist hilft wiederholtes Rufen nicht. Warte dass sich die Bedingungen bessern."
+          }
+        }
+      },
+      "signal-returns": {
+        "text": "[Signal kehrt zurück, noch schwach] [CALLSIGN]... G4TPB... Signal kommt zurück... du bist... drei mal zwei... jetzt... besser... danke für... Geduld... 73?... G4TPB...",
+        "hints": [
+          "Das Signal hat sich etwas erholt",
+          "Er dankt dir für deine Geduld",
+          "Er schlägt vor mit 73 zu beenden",
+          "Das ist ein erfolgreiches 160m QSO"
+        ],
+        "explanation": "Das Signal hat sich etwas erholt - typischer QSB-Zyklus. Arthur dankt dir für Geduld (eine geschätzte Tugend auf 160m) und schlägt vor zu beenden. Das war ein erfolgreicher Topband-Kontakt trotz schwieriger Bedingungen."
+      },
+      "user-closing": {
+        "text": "G4TPB... Arthur... danke für... den Kontakt... gutes Signal... jetzt... 73... und gutes... DX... [CALLSIGN]... Ende...",
+        "hints": [
+          "Halte den Abschluss sehr kurz",
+          "Das Signal könnte jederzeit wieder schwinden",
+          "73 und Rufzeichen ist ausreichend",
+          "Riskiere nicht das QSO mit einem langen Abschluss zu verlieren"
+        ],
+        "explanation": "Du hast ein anspruchsvolles 160m QSO geschafft! Wichtige Fähigkeiten: sorgfältig zuhören, langsam sprechen, geduldig sein mit QSB und QRN, Austausche kurz halten, und teilweises Kopieren als normal akzeptieren. Das ist Topband-Betrieb vom Feinsten.",
+        "options": {
+          "brief-73": {
+            "text": "G4TPB... Arthur... QSL... danke... 73... gutes DX... [CALLSIGN]...",
+            "feedback": "Perfekter 160m Abschluss - kurz, klar, mit 73. Gut gemacht!"
+          },
+          "with-thanks": {
+            "text": "G4TPB... Arthur... danke für Geduld... 73... hoffe auf Wiederhören... [CALLSIGN] Ende...",
+            "feedback": "Gut - die schwierigen Bedingungen mit Dank anerkennen."
+          },
+          "too-long": {
+            "text": "G4TPB, Arthur, fantastisch dich auf 160 zu arbeiten! Was für ein Abenteuer. Danke so sehr für deine Geduld mit dem QSB und QRN...",
+            "feedback": "Zu lang! Das Signal könnte wieder schwinden. Auf 160m halte Abschlüsse sehr kurz."
+          }
+        }
+      },
+      "other-final": {
+        "text": "[Signal schwindet wieder] [CALLSIGN]... 73... [NAME]... gutes... DX... G4TPB... QRT...",
+        "hints": [],
+        "explanation": "Arthur beendet gerade als das Signal wieder zu schwinden beginnt - perfektes Timing. Du hast einen erfolgreichen 160m Kontakt durch schwierige Bedingungen gemacht. Das ist die Magie von Topband - jedes QSO ist eine Leistung."
       }
     }
   }
