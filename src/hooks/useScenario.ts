@@ -59,7 +59,8 @@ export interface UseScenarioReturn {
 export function useScenario(): UseScenarioReturn {
   const [state, setState] = useState<ScenarioState>(createInitialState);
   // Use translation hook to trigger re-render on language change
-  useTranslation();
+  const { i18n } = useTranslation();
+  const currentLanguage = i18n.language;
 
   // Timer ref for auto-advance in watch mode
   const timerRef = useRef<number | null>(null);
@@ -184,20 +185,20 @@ export function useScenario(): UseScenarioReturn {
     [state]
   );
 
-  // Get translated current step
+  // Get translated current step (re-translate when language changes)
   const currentStep = useMemo(() => {
     const step = getCurrentStep(state);
     if (!step || !state.scenario) return step;
     return translateScenarioStep(state.scenario.id, step);
-  }, [state]);
+  }, [state, currentLanguage]);
 
-  // Get translated visible hints
+  // Get translated visible hints (re-translate when language changes)
   const visibleHints = useMemo(() => {
     const step = getCurrentStep(state);
     if (!step || !state.scenario) return getVisibleHints(state);
     const translatedStep = translateScenarioStep(state.scenario.id, step);
     return (translatedStep.hints || []).slice(0, state.hintIndex);
-  }, [state]);
+  }, [state, currentLanguage]);
 
   return {
     state,

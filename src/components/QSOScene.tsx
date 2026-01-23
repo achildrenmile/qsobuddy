@@ -16,6 +16,7 @@ import { SpeechBubble, HintBubble, ExplanationBubble } from './SpeechBubble';
 import { ResponseSelector } from './ResponseSelector';
 import { FreeInput } from './FreeInput';
 import { ControlBar } from './ControlBar';
+import { translateScenarioStep } from '../utils/scenarioTranslations';
 
 interface QSOSceneProps {
   state: ScenarioState;
@@ -124,21 +125,27 @@ export function QSOScene({
         {/* Conversation bubbles */}
         <div className="px-4 md:px-8 py-4 space-y-4 min-h-[200px]">
           {/* Completed steps */}
-          {completedSteps.map((completed, index) => (
-            <div key={`${completed.step.id}-${index}`}>
-              <SpeechBubble
-                text={completed.userInput || interpolate(completed.step.text)}
-                speaker={completed.step.speaker}
-                type={completed.step.type}
-                animation="none"
-                onQGroupClick={onQGroupClick}
-              />
-              {/* Show explanation after step if available and in watch mode */}
-              {mode === 'watch' && completed.step.explanation && (
-                <ExplanationBubble explanation={completed.step.explanation} />
-              )}
-            </div>
-          ))}
+          {completedSteps.map((completed, index) => {
+            // Translate the completed step to current language
+            const translatedStep = scenario
+              ? translateScenarioStep(scenario.id, completed.step)
+              : completed.step;
+            return (
+              <div key={`${completed.step.id}-${index}`}>
+                <SpeechBubble
+                  text={completed.userInput || interpolate(translatedStep.text)}
+                  speaker={translatedStep.speaker}
+                  type={translatedStep.type}
+                  animation="none"
+                  onQGroupClick={onQGroupClick}
+                />
+                {/* Show explanation after step if available and in watch mode */}
+                {mode === 'watch' && translatedStep.explanation && (
+                  <ExplanationBubble explanation={translatedStep.explanation} />
+                )}
+              </div>
+            );
+          })}
 
           {/* Current step (if not completed) */}
           {currentStep && !isComplete && (
