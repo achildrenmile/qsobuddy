@@ -91,6 +91,10 @@
     "twentyMeterDegradingQso": {
       "title": "20m QSO mit schlechter werdenden Bedingungen",
       "description": "Lerne dich anzupassen wenn die Bandbedingungen während eines QSOs schlechter werden. Starte mit guten Signalen, erlebe graduelles Fading und Rauschen, passe deinen Kommunikationsstil an und beende professionell wenn die Bedingungen zu schwierig werden."
+    },
+    "leoSatelliteQso": {
+      "title": "LEO Satelliten-QSO",
+      "description": "Lerne effizienten Betrieb für LEO-Satellitenkontakte (Low Earth Orbit). Übe schnelle Austausche unter Zeitdruck, korrekte Verwendung von Locatoren und disziplinierten Betrieb wenn das Passfenster begrenzt ist."
     }
   },
 
@@ -531,6 +535,15 @@
         "Entscheiden wann ein QSO beendet werden sollte",
         "Unter schwierigen Bedingungen professionell abschließen",
         "Passende Q-Gruppen für Bedingungen verwenden"
+      ]
+    },
+    "leoSatelliteQso": {
+      "objectives": [
+        "Pass-Zeitbeschränkungen verstehen",
+        "Effiziente Rufzeichen-Austausche mit Buchstabieren durchführen",
+        "Grid-Locatoren statt Städtenamen austauschen",
+        "Sendungen kurz und fokussiert halten",
+        "Schnell und professionell abmelden"
       ]
     }
   },
@@ -2940,6 +2953,155 @@
         "text": "[Sehr schwach, kaum hörbar] ...[CALLSIGN]... 73... [NAME]... VK3... [schwindet ins Rauschen]...",
         "hints": [],
         "explanation": "Bruce bringt seine letzten 73 durch gerade als das Band schließt. Perfektes Timing! Du hast ein ordentliches QSO trotz schlechter werdender Bedingungen abgeschlossen. Genau so geht man mit einem schließenden Band um - es erkennen, sich anpassen und würdevoll beenden. Viele Operatoren halten zu lange durch und enden mit einem unvollständigen Kontakt."
+      }
+    },
+    "leo-satellite-qso": {
+      "pass-start": {
+        "text": "[SO-50 Pass beginnt - 8 Minuten verbleibend] CQ Satellit, CQ Satellit, IK2XYZ, India Kilo Zwei X-ray Yankee Zulu, JN45, CQ.",
+        "hints": [
+          "SO-50 ist ein beliebter FM LEO Satellit",
+          "Der Pass dauert nur 8 Minuten - Zeit ist kostbar",
+          "JN45 ist der Maidenhead Grid Locator (bei Mailand)",
+          "Beachte das kurze, effiziente CQ-Format"
+        ],
+        "explanation": "LEO Satelliten wie SO-50 haben kurze Pass-Fenster (typischerweise 5-15 Minuten). Jede Sekunde zählt! Operatoren verwenden Grid-Locatoren statt Städtenamen weil sie kürzer und präziser sind. Der CQ ist kurz: Ruf, Rufzeichen buchstabiert, Locator."
+      },
+      "user-answers": {
+        "text": "IK2XYZ, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR].",
+        "hints": [
+          "Halte es sehr kurz - Zeit ist begrenzt",
+          "Verwende deinen Grid-Locator, nicht den Städtenamen",
+          "Buchstabieren ist essentiell auf Satellit",
+          "Keine Begrüßungen oder Extra-Worte nötig"
+        ],
+        "explanation": "Auf LEO Satelliten ist Effizienz kritisch. Deine Antwort sollte sein: deren Rufzeichen, dein Rufzeichen buchstabiert, dein Locator. Das ist alles. Spare die Höflichkeiten für KW-Ragchews!",
+        "options": {
+          "efficient-answer": {
+            "text": "IK2XYZ, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR].",
+            "feedback": "Perfekt! Kurz, klar, mit Buchstabieren und Locator. Genau richtig für Satellit."
+          },
+          "with-signal": {
+            "text": "IK2XYZ, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR], gutes Signal.",
+            "feedback": "Gut, obwohl \"gutes Signal\" optional ist. Jedes Wort verbraucht kostbare Zeit."
+          },
+          "too-long": {
+            "text": "IK2XYZ, guten Abend! Hier ist [CALLSIGN], [CALLSIGN_PHONETIC], rufe aus [QTH]. Wie kopierst du?",
+            "feedback": "Zu lang für Satellit! Überspringe Begrüßungen und Städtenamen. Verwende Locator, halte es kurz."
+          }
+        }
+      },
+      "other-confirms": {
+        "text": "[CALLSIGN], QSL, 59, JN45. QSL?",
+        "hints": [
+          "QSL bestätigt dass er dich aufgenommen hat",
+          "59 ist der Signalrapport (5 Lesbarkeit, 9 Stärke)",
+          "JN45 ist sein Locator nochmal zur Bestätigung",
+          "QSL? fragt ob du den Empfang bestätigst"
+        ],
+        "explanation": "Marco bestätigt mit minimalen Worten: QSL (bestätigt), Signalrapport, sein Locator, dann fragt er nach deiner Bestätigung. Dieser Austausch dauert nur Sekunden. Bei einem vollen Satellitenpass können dutzende QSOs so stattfinden."
+      },
+      "user-confirms": {
+        "text": "QSL, 59, [LOCATOR], 73.",
+        "hints": [
+          "Spiegele sein Format: QSL, Rapport, Locator, 73",
+          "Keine Namen, keine Extra-Worte",
+          "73 beendet das QSO schnell",
+          "Andere warten darauf zu rufen"
+        ],
+        "explanation": "Du hast gerade ein korrektes Satelliten-QSO in etwa 20 Sekunden abgeschlossen! QSL bestätigt, 59 ist der Rapport, Locator fürs Log, 73 zum Abschluss. Jetzt ist die Frequenz frei für die nächste Station.",
+        "options": {
+          "quick-confirm": {
+            "text": "QSL, 59, [LOCATOR], 73.",
+            "feedback": "Perfektes Satelliten-QSO! Vollständiger Austausch in Sekunden."
+          },
+          "with-thanks": {
+            "text": "QSL, 59, [LOCATOR], danke, 73.",
+            "feedback": "Gut! \"Danke\" ist kurz genug um akzeptabel zu sein."
+          },
+          "too-chatty": {
+            "text": "QSL Marco, du bist hier auch 59, schön Italien zu arbeiten! Mein Locator ist [LOCATOR]. 73 und gutes DX!",
+            "feedback": "Viel zu lang! Andere warten. Nur: QSL, Rapport, Locator, 73."
+          }
+        }
+      },
+      "other-calls-cq": {
+        "text": "[5 Minuten verbleibend] CQ sat, IK2XYZ... [QRM - andere Station ruft dazwischen] ...X-ray Yankee Zulu, JN45, CQ.",
+        "hints": [
+          "QRM - eine andere Station sendet gleichzeitig",
+          "Das ist häufig bei vollen Satellitenpässen",
+          "Disziplin ist wichtig - vor dem Senden hören",
+          "Füge kein QRM hinzu durch blindes Rufen"
+        ],
+        "explanation": "QRM (Störung durch andere Stationen) ist häufig bei beliebten Satelliten. Manche Operatoren senden ohne vorher zu hören und verursachen Chaos. Gute Operatoren warten auf einen klaren Moment. Der Pass hat jetzt noch 5 Minuten."
+      },
+      "new-station-calls": {
+        "text": "[Andere Stimme] IK2XYZ, F5ABC, Foxtrot Fünf Alpha Bravo Charlie, JN18.",
+        "hints": [
+          "Eine französische Station (F5ABC) ruft",
+          "JN18 ist bei Paris",
+          "Höre zu und lerne von effizienten Operatoren",
+          "Beachte das minimale Format"
+        ],
+        "explanation": "F5ABC demonstriert korrekte Satelliten-Etikette: Ziel-Rufzeichen, eigenes Rufzeichen buchstabiert, Locator. Nichts mehr. So arbeiten erfahrene Satellitenoperatoren."
+      },
+      "qso-in-progress": {
+        "text": "F5ABC, QSL 59, JN45. [F5ABC antwortet: QSL 59, JN18, 73.] 73, QRZ?",
+        "hints": [
+          "Ein vollständiges QSO in Sekunden",
+          "QRZ? fragt \"wer ruft noch?\"",
+          "Die Frequenz ist jetzt wieder frei",
+          "Das ist deine Chance wenn du ein weiteres QSO willst"
+        ],
+        "explanation": "Marco hat ein weiteres QSO in etwa 15 Sekunden abgeschlossen und fragt sofort QRZ (wer ruft?). Dieses schnelle Tempo ermöglicht vielen Stationen Kontakte während eines einzelnen Passes. Mit 4 Minuten übrig ist noch Zeit für mehr QSOs."
+      },
+      "qsb-warning": {
+        "text": "[3 Minuten verbleibend - Signal wird schwächer] CQ sat... [QSB - Signal schwindet] ...IK2XYZ... JN45... [schwächer] ...CQ...",
+        "hints": [
+          "QSB - das Signal schwindet während der Satellit sich entfernt",
+          "Nur noch 3 Minuten im Pass übrig",
+          "Der Satellit nähert sich dem Horizont",
+          "Signale werden progressiv schwächer"
+        ],
+        "explanation": "Wenn sich der LEO Satellit deinem Horizont nähert, schwinden die Signale (QSB). Das Pass-Fenster schließt sich. Erfahrene Operatoren erkennen diese Zeichen und wissen dass der Pass bald endet. Neue QSOs werden riskant wenn Signale schwächer werden."
+      },
+      "user-decision": {
+        "text": "[Entscheide: jetzt rufen oder auf nächsten Pass warten?]",
+        "hints": [
+          "Überlege: kannst du ein QSO in der verbleibenden Zeit abschließen?",
+          "Schwache Signale bedeuten höhere Chance auf fehlgeschlagenen Austausch",
+          "Es ist okay nur zu hören und beim nächsten Pass zu versuchen",
+          "Beginne nichts was du nicht beenden kannst"
+        ],
+        "explanation": "Gute Satellitenoperatoren wissen wann sie NICHT senden sollten. Ein QSO zu beginnen das du nicht abschließen kannst erzeugt QRM und Frustration. Manchmal ist die beste Wahl auf den nächsten Pass zu warten wenn die Bedingungen besser sind.",
+        "options": {
+          "wait": {
+            "text": "[Nur hören - Signal ist zu schwach für zuverlässiges QSO]",
+            "feedback": "Weise Entscheidung. Ein QSO zu beginnen das du nicht abschließen kannst verschwendet aller Zeit."
+          },
+          "quick-call": {
+            "text": "IK2XYZ, [CALLSIGN], [LOCATOR].",
+            "feedback": "Du kannst es versuchen, aber sei vorbereitet - das Signal könnte schwinden bevor du abschließt."
+          },
+          "long-call": {
+            "text": "IK2XYZ, IK2XYZ, hier ist [CALLSIGN], [CALLSIGN_PHONETIC], rufe auf SO-50...",
+            "feedback": "Zu lang! Bei schwachen Signalen und begrenzter Zeit halte es ultra-kurz oder rufe gar nicht."
+          }
+        }
+      },
+      "pass-ending": {
+        "text": "[1 Minute verbleibend - sehr schwach] ...IK2XYZ... [kaum hörbar] ...QRT... 73... [Signal schwindet ins Rauschen]...",
+        "hints": [
+          "QRT - Marco beendet seinen Betrieb",
+          "Der Satellit ist jetzt am Horizont",
+          "Signal ist fast vollständig geschwunden",
+          "Der Pass endet"
+        ],
+        "explanation": "Marco gibt QRT (beende Sendung) wenn der Pass endet. Der Satellit ist unter den Horizont gewandert und das Signal ist weg. Das ist normal für LEO Satelliten - Pässe sind kurz aber können mit guter Betriebspraxis sehr produktiv sein."
+      },
+      "pass-complete": {
+        "text": "[Pass beendet - Satellit unter dem Horizont]",
+        "hints": [],
+        "explanation": "Der SO-50 Pass ist beendet. In etwa 8 Minuten machte Marco mehrere QSOs mit effizientem Betrieb: kurze CQs, schnelle Austausche, Grid-Locatoren, minimale Worte. Du hast gelernt dass Satellitenbetrieb Disziplin, Effizienz und Wissen erfordert wann man senden soll - und wann nicht. Der nächste Pass ist vielleicht in einigen Stunden, Zeit genug zum Vorbereiten."
       }
     }
   }

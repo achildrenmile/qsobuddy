@@ -22,6 +22,7 @@ import { roundtableQsoScenario } from './roundtable-qso';
 import { eightyMeterEveningQsoScenario } from './80m-evening-qso';
 import { topBandNighttimeQsoScenario } from './160m-nighttime-qso';
 import { twentyMeterDegradingQsoScenario } from './20m-degrading-qso';
+import { leoSatelliteQsoScenario } from './leo-satellite-qso';
 
 // All available scenarios
 export const ALL_SCENARIOS: Scenario[] = [
@@ -41,10 +42,11 @@ export const ALL_SCENARIOS: Scenario[] = [
   eightyMeterEveningQsoScenario,
   topBandNighttimeQsoScenario,
   twentyMeterDegradingQsoScenario,
+  leoSatelliteQsoScenario,
 ];
 
 // Export individual scenarios for direct import if needed
-export { casualQsoScenario, potaQsoScenario, sotaQsoScenario, contestQsoScenario, repeaterQsoScenario, satelliteQsoScenario, weakSignalQsoScenario, pirateStationQsoScenario, emergencyBreakinQsoScenario, maydayQsoScenario, silentEmergencyQsoScenario, ssbCallingQsoScenario, roundtableQsoScenario, eightyMeterEveningQsoScenario, topBandNighttimeQsoScenario, twentyMeterDegradingQsoScenario };
+export { casualQsoScenario, potaQsoScenario, sotaQsoScenario, contestQsoScenario, repeaterQsoScenario, satelliteQsoScenario, weakSignalQsoScenario, pirateStationQsoScenario, emergencyBreakinQsoScenario, maydayQsoScenario, silentEmergencyQsoScenario, ssbCallingQsoScenario, roundtableQsoScenario, eightyMeterEveningQsoScenario, topBandNighttimeQsoScenario, twentyMeterDegradingQsoScenario, leoSatelliteQsoScenario };
 
 /**
  * Get a scenario by ID

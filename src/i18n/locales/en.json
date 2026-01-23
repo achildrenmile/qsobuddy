@@ -91,6 +91,10 @@
     "twentyMeterDegradingQso": {
       "title": "20m QSO with Degrading Conditions",
       "description": "Learn to adapt when band conditions deteriorate during a QSO. Start with good signals, experience gradual fading and noise, adjust your communication style, and conclude professionally when conditions become too difficult."
+    },
+    "leoSatelliteQso": {
+      "title": "LEO Satellite QSO",
+      "description": "Learn efficient operating for Low Earth Orbit satellite contacts. Practice quick exchanges under time pressure, proper use of locators, and disciplined operating when the pass window is limited."
     }
   },
 
@@ -531,6 +535,15 @@
         "Decide when to wrap up a QSO",
         "Sign off professionally under difficult conditions",
         "Use appropriate Q-codes for conditions"
+      ]
+    },
+    "leoSatelliteQso": {
+      "objectives": [
+        "Understand pass-time constraints",
+        "Make efficient callsign exchanges with phonetics",
+        "Exchange grid locators instead of city names",
+        "Keep transmissions brief and focused",
+        "Sign off quickly and professionally"
       ]
     }
   },
@@ -2940,6 +2953,155 @@
         "text": "[Very weak, barely copyable] ...[CALLSIGN]... 73... [NAME]... VK3... [fade into noise]...",
         "hints": [],
         "explanation": "Bruce gets his final 73 through just as the band closes. Perfect timing! You completed a proper QSO despite deteriorating conditions. This is exactly how to handle a band closing - recognize it, adapt, and close gracefully. Many operators hold on too long and end with an incomplete contact."
+      }
+    },
+    "leo-satellite-qso": {
+      "pass-start": {
+        "text": "[SO-50 pass starting - 8 minutes remaining] CQ satellite, CQ satellite, IK2XYZ, India Kilo Two X-ray Yankee Zulu, JN45, CQ.",
+        "hints": [
+          "SO-50 is a popular FM LEO satellite",
+          "The pass is only 8 minutes - time is precious",
+          "JN45 is the Maidenhead grid locator (near Milan)",
+          "Notice the short, efficient CQ format"
+        ],
+        "explanation": "LEO satellites like SO-50 have short pass windows (typically 5-15 minutes). Every second counts! Operators use grid locators instead of city names because they're shorter and more precise. The CQ is brief: call, callsign with phonetics, locator."
+      },
+      "user-answers": {
+        "text": "IK2XYZ, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR].",
+        "hints": [
+          "Keep it very short - time is limited",
+          "Use your grid locator, not city name",
+          "Phonetics are essential on satellite",
+          "No greetings or extra words needed"
+        ],
+        "explanation": "On LEO satellites, efficiency is critical. Your answer should be: their call, your call with phonetics, your locator. That's it. Save the pleasantries for HF ragchews!",
+        "options": {
+          "efficient-answer": {
+            "text": "IK2XYZ, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR].",
+            "feedback": "Perfect! Short, clear, with phonetics and locator. Exactly right for satellite."
+          },
+          "with-signal": {
+            "text": "IK2XYZ, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR], good signal.",
+            "feedback": "Good, though \"good signal\" is optional. Every word uses precious time."
+          },
+          "too-long": {
+            "text": "IK2XYZ, good evening! This is [CALLSIGN], [CALLSIGN_PHONETIC], calling from [QTH]. How copy?",
+            "feedback": "Too long for satellite! Skip greetings and city names. Use locator, keep it short."
+          }
+        }
+      },
+      "other-confirms": {
+        "text": "[CALLSIGN], QSL, 59, JN45. QSL?",
+        "hints": [
+          "QSL confirms he copied you",
+          "59 is the signal report (5 readability, 9 strength)",
+          "JN45 is his locator again for confirmation",
+          "QSL? asks if you confirm receipt"
+        ],
+        "explanation": "Marco confirms with minimal words: QSL (confirmed), signal report, his locator, then asks for your confirmation. This exchange takes only seconds. On a busy satellite pass, dozens of QSOs can happen this way."
+      },
+      "user-confirms": {
+        "text": "QSL, 59, [LOCATOR], 73.",
+        "hints": [
+          "Mirror his format: QSL, report, locator, 73",
+          "No names, no extra words",
+          "73 ends the QSO quickly",
+          "Others are waiting to call"
+        ],
+        "explanation": "You've just completed a proper satellite QSO in about 20 seconds! QSL confirms, 59 is the report, locator for logging, 73 to close. Now the frequency is free for the next station.",
+        "options": {
+          "quick-confirm": {
+            "text": "QSL, 59, [LOCATOR], 73.",
+            "feedback": "Perfect satellite QSO! Complete exchange in seconds."
+          },
+          "with-thanks": {
+            "text": "QSL, 59, [LOCATOR], thanks, 73.",
+            "feedback": "Good! \"Thanks\" is brief enough to be acceptable."
+          },
+          "too-chatty": {
+            "text": "QSL Marco, you're 59 here too, nice to work Italy! My locator is [LOCATOR]. 73 and good DX!",
+            "feedback": "Way too long! Others are waiting. Just: QSL, report, locator, 73."
+          }
+        }
+      },
+      "other-calls-cq": {
+        "text": "[5 minutes remaining] CQ sat, IK2XYZ... [QRM - another station calling over] ...X-ray Yankee Zulu, JN45, CQ.",
+        "hints": [
+          "QRM - another station is transmitting at the same time",
+          "This is common on busy satellite passes",
+          "Discipline is important - listen before transmitting",
+          "Don't add to the QRM by calling blindly"
+        ],
+        "explanation": "QRM (interference from other stations) is common on popular satellites. Some operators transmit without listening first, creating chaos. Good operators wait for a clear moment. The pass is now down to 5 minutes."
+      },
+      "new-station-calls": {
+        "text": "[Different voice] IK2XYZ, F5ABC, Foxtrot Five Alpha Bravo Charlie, JN18.",
+        "hints": [
+          "A French station (F5ABC) is calling",
+          "JN18 is near Paris",
+          "Listen and learn from efficient operators",
+          "Notice the minimal format"
+        ],
+        "explanation": "F5ABC demonstrates proper satellite etiquette: target call, own call with phonetics, locator. Nothing more. This is how experienced satellite operators work."
+      },
+      "qso-in-progress": {
+        "text": "F5ABC, QSL 59, JN45. [F5ABC responds: QSL 59, JN18, 73.] 73, QRZ?",
+        "hints": [
+          "A complete QSO in seconds",
+          "QRZ? asks \"who else is calling?\"",
+          "The frequency is now open again",
+          "This is your chance if you want another QSO"
+        ],
+        "explanation": "Marco completed another QSO in about 15 seconds and immediately asks QRZ (who is calling?). This rapid pace allows many stations to make contacts during a single pass. With 4 minutes left, there's still time for more QSOs."
+      },
+      "qsb-warning": {
+        "text": "[3 minutes remaining - signal getting weaker] CQ sat... [QSB - signal fading] ...IK2XYZ... JN45... [weaker] ...CQ...",
+        "hints": [
+          "QSB - the signal is fading as the satellite moves away",
+          "Only 3 minutes left in the pass",
+          "The satellite is approaching the horizon",
+          "Signals will get progressively weaker"
+        ],
+        "explanation": "As the LEO satellite approaches your horizon, signals fade (QSB). The pass window is closing. Experienced operators recognize these signs and know the pass is ending soon. New QSOs become risky as signals weaken."
+      },
+      "user-decision": {
+        "text": "[Decide: call now or wait for next pass?]",
+        "hints": [
+          "Consider: can you complete a QSO in the remaining time?",
+          "Weak signals mean higher chance of failed exchange",
+          "It's okay to just listen and try next pass",
+          "Don't start what you can't finish"
+        ],
+        "explanation": "Good satellite operators know when NOT to transmit. Starting a QSO you can't complete creates QRM and frustration. Sometimes the best choice is to wait for the next pass when conditions are better.",
+        "options": {
+          "wait": {
+            "text": "[Listen only - signal is too weak for reliable QSO]",
+            "feedback": "Wise choice. Starting a QSO you can't complete wastes everyone's time."
+          },
+          "quick-call": {
+            "text": "IK2XYZ, [CALLSIGN], [LOCATOR].",
+            "feedback": "You can try, but be prepared - the signal may fade before completing."
+          },
+          "long-call": {
+            "text": "IK2XYZ, IK2XYZ, this is [CALLSIGN], [CALLSIGN_PHONETIC], calling on SO-50...",
+            "feedback": "Too long! With weak signals and limited time, keep it ultra-short or don't call at all."
+          }
+        }
+      },
+      "pass-ending": {
+        "text": "[1 minute remaining - very weak] ...IK2XYZ... [barely audible] ...QRT... 73... [signal fades into noise]...",
+        "hints": [
+          "QRT - Marco is ending his operation",
+          "The satellite is now at the horizon",
+          "Signal has faded almost completely",
+          "The pass is ending"
+        ],
+        "explanation": "Marco signs QRT (ending transmission) as the pass ends. The satellite has moved below the horizon and the signal is gone. This is normal for LEO satellites - passes are brief but can be very productive with good operating practice."
+      },
+      "pass-complete": {
+        "text": "[Pass complete - satellite below horizon]",
+        "hints": [],
+        "explanation": "The SO-50 pass is complete. In about 8 minutes, Marco made several QSOs using efficient operating: short CQs, quick exchanges, grid locators, minimal words. You learned that satellite operating requires discipline, efficiency, and knowing when to transmit - and when not to. The next pass might be in a few hours, giving time to prepare."
       }
     }
   }

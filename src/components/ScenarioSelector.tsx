@@ -51,6 +51,7 @@ export function ScenarioSelector({
       '80m-evening-qso': 'eightyMeterEveningQso',
       '160m-nighttime-qso': 'topBandNighttimeQso',
       '20m-degrading-qso': 'twentyMeterDegradingQso',
+      'leo-satellite-qso': 'leoSatelliteQso',
     };
     return keyMap[id] || id;
   };
