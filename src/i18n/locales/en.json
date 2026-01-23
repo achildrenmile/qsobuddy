@@ -238,31 +238,52 @@
     "back": "Back to Home",
     "imprint": {
       "title": "Imprint",
-      "responsibleParty": "Responsible Party",
-      "responsiblePartyContent": "Andreas Stocker\nStrali Solutions\nMaria-Theresien-Straße 38/6\n6020 Innsbruck\nAustria",
+      "info": "Information according to § 5 ECG and § 25 MedienG (Austrian law)",
+      "operator": "Operator",
+      "operatorName": "Michael Linder",
+      "operatorCallsign": "OE8YML",
+      "operatorAddress": "Nötsch 219, 9611 Nötsch",
+      "operatorCountry": "Austria",
       "contact": "Contact",
-      "contactContent": "Email: andreas@strali.solutions\nPhone: +43 660 1234567",
-      "disclaimer": "Disclaimer",
-      "disclaimerContent": "The content of this website has been created with the utmost care. However, we cannot guarantee the accuracy, completeness, or timeliness of the content. As a service provider, we are responsible for our own content on these pages in accordance with general laws.",
-      "externalLinks": "Liability for Links",
-      "externalLinksContent": "Our website contains links to external third-party websites over whose content we have no influence. Therefore, we cannot accept any liability for this external content. The respective provider or operator of the linked pages is always responsible for the content of those pages."
+      "contactEmail": "oe8yml@rednil.at",
+      "liability": {
+        "title": "Liability for Content",
+        "text": "The contents of this website have been created with the greatest care. However, we cannot guarantee the accuracy, completeness, or timeliness of the content. This website serves exclusively educational purposes and simulates amateur radio QSOs."
+      },
+      "copyright": {
+        "title": "Copyright",
+        "text": "The content and works created by the operator on this website are subject to Austrian copyright law. The source code is available under the MIT license on GitHub."
+      }
     },
     "privacy": {
       "title": "Privacy Policy",
-      "overview": "Overview",
-      "overviewContent": "The protection of your personal data is important to us. This privacy policy informs you about how we handle your data when you use QSO Buddy.",
-      "dataCollection": "Data Collection",
-      "dataCollectionContent": "QSO Buddy is a client-side web application. All inputs (callsign, name, learning progress) are processed and stored exclusively locally in your browser. No personal data is transmitted to our servers.",
-      "localStorage": "Local Storage",
-      "localStorageContent": "Your settings and learning progress are stored in your browser's Local Storage. This data does not leave your device and can be deleted at any time by clearing your browser data.",
-      "hosting": "Hosting",
-      "hostingContent": "This website is hosted on a private server accessible via Cloudflare Tunnels.\n\nWhen accessing the website, standard server logs are created which may contain:\n- IP address (anonymized by Cloudflare)\n- Date and time of access\n- Page accessed\n- Browser and operating system\n\nThis data is used exclusively for the technical provision and security of the website and is not combined with other data sources.",
-      "cookies": "Cookies",
-      "cookiesContent": "QSO Buddy does not use tracking cookies. Only technically necessary storage mechanisms (Local Storage) are used for your settings.",
-      "yourRights": "Your Rights",
-      "yourRightsContent": "Under the GDPR, you have the following rights:\n- Right to access your stored data\n- Right to rectification of inaccurate data\n- Right to erasure of your data\n- Right to restriction of processing\n- Right to data portability\n- Right to object\n\nSince QSO Buddy does not store personal data on servers, most of these rights are automatically fulfilled. If you have any questions, please contact us.",
-      "contact": "Contact for Privacy Inquiries",
-      "contactContent": "For questions about data protection, please contact us at: andreas@strali.solutions"
+      "intro": "The protection of your personal data is important to us. This privacy policy informs you about data processing on this website.",
+      "noData": {
+        "title": "No Data Collection",
+        "text": "This website is a pure client-side tool and does not collect, store, or process any personal data. There are:"
+      },
+      "noDataList": {
+        "forms": "No forms or user inputs sent to servers",
+        "cookies": "No cookies (except language preference in localStorage)",
+        "tracking": "No tracking or analytics",
+        "server": "No server-side data processing"
+      },
+      "localStorage": {
+        "title": "Local Storage",
+        "text": "The only stored information is your language preference and settings (callsign, name), which are saved locally in your browser. This data is not transmitted to servers and can be removed at any time by clearing browser data."
+      },
+      "cloudflare": {
+        "title": "Cloudflare",
+        "text": "This website is served via Cloudflare. Cloudflare may process technically necessary connection data. For more information, see Cloudflare's privacy policy."
+      },
+      "rights": {
+        "title": "Your Rights",
+        "text": "Since we do not collect personal data, the usual GDPR rights such as access, correction, or deletion do not apply. If you have questions, you can still contact us."
+      },
+      "contact": {
+        "title": "Contact",
+        "text": "For questions about data processing, contact:"
+      }
     }
   },
 

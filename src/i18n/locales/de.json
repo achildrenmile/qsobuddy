@@ -238,31 +238,52 @@
     "back": "Zurück zur Startseite",
     "imprint": {
       "title": "Impressum",
-      "responsibleParty": "Angaben gemäß § 5 TMG",
-      "responsiblePartyContent": "Andreas Stocker\nStrali Solutions\nMaria-Theresien-Straße 38/6\n6020 Innsbruck\nÖsterreich",
+      "info": "Angaben gemäß § 5 ECG und § 25 MedienG",
+      "operator": "Betreiber",
+      "operatorName": "Michael Linder",
+      "operatorCallsign": "OE8YML",
+      "operatorAddress": "Nötsch 219, 9611 Nötsch",
+      "operatorCountry": "Österreich",
       "contact": "Kontakt",
-      "contactContent": "E-Mail: andreas@strali.solutions\nTelefon: +43 660 1234567",
-      "disclaimer": "Haftungsausschluss",
-      "disclaimerContent": "Die Inhalte dieser Webseite wurden mit größtmöglicher Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich.",
-      "externalLinks": "Haftung für Links",
-      "externalLinksContent": "Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich."
+      "contactEmail": "oe8yml@rednil.at",
+      "liability": {
+        "title": "Haftung für Inhalte",
+        "text": "Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte übernehmen wir jedoch keine Gewähr. Diese Website dient ausschließlich Bildungszwecken und simuliert Amateurfunk-QSOs."
+      },
+      "copyright": {
+        "title": "Urheberrecht",
+        "text": "Die durch den Betreiber erstellten Inhalte und Werke auf dieser Website unterliegen dem österreichischen Urheberrecht. Der Quellcode ist unter der MIT-Lizenz auf GitHub verfügbar."
+      }
     },
     "privacy": {
       "title": "Datenschutzerklärung",
-      "overview": "Übersicht",
-      "overviewContent": "Der Schutz Ihrer persönlichen Daten ist uns wichtig. Diese Datenschutzerklärung informiert Sie darüber, wie wir mit Ihren Daten umgehen, wenn Sie QSO Buddy nutzen.",
-      "dataCollection": "Datenerhebung",
-      "dataCollectionContent": "QSO Buddy ist eine clientseitige Webanwendung. Alle Eingaben (Rufzeichen, Name, Lernfortschritt) werden ausschließlich lokal in Ihrem Browser verarbeitet und gespeichert. Es werden keine persönlichen Daten an unsere Server übertragen.",
-      "localStorage": "Lokale Speicherung",
-      "localStorageContent": "Ihre Einstellungen und Ihr Lernfortschritt werden im Local Storage Ihres Browsers gespeichert. Diese Daten verlassen Ihr Gerät nicht und können jederzeit durch Löschen der Browser-Daten entfernt werden.",
-      "hosting": "Hosting",
-      "hostingContent": "Diese Webseite wird auf einem privaten Server gehostet, der über Cloudflare Tunnels erreichbar ist.\n\nBeim Zugriff auf die Webseite werden standardmäßige Serverprotokolle erstellt, die folgende Daten enthalten können:\n- IP-Adresse (anonymisiert durch Cloudflare)\n- Datum und Uhrzeit des Zugriffs\n- Aufgerufene Seite\n- Browser und Betriebssystem\n\nDiese Daten werden ausschließlich zur technischen Bereitstellung und Sicherheit der Webseite verwendet und nicht mit anderen Datenquellen zusammengeführt.",
-      "cookies": "Cookies",
-      "cookiesContent": "QSO Buddy verwendet keine Tracking-Cookies. Es werden lediglich technisch notwendige Speichermechanismen (Local Storage) für Ihre Einstellungen verwendet.",
-      "yourRights": "Ihre Rechte",
-      "yourRightsContent": "Nach der DSGVO haben Sie folgende Rechte:\n- Recht auf Auskunft über Ihre gespeicherten Daten\n- Recht auf Berichtigung unrichtiger Daten\n- Recht auf Löschung Ihrer Daten\n- Recht auf Einschränkung der Verarbeitung\n- Recht auf Datenübertragbarkeit\n- Widerspruchsrecht\n\nDa QSO Buddy keine personenbezogenen Daten auf Servern speichert, sind die meisten dieser Rechte automatisch erfüllt. Bei Fragen wenden Sie sich bitte an uns.",
-      "contact": "Kontakt für Datenschutzanfragen",
-      "contactContent": "Bei Fragen zum Datenschutz erreichen Sie uns unter: andreas@strali.solutions"
+      "intro": "Der Schutz Ihrer persönlichen Daten ist uns wichtig. Diese Datenschutzerklärung informiert Sie über die Datenverarbeitung auf dieser Website.",
+      "noData": {
+        "title": "Keine Datenerhebung",
+        "text": "Diese Website ist ein reines Client-Side-Tool und erhebt, speichert oder verarbeitet keine personenbezogenen Daten. Es gibt:"
+      },
+      "noDataList": {
+        "forms": "Keine Formulare oder Benutzereingaben die an Server gesendet werden",
+        "cookies": "Keine Cookies (außer der Spracheinstellung im localStorage)",
+        "tracking": "Kein Tracking oder Analytics",
+        "server": "Keine serverseitige Datenverarbeitung"
+      },
+      "localStorage": {
+        "title": "Lokale Speicherung",
+        "text": "Die einzigen gespeicherten Informationen sind Ihre Sprachpräferenz und Einstellungen (Rufzeichen, Name), die lokal in Ihrem Browser gespeichert werden. Diese Daten werden nicht an Server übertragen und können jederzeit durch Löschen der Browser-Daten entfernt werden."
+      },
+      "cloudflare": {
+        "title": "Cloudflare",
+        "text": "Diese Website wird über Cloudflare bereitgestellt. Cloudflare kann technisch notwendige Verbindungsdaten verarbeiten. Weitere Informationen finden Sie in der Datenschutzerklärung von Cloudflare."
+      },
+      "rights": {
+        "title": "Ihre Rechte",
+        "text": "Da wir keine personenbezogenen Daten erheben, entfallen die üblichen DSGVO-Rechte wie Auskunft, Berichtigung oder Löschung. Bei Fragen können Sie uns dennoch kontaktieren."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "text": "Bei Fragen zur Datenverarbeitung wenden Sie sich an:"
+      }
     }
   },
 

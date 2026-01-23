@@ -3,6 +3,7 @@
  *
  * Displays legal content (Imprint or Privacy Policy).
  * Content is fully localized through i18n.
+ * Based on FirstContact project structure.
  */
 
 import { useTranslation } from 'react-i18next';
@@ -44,44 +45,57 @@ function ImprintContent() {
   const { t } = useTranslation();
 
   return (
-    <div className="prose prose-gray max-w-none">
-      {/* Responsible party */}
-      <section className="mb-6">
+    <div className="prose prose-gray max-w-none space-y-6">
+      {/* Info */}
+      <p className="text-gray-600 italic">
+        {t('legal.imprint.info')}
+      </p>
+
+      {/* Operator */}
+      <section>
         <h3 className="text-lg font-semibold text-gray-800 mb-2">
-          {t('legal.imprint.responsibleParty')}
+          {t('legal.imprint.operator')}
         </h3>
-        <p className="text-gray-600 whitespace-pre-line">
-          {t('legal.imprint.responsiblePartyContent')}
+        <p className="text-gray-600">
+          {t('legal.imprint.operatorName')}<br />
+          {t('legal.imprint.operatorCallsign')}<br />
+          {t('legal.imprint.operatorAddress')}<br />
+          {t('legal.imprint.operatorCountry')}
         </p>
       </section>
 
       {/* Contact */}
-      <section className="mb-6">
+      <section>
         <h3 className="text-lg font-semibold text-gray-800 mb-2">
           {t('legal.imprint.contact')}
         </h3>
-        <p className="text-gray-600 whitespace-pre-line">
-          {t('legal.imprint.contactContent')}
-        </p>
-      </section>
-
-      {/* Disclaimer */}
-      <section className="mb-6">
-        <h3 className="text-lg font-semibold text-gray-800 mb-2">
-          {t('legal.imprint.disclaimer')}
-        </h3>
         <p className="text-gray-600">
-          {t('legal.imprint.disclaimerContent')}
+          <a
+            href={`mailto:${t('legal.imprint.contactEmail')}`}
+            className="text-blue-600 hover:text-blue-800"
+          >
+            {t('legal.imprint.contactEmail')}
+          </a>
         </p>
       </section>
 
-      {/* External Links */}
+      {/* Liability */}
       <section>
         <h3 className="text-lg font-semibold text-gray-800 mb-2">
-          {t('legal.imprint.externalLinks')}
+          {t('legal.imprint.liability.title')}
         </h3>
         <p className="text-gray-600">
-          {t('legal.imprint.externalLinksContent')}
+          {t('legal.imprint.liability.text')}
+        </p>
+      </section>
+
+      {/* Copyright */}
+      <section>
+        <h3 className="text-lg font-semibold text-gray-800 mb-2">
+          {t('legal.imprint.copyright.title')}
+        </h3>
+        <p className="text-gray-600">
+          {t('legal.imprint.copyright.text')}
         </p>
       </section>
     </div>
@@ -92,74 +106,71 @@ function PrivacyContent() {
   const { t } = useTranslation();
 
   return (
-    <div className="prose prose-gray max-w-none">
-      {/* Overview */}
-      <section className="mb-6">
-        <h3 className="text-lg font-semibold text-gray-800 mb-2">
-          {t('legal.privacy.overview')}
-        </h3>
-        <p className="text-gray-600">
-          {t('legal.privacy.overviewContent')}
-        </p>
-      </section>
+    <div className="prose prose-gray max-w-none space-y-6">
+      {/* Intro */}
+      <p className="text-gray-600">
+        {t('legal.privacy.intro')}
+      </p>
 
-      {/* Data Collection */}
-      <section className="mb-6">
+      {/* No Data Collection */}
+      <section>
         <h3 className="text-lg font-semibold text-gray-800 mb-2">
-          {t('legal.privacy.dataCollection')}
+          {t('legal.privacy.noData.title')}
         </h3>
-        <p className="text-gray-600">
-          {t('legal.privacy.dataCollectionContent')}
+        <p className="text-gray-600 mb-2">
+          {t('legal.privacy.noData.text')}
         </p>
+        <ul className="list-disc list-inside text-gray-600 space-y-1">
+          <li>{t('legal.privacy.noDataList.forms')}</li>
+          <li>{t('legal.privacy.noDataList.cookies')}</li>
+          <li>{t('legal.privacy.noDataList.tracking')}</li>
+          <li>{t('legal.privacy.noDataList.server')}</li>
+        </ul>
       </section>
 
       {/* Local Storage */}
-      <section className="mb-6">
+      <section>
         <h3 className="text-lg font-semibold text-gray-800 mb-2">
-          {t('legal.privacy.localStorage')}
+          {t('legal.privacy.localStorage.title')}
         </h3>
         <p className="text-gray-600">
-          {t('legal.privacy.localStorageContent')}
+          {t('legal.privacy.localStorage.text')}
         </p>
       </section>
 
-      {/* Hosting */}
-      <section className="mb-6">
+      {/* Cloudflare */}
+      <section>
         <h3 className="text-lg font-semibold text-gray-800 mb-2">
-          {t('legal.privacy.hosting')}
-        </h3>
-        <p className="text-gray-600 whitespace-pre-line">
-          {t('legal.privacy.hostingContent')}
-        </p>
-      </section>
-
-      {/* Cookies */}
-      <section className="mb-6">
-        <h3 className="text-lg font-semibold text-gray-800 mb-2">
-          {t('legal.privacy.cookies')}
+          {t('legal.privacy.cloudflare.title')}
         </h3>
         <p className="text-gray-600">
-          {t('legal.privacy.cookiesContent')}
+          {t('legal.privacy.cloudflare.text')}
         </p>
       </section>
 
-      {/* Your Rights */}
-      <section className="mb-6">
+      {/* Rights */}
+      <section>
         <h3 className="text-lg font-semibold text-gray-800 mb-2">
-          {t('legal.privacy.yourRights')}
+          {t('legal.privacy.rights.title')}
         </h3>
-        <p className="text-gray-600 whitespace-pre-line">
-          {t('legal.privacy.yourRightsContent')}
+        <p className="text-gray-600">
+          {t('legal.privacy.rights.text')}
         </p>
       </section>
 
       {/* Contact */}
       <section>
         <h3 className="text-lg font-semibold text-gray-800 mb-2">
-          {t('legal.privacy.contact')}
+          {t('legal.privacy.contact.title')}
         </h3>
         <p className="text-gray-600">
-          {t('legal.privacy.contactContent')}
+          {t('legal.privacy.contact.text')}{' '}
+          <a
+            href={`mailto:${t('legal.imprint.contactEmail')}`}
+            className="text-blue-600 hover:text-blue-800"
+          >
+            {t('legal.imprint.contactEmail')}
+          </a>
         </p>
       </section>
     </div>
