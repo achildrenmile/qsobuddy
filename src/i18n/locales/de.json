@@ -51,6 +51,10 @@
     "satelliteQso": {
       "title": "QO-100 Satelliten-QSO",
       "description": "Lerne den Funkbetrieb über den QO-100 geostationären Satelliten. Satelliten-QSOs erfordern klare Buchstabierung, Bewusstsein für Signalverzögerung und effizienten Austausch."
+    },
+    "weakSignalQso": {
+      "title": "Schwaches Signal / Schlechte Bedingungen",
+      "description": "Lerne den Umgang mit schwierigen QSOs bei schwachen Signalen und Schwund. Übe höfliches Nachfragen, den Umgang mit unvollständiger Aufnahme und professionelles Beenden bei schlechten Bedingungen."
     }
   },
 
@@ -348,6 +352,15 @@
         "Die Signalverzögerung des Satelliten beachten",
         "QTH mit Land oder Locator austauschen",
         "Effiziente Austausche für Satelliten-Etikette"
+      ]
+    },
+    "weakSignalQso": {
+      "objectives": [
+        "Mit schwachen und schwankenden Signalen umgehen",
+        "Höflich um Wiederholung bitten mit Q-Gruppen",
+        "Unvollständige Aufnahme professionell handhaben",
+        "Wissen wann man ein QSO wegen Bedingungen beenden sollte",
+        "Schwierige QSOs würdevoll beenden"
       ]
     }
   },
@@ -949,6 +962,149 @@
         "validation": {
           "include73": "Füge 73 beim Abschluss hinzu",
           "say73": "Sage 73 um beste Grüße zu senden"
+        }
+      }
+    },
+    "weak-signal-qso": {
+      "weak-cq": {
+        "text": "CQ CQ CQ... [Rauschen]... VK3... [Schwund]... Victor Kilo Drei Delta X-ray... CQ und höre.",
+        "hints": [
+          "Das Signal ist schwach und schwindet - du hast nur einen Teil des Rufzeichens gehört",
+          "VK3 ist ein australisches Rufzeichenpräfix",
+          "Trotz schlechter Bedingungen kannst du versuchen Kontakt aufzunehmen"
+        ],
+        "explanation": "Schwache Signale sind auf Kurzwelle üblich, besonders bei Weitverbindungen (DX). Auch mit unvollständiger Aufnahme kannst du einen Kontaktversuch starten - die andere Station hört dich vielleicht besser als du sie."
+      },
+      "user-answer-weak": {
+        "text": "VK3DX, hier ist [CALLSIGN], [CALLSIGN_PHONETIC]. Du bist schwach aber lesbar.",
+        "hints": [
+          "Antworte mit dem was du gehört hast - VK3DX",
+          "Gib dein Rufzeichen klar mit Buchstabierung",
+          "Die Signalbedingungen zu erwähnen hilft ihnen die Situation einzuschätzen"
+        ],
+        "explanation": "Bei schwachen Signalen antworte mit dem was du gehört hast. Die andere Station wird dich korrigieren wenn nötig. Verwende immer Buchstabierung bei schlechten Bedingungen.",
+        "options": {
+          "correct-answer": {
+            "text": "VK3DX, hier ist [CALLSIGN], [CALLSIGN_PHONETIC]. Du bist schwach aber lesbar.",
+            "feedback": "Gut! Du hast mit dem Gehörten geantwortet und dein Rufzeichen klar gegeben."
+          },
+          "ask-repeat": {
+            "text": "Station die CQ ruft, bitte Rufzeichen wiederholen. Hier ist [CALLSIGN].",
+            "feedback": "Auch gültig! Um Wiederholung bitten wenn unsicher ist völlig akzeptabel."
+          },
+          "guess-wrong": {
+            "text": "VK3XX, hier ist [CALLSIGN].",
+            "feedback": "Vorsicht beim Raten von Rufzeichen. Wenn unsicher, bitte um Wiederholung oder verwende was du gehört hast."
+          }
+        },
+        "validation": {
+          "useCallsign": "Verwende das Rufzeichen das du gehört hast",
+          "heardVK3": "Du hast VK3... gehört"
+        }
+      },
+      "other-weak-reply": {
+        "text": "[CALLSIGN]... [Rauschen]... Du kommst hier mit 3 und 3 an mit starkem QSB und QRN... [Schwund]... Name ist Peter... QTH Melbourne... Wie aufgenommen?",
+        "hints": [
+          "3 und 3 bedeutet schlechte Lesbarkeit und schwaches Signal",
+          "QSB ist Signalschwund, QRN ist atmosphärisches Rauschen",
+          "Sie fragen ob du ihre Sendung aufgenommen hast"
+        ],
+        "explanation": "Ein 3 und 3 Rapport bedeutet schwierige aber mögliche Aufnahme. QSB (Schwund) und QRN (Rauschen) sind üblich auf Langstrecken. \"Wie aufgenommen?\" fragt ob du die Nachricht empfangen hast."
+      },
+      "user-partial-copy": {
+        "text": "Peter, ich habe deinen Namen und QTH Melbourne aufgenommen. Du kommst auch mit 3 und 3 mit QSB. Bitte wiederhole den Signalrapport. QRZ?",
+        "hints": [
+          "Bestätige was du aufgenommen HAST (Name, QTH)",
+          "Bitte um Wiederholung dessen was du verpasst hast",
+          "Gib auch deinen Signalrapport"
+        ],
+        "explanation": "Bestätige immer was du aufgenommen hast und bitte um Wiederholung dessen was du verpasst hast. Tu nie so als hättest du etwas verstanden was du nicht gehört hast - das führt zu Verwirrung und Frustration.",
+        "options": {
+          "ask-repeat-polite": {
+            "text": "Peter, ich habe deinen Namen und QTH Melbourne aufgenommen. Du kommst auch mit 3 und 3 mit QSB an. Könntest du den Signalrapport wiederholen? Kommen.",
+            "feedback": "Perfekt! Du hast bestätigt was du aufgenommen hast und höflich um Wiederholung gebeten."
+          },
+          "use-qrz": {
+            "text": "Nur teilweise aufgenommen. Name Peter, QTH Melbourne, QSL. Du kommst hier mit 3 und 3. QRZ den Signalrapport?",
+            "feedback": "Gute Verwendung von Q-Gruppen! QRZ kann verwendet werden um nach Wiederholung spezifischer Information zu fragen."
+          },
+          "pretend-copy": {
+            "text": "Roger Peter, du kommst hier in [QTH] mit 5 und 9 an. Name ist [NAME].",
+            "feedback": "Tu nicht so als hättest du gehört was du nicht verstanden hast. Es ist besser um Wiederholung zu bitten."
+          }
+        },
+        "validation": {
+          "confirmCopy": "Bestätige was du aufgenommen hast",
+          "acknowledgeName": "Bestätige den Namen den du gehört hast"
+        }
+      },
+      "other-conditions-worse": {
+        "text": "[Starkes Rauschen]... [CALLSIGN]... Bedingungen werden schlechter... [langer Schwund]... jetzt auch starkes QRM... [kaum hörbar]... vielleicht später nochmal versuchen?",
+        "hints": [
+          "Das Signal verschlechtert sich rapide",
+          "QRM bedeutet künstliche Störungen sind aufgetreten",
+          "Sie schlagen vor das QSO wegen der Bedingungen zu beenden"
+        ],
+        "explanation": "Manchmal spielen die Bedingungen einfach nicht mit. QRM (Störungen) kombiniert mit QSB (Schwund) und QRN (Rauschen) können Kommunikation unmöglich machen. Zu wissen wann man aufhören sollte ist wichtig."
+      },
+      "user-decide": {
+        "text": "Peter, QSL. Die Bedingungen sind zu schlecht um weiterzumachen. Danke für den Versuch! Vielleicht mehr Glück nächstes Mal. 73!",
+        "hints": [
+          "Erkenne die schlechten Bedingungen an",
+          "Danke ihnen für den Versuch",
+          "Bleibe positiv - es ist nicht ihre Schuld",
+          "Schlage vor es ein anderes Mal zu versuchen"
+        ],
+        "explanation": "Ein schwieriges QSO würdevoll zu beenden ist wichtig. Schlechte Bedingungen sind niemandes Schuld. Bleibe positiv und danke für den Versuch - vielleicht klappt der Kontakt an einem anderen Tag!",
+        "options": {
+          "graceful-end": {
+            "text": "Peter, QSL, die Bedingungen sind zu schwierig. Danke für den Versuch! Versuchen wir es an einem anderen Tag nochmal. 73 und viel Glück!",
+            "feedback": "Perfekt! Würdevoll, positiv und professionell trotz der schlechten Bedingungen."
+          },
+          "suggest-qsy": {
+            "text": "QSL Peter. Zu viel QRM hier. Sollen wir QSY auf eine andere Frequenz machen und es nochmal versuchen?",
+            "feedback": "Gute Initiative! Manchmal hilft ein Frequenzwechsel, obwohl er Ausbreitungsprobleme nicht lösen kann."
+          },
+          "frustrated": {
+            "text": "Das ist unmöglich. Gehe QRT. Tschüss.",
+            "feedback": "Bleibe positiv! Schlechte Bedingungen sind niemandes Schuld. Beende würdevoll."
+          }
+        }
+      },
+      "other-closing": {
+        "text": "[Rauschen]... QSL... [Schwund]... danke für den Versuch... [CALLSIGN]... 73... [ausblendend]... VK3DX geht QRT.",
+        "hints": [
+          "Sie bestätigen und beenden den Kontakt",
+          "QRT bedeutet sie gehen vom Funk",
+          "Trotz schlechter Bedingungen war der Austausch freundlich"
+        ],
+        "explanation": "Auch unvollständige QSOs können positive Erfahrungen sein. Der andere Operator hat deine Geduld und Professionalität geschätzt. Du könntest dies als versuchten Kontakt loggen."
+      },
+      "user-final": {
+        "text": "73 Peter! Hoffe dich bei besseren Bedingungen zu erwischen. [CALLSIGN] Ende.",
+        "hints": [
+          "Sende 73 (beste Grüße)",
+          "Drücke Hoffnung auf bessere Bedingungen nächstes Mal aus",
+          "Beende mit deinem Rufzeichen"
+        ],
+        "explanation": "Du hast ein schwieriges QSO professionell gemeistert! Obwohl der Kontakt unvollständig war, hast du wertvolle Fähigkeiten geübt: um Wiederholung bitten, teilweise Aufnahme bestätigen und würdevoll beenden. Diese Fähigkeiten machen dich zu einem besseren Operator.",
+        "options": {
+          "friendly-close": {
+            "text": "73 Peter! Hoffe dich nächstes Mal bei besseren Bedingungen richtig zu arbeiten. [CALLSIGN] Ende.",
+            "feedback": "Ausgezeichneter Abschluss! Freundlich und optimistisch trotz des schwierigen QSOs."
+          },
+          "short-close": {
+            "text": "73, VK3DX. [CALLSIGN] Ende.",
+            "feedback": "Guter Standard-Abschluss."
+          },
+          "no-call": {
+            "text": "73!",
+            "feedback": "Gib immer dein Rufzeichen beim Abschluss, auch bei schlechten Bedingungen."
+          }
+        },
+        "validation": {
+          "include73": "Füge 73 beim Abschluss hinzu",
+          "say73": "Sende 73 um ihnen alles Gute zu wünschen"
         }
       }
     }

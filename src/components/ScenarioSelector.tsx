@@ -41,6 +41,7 @@ export function ScenarioSelector({
       'contest-qso': 'contestQso',
       'repeater-qso': 'repeaterQso',
       'satellite-qso': 'satelliteQso',
+      'weak-signal-qso': 'weakSignalQso',
     };
     return keyMap[id] || id;
   };

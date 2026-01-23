@@ -51,6 +51,10 @@
     "satelliteQso": {
       "title": "QO-100 Satellite QSO",
       "description": "Learn how to operate via the QO-100 geostationary satellite. Satellite QSOs require clear phonetics, awareness of signal delay, and efficient exchanges."
+    },
+    "weakSignalQso": {
+      "title": "Weak Signal / Bad Conditions",
+      "description": "Learn how to handle difficult QSOs with weak signals and fading. Practice asking for repeats, managing partial copy, and ending contacts professionally when conditions are poor."
     }
   },
 
@@ -348,6 +352,15 @@
         "Be aware of satellite path delay",
         "Exchange QTH with country or grid locator",
         "Keep exchanges efficient for satellite etiquette"
+      ]
+    },
+    "weakSignalQso": {
+      "objectives": [
+        "Handle weak and fading signals",
+        "Ask for repeats politely using Q-codes",
+        "Manage partial copy professionally",
+        "Know when to end a QSO due to conditions",
+        "End difficult QSOs gracefully"
       ]
     }
   },
@@ -949,6 +962,149 @@
         "validation": {
           "include73": "Include 73 when closing",
           "say73": "Say 73 to send best regards"
+        }
+      }
+    },
+    "weak-signal-qso": {
+      "weak-cq": {
+        "text": "CQ CQ CQ... [static]... VK3... [fading]... Victor Kilo Three Delta X-ray... CQ and standing by.",
+        "hints": [
+          "The signal is weak and fading - you only caught part of the callsign",
+          "VK3 is an Australian callsign prefix",
+          "Despite poor conditions, you can still try to make contact"
+        ],
+        "explanation": "Weak signals are common on HF, especially for long-distance (DX) contacts. Even with partial copy, you can attempt contact - the other station may hear you better than you hear them."
+      },
+      "user-answer-weak": {
+        "text": "VK3DX, this is [CALLSIGN], [CALLSIGN_PHONETIC]. You are weak but readable.",
+        "hints": [
+          "Respond with what you heard - VK3DX",
+          "Give your callsign clearly with phonetics",
+          "Mentioning signal conditions helps them know the situation"
+        ],
+        "explanation": "When signals are weak, respond with what you copied. The other station will correct you if needed. Always use phonetics in poor conditions.",
+        "options": {
+          "correct-answer": {
+            "text": "VK3DX, this is [CALLSIGN], [CALLSIGN_PHONETIC]. You are weak but readable.",
+            "feedback": "Good! You responded with what you copied and gave your callsign clearly."
+          },
+          "ask-repeat": {
+            "text": "Station calling CQ, please repeat your callsign. This is [CALLSIGN].",
+            "feedback": "Also valid! Asking for a repeat when unsure is perfectly acceptable."
+          },
+          "guess-wrong": {
+            "text": "VK3XX, this is [CALLSIGN].",
+            "feedback": "Be careful guessing callsigns. If unsure, ask for a repeat or use what you copied."
+          }
+        },
+        "validation": {
+          "useCallsign": "Use the callsign you copied",
+          "heardVK3": "You heard VK3..."
+        }
+      },
+      "other-weak-reply": {
+        "text": "[CALLSIGN]... [static]... You are 3 by 3 here with heavy QSB and QRN... [fading]... Name is Peter... QTH Melbourne... How copy?",
+        "hints": [
+          "3 by 3 means poor readability and weak signal",
+          "QSB is signal fading, QRN is static/atmospheric noise",
+          "They're asking if you copied their transmission"
+        ],
+        "explanation": "A 3 by 3 report means difficult but possible copy. QSB (fading) and QRN (static) are common on long-distance paths. \"How copy?\" asks if you received the message."
+      },
+      "user-partial-copy": {
+        "text": "Peter, I copied your name and QTH Melbourne. You are also 3 by 3 with QSB. Please repeat your signal report. QRZ?",
+        "hints": [
+          "Confirm what you DID copy (name, QTH)",
+          "Ask for a repeat of what you missed",
+          "Give your signal report too"
+        ],
+        "explanation": "Always confirm what you copied and ask for repeats of what you missed. Never pretend to copy something you didn't - it leads to confusion and frustration.",
+        "options": {
+          "ask-repeat-polite": {
+            "text": "Peter, I copied your name and QTH Melbourne. You are also 3 by 3 with QSB. Could you repeat the signal report? Over.",
+            "feedback": "Perfect! You confirmed what you copied and politely asked for a repeat."
+          },
+          "use-qrz": {
+            "text": "Partial copy only. Name Peter, QTH Melbourne, QSL. You are 3 by 3 here. QRZ the signal report?",
+            "feedback": "Good use of Q-codes! QRZ can be used to ask for a repeat of specific information."
+          },
+          "pretend-copy": {
+            "text": "Roger Peter, you are 5 by 9 here in [QTH]. Name is [NAME].",
+            "feedback": "Don't pretend to copy what you didn't hear. It's better to ask for a repeat."
+          }
+        },
+        "validation": {
+          "confirmCopy": "Confirm what you copied",
+          "acknowledgeName": "Acknowledge the name you heard"
+        }
+      },
+      "other-conditions-worse": {
+        "text": "[Heavy static]... [CALLSIGN]... conditions getting worse... [long fade]... heavy QRM now too... [barely audible]... maybe try again later?",
+        "hints": [
+          "The signal is deteriorating rapidly",
+          "QRM means man-made interference has appeared",
+          "They're suggesting to end the QSO due to conditions"
+        ],
+        "explanation": "Sometimes conditions simply don't cooperate. QRM (interference) combined with QSB (fading) and QRN (static) can make communication impossible. Knowing when to stop is important."
+      },
+      "user-decide": {
+        "text": "Peter, QSL. Conditions are too poor to continue. Thanks for trying! Maybe better luck next time. 73!",
+        "hints": [
+          "Acknowledge the poor conditions",
+          "Thank them for the attempt",
+          "Stay positive - it's not their fault",
+          "Suggest trying again another time"
+        ],
+        "explanation": "Ending a difficult QSO gracefully is important. Poor conditions are nobody's fault. Stay positive and thank them for trying - you might complete the contact another day!",
+        "options": {
+          "graceful-end": {
+            "text": "Peter, QSL, conditions are too difficult. Thanks for trying! Let's try again another day. 73 and good luck!",
+            "feedback": "Perfect! Graceful, positive, and professional despite the poor conditions."
+          },
+          "suggest-qsy": {
+            "text": "QSL Peter. Too much QRM here. Should we QSY to another frequency and try again?",
+            "feedback": "Good initiative! Sometimes changing frequency helps, though it may not solve propagation issues."
+          },
+          "frustrated": {
+            "text": "This is impossible. Going QRT. Bye.",
+            "feedback": "Stay positive! Poor conditions aren't anyone's fault. End gracefully."
+          }
+        }
+      },
+      "other-closing": {
+        "text": "[Static]... QSL... [fading]... thanks for trying... [CALLSIGN]... 73... [fade out]... VK3DX going QRT.",
+        "hints": [
+          "They're confirming and ending the contact",
+          "QRT means they're going off the air",
+          "Despite poor conditions, the exchange was friendly"
+        ],
+        "explanation": "Even incomplete QSOs can be positive experiences. The other operator appreciated your patience and professionalism. You might log this as an attempted contact."
+      },
+      "user-final": {
+        "text": "73 Peter! Hope to catch you with better conditions. [CALLSIGN] clear.",
+        "hints": [
+          "Send 73 (best regards)",
+          "Express hope for better conditions next time",
+          "End with your callsign"
+        ],
+        "explanation": "You've handled a difficult QSO professionally! Even though the contact was incomplete, you practiced valuable skills: asking for repeats, confirming partial copy, and ending gracefully. These skills make you a better operator.",
+        "options": {
+          "friendly-close": {
+            "text": "73 Peter! Hope to work you properly next time with better conditions. [CALLSIGN] clear.",
+            "feedback": "Excellent closing! Friendly and optimistic despite the difficult QSO."
+          },
+          "short-close": {
+            "text": "73, VK3DX. [CALLSIGN] clear.",
+            "feedback": "Good standard closing."
+          },
+          "no-call": {
+            "text": "73!",
+            "feedback": "Always give your callsign when closing, even in poor conditions."
+          }
+        },
+        "validation": {
+          "include73": "Include 73 when closing",
+          "say73": "Send 73 to wish them well"
         }
       }
     }
