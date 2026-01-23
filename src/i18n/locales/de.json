@@ -95,6 +95,10 @@
     "leoSatelliteQso": {
       "title": "LEO Satelliten-QSO",
       "description": "Lerne effizienten Betrieb für LEO-Satellitenkontakte (Low Earth Orbit). Übe schnelle Austausche unter Zeitdruck, korrekte Verwendung von Locatoren und disziplinierten Betrieb wenn das Passfenster begrenzt ist."
+    },
+    "tenGhzMicrowaveQso": {
+      "title": "10 GHz Mikrowellen-QSO",
+      "description": "Lerne präzisen Betrieb für 10 GHz Mikrowellenkontakte. Übe vorab vereinbarte Skeds, Antennenausrichtung, erweiterten Locator-Austausch und Betrieb mit Bewusstsein für Wetter- und Pfadbedingungen."
     }
   },
 
@@ -544,6 +548,15 @@
         "Grid-Locatoren statt Städtenamen austauschen",
         "Sendungen kurz und fokussiert halten",
         "Schnell und professionell abmelden"
+      ]
+    },
+    "tenGhzMicrowaveQso": {
+      "objectives": [
+        "Bereitschaft für geplanten Kontakt bestätigen",
+        "Rufzeichen präzise mit Buchstabieren austauschen",
+        "Erweiterte 6-stellige Grid-Locatoren verwenden",
+        "Signalqualität genau bewerten und berichten",
+        "Wetter und Antennenausrichtung berücksichtigen"
       ]
     }
   },
@@ -3102,6 +3115,183 @@
         "text": "[Pass beendet - Satellit unter dem Horizont]",
         "hints": [],
         "explanation": "Der SO-50 Pass ist beendet. In etwa 8 Minuten machte Marco mehrere QSOs mit effizientem Betrieb: kurze CQs, schnelle Austausche, Grid-Locatoren, minimale Worte. Du hast gelernt dass Satellitenbetrieb Disziplin, Effizienz und Wissen erfordert wann man senden soll - und wann nicht. Der nächste Pass ist vielleicht in einigen Stunden, Zeit genug zum Vorbereiten."
+      }
+    },
+    "10ghz-microwave-qso": {
+      "sked-start": {
+        "text": "[10 GHz - Geplante Kontaktzeit] [CALLSIGN], [CALLSIGN], hier ist DL3MBG, Delta Lima Drei Mike Bravo Golf, rufe zum Sked aus JO62QM. Wie kopierst du?",
+        "hints": [
+          "Dies ist ein vorab vereinbarter Sked (geplanter Kontakt)",
+          "Werner ruft dich direkt, nicht CQ",
+          "JO62QM ist sein erweiterter 6-stelliger Locator",
+          "Auf Mikrowelle haben beide Stationen Zeit und Frequenz vorher vereinbart"
+        ],
+        "explanation": "Mikrowellenkontakte werden typischerweise vorab vereinbart weil die Ausbreitung Sichtlinie ist und Signale schwach sind. Beide Operatoren einigten sich auf exakte Zeit, Frequenz und Antennenrichtungen. Werner eröffnet indem er dich direkt ruft und seinen vollen Locator gibt."
+      },
+      "user-confirms-ready": {
+        "text": "DL3MBG, [CALLSIGN], [CALLSIGN_PHONETIC]. Kopiere dich. [LOCATOR]. QTF?",
+        "hints": [
+          "Bestätige dass du das Signal empfängst",
+          "Gib deinen erweiterten Locator (6 Zeichen)",
+          "QTF fragt nach Antennenrichtung/Peilung",
+          "Halte es knapp und präzise"
+        ],
+        "explanation": "Auf Mikrowelle zählt jede Sendung. Bestätige Empfang, gib deinen genauen Locator für Entfernungsberechnung und frage optional QTF (Antennenrichtung) um die Ausrichtung zu verifizieren. Vermeide lockeren Chat - Präzision zählt.",
+        "options": {
+          "ready-with-qtf": {
+            "text": "DL3MBG, [CALLSIGN], [CALLSIGN_PHONETIC]. Kopiere dich, [LOCATOR]. QTF?",
+            "feedback": "Ausgezeichnet! Empfang bestätigt, Locator gegeben und seine Antennenrichtung mit QTF erfragt."
+          },
+          "ready-simple": {
+            "text": "DL3MBG, [CALLSIGN], [CALLSIGN_PHONETIC]. Kopiere dich, [LOCATOR].",
+            "feedback": "Gute Bestätigung mit deinem Locator. QTF (Antennenrichtung) kann helfen die Ausrichtung zu verifizieren."
+          },
+          "too-casual": {
+            "text": "DL3MBG, hallo Werner! Toll dich auf 10 Gig zu hören. Wie sehen die Bedingungen bei dir aus?",
+            "feedback": "Zu informell für Mikrowelle. Halte es präzise: Rufzeichen, Locator, nur wesentliche Infos."
+          }
+        }
+      },
+      "werner-beam-info": {
+        "text": "[CALLSIGN], QTF 225 Grad. Du bist 52 mit etwas QSB. Entfernung etwa 85 Kilometer. Wetter hier klar, kein Regen. Wie kopiert?",
+        "hints": [
+          "QTF 225 bedeutet seine Antenne zeigt 225 Grad (Südwest)",
+          "52 Signalrapport: Lesbarkeit 5, Stärke 2",
+          "QSB zeigt etwas Schwund an",
+          "Wetter beeinflusst 10 GHz - Regen verursacht starke Dämpfung"
+        ],
+        "explanation": "Werner liefert wichtige Mikrowellen-Informationen: Antennenrichtung (QTF), Signalrapport mit QSB-Hinweis, berechnete Entfernung aus Locatoren und Wetterbedingungen. Regen ist kritisch auf 10 GHz - selbst leichter Regen dämpft Signale stark."
+      },
+      "user-signal-report": {
+        "text": "DL3MBG, QSL. Du bist 53 hier, QTF 045, Wetter klar. Richte Antenne aus...",
+        "hints": [
+          "Gib seinen Signalrapport",
+          "Berichte deine Antennenrichtung (QTF)",
+          "Erwähne Wetterbedingungen",
+          "Antennenkorrektur kann Signale verbessern"
+        ],
+        "explanation": "Tausche vollständige technische Informationen aus: Signalrapport, deine Antennenrichtung, Wetter. Kleine Antennenkorrekturen von wenigen Grad können Signale auf 10 GHz erheblich verbessern. Berichte immer wenn du optimierst.",
+        "options": {
+          "full-report": {
+            "text": "DL3MBG, QSL. Du bist 53 hier, QTF 045, Wetter klar. Antenne auf Richtung.",
+            "feedback": "Perfekt! Vollständiger Bericht mit Signal, deiner Antennenrichtung und Wetterbestätigung."
+          },
+          "with-adjustment": {
+            "text": "DL3MBG, QSL, 53. QTF 045. Versuche kleine Antennenkorrektur... jetzt 54. Besser.",
+            "feedback": "Ausgezeichnet! Du hast die Antenne korrigiert und Verbesserung gemeldet. Echter Mikrowellenbetrieb!"
+          },
+          "too-brief": {
+            "text": "QSL, 53.",
+            "feedback": "Zu kurz! Auf Mikrowelle Antennenrichtung und Wetter angeben. Diese Daten helfen beiden Stationen."
+          }
+        }
+      },
+      "werner-confirms": {
+        "text": "[CALLSIGN], QSL deine 53. Guter Pfad heute. Leichtes QSB aber stabil. Kannst du den kompletten Austausch fürs Log bestätigen?",
+        "hints": [
+          "Werner möchte alle Details fürs Loggen bestätigen",
+          "Pfadbedingungen sind heute gut",
+          "QSB vorhanden aber handhabbar",
+          "Mikrowellen-QSOs werden oft mit extra Details geloggt"
+        ],
+        "explanation": "Mikrowellenkontakte sind besonders - Operatoren tauschen oft extra Details fürs Loggen und Aufzeichnen aus. Entfernung, Locatoren und Bedingungen sind wertvolle Daten. Werner bittet dich zu bestätigen dass der Austausch komplett ist."
+      },
+      "user-confirms-log": {
+        "text": "DL3MBG, QSL. Bestätige: [CALLSIGN], [LOCATOR], du DL3MBG JO62QM, 85km, 53/52. Komplett.",
+        "hints": [
+          "Bestätige beide Rufzeichen und Locatoren",
+          "Wiederhole die Entfernung",
+          "Bestätige beide Signalrapporte",
+          "Halte es sachlich und präzise"
+        ],
+        "explanation": "Eine korrekte Mikrowellen-Logbestätigung enthält: beide Rufzeichen, beide Locatoren, Entfernung und ausgetauschte Signalrapporte. Diese Daten sind wertvoll für Ausbreitungsstudien und persönliche Aufzeichnungen.",
+        "options": {
+          "full-confirm": {
+            "text": "DL3MBG, QSL alles. [CALLSIGN] [LOCATOR], du DL3MBG JO62QM, 85km, Rapporte 53 und 52. Komplett.",
+            "feedback": "Perfekte Logbestätigung! Beide Rufzeichen, Locatoren, Entfernung und beide Signalrapporte."
+          },
+          "brief-confirm": {
+            "text": "DL3MBG, QSL. Alles fürs Log bestätigt.",
+            "feedback": "Akzeptabel. Eine vollständige Wiederholung ist auf Mikrowelle bevorzugt aber dies bestätigt den Austausch."
+          },
+          "chatty": {
+            "text": "Ja Werner, alles aufgenommen! Toller Kontakt heute, das Band ist wirklich in guter Form. Freue mich auf nächste Woche nochmal zu versuchen!",
+            "feedback": "Zu gesprächig. Mikrowelle erfordert Präzision. Daten bestätigen, Chat für KW aufsparen."
+          }
+        }
+      },
+      "qsb-increase": {
+        "text": "[CALLSIGN], QSL. Bekomme jetzt etwas QSB... Signal schwankt 52 bis 41... [schwächer] ...vielleicht zieht Wetter auf...",
+        "hints": [
+          "QSB nimmt zu - Signal schwindet",
+          "Signal schwankt von 52 runter auf 41",
+          "Wetter beeinflusst vielleicht den Pfad",
+          "Auf 10 GHz können sich Bedingungen schnell ändern"
+        ],
+        "explanation": "Mikrowellenpfade sind wetterempfindlich. Selbst entfernter Regen oder Feuchtigkeitsänderungen können 10 GHz beeinflussen. Wenn QSB zunimmt, erkennen erfahrene Operatoren dass es Zeit sein könnte den Kontakt abzuschließen solange sie noch Empfang haben."
+      },
+      "user-decision": {
+        "text": "[Entscheide: fortfahren oder abschließen?]",
+        "hints": [
+          "QSB wird schlimmer",
+          "Du hast bereits einen kompletten Austausch",
+          "Antennenkorrektur könnte temporär helfen",
+          "Professionelle Operatoren wissen wann sie abschließen müssen"
+        ],
+        "explanation": "Bei zunehmendem QSB auf Mikrowelle hast du zwei gute Optionen: professionell abschließen, oder eine schnelle Antennenoptimierung versuchen. Was du NICHT tun solltest ist die schlechter werdenden Bedingungen ignorieren und lockeren Chat anfangen.",
+        "options": {
+          "wrap-up": {
+            "text": "DL3MBG, QSL, Bedingungen werden schlechter. Schlage 73 vor solange wir Empfang haben. Guter Kontakt!",
+            "feedback": "Weise Entscheidung. Abschließen während du noch Empfang hast stellt ein komplettes QSO im Log sicher."
+          },
+          "try-continue": {
+            "text": "DL3MBG, kopiere das QSB. Lass mich kleine Antennenkorrektur versuchen... irgendeine Verbesserung?",
+            "feedback": "Versuch wert - Antennenoptimierung könnte helfen. Aber sei bereit abzuschließen wenn es schlimmer wird."
+          },
+          "ignore-qsb": {
+            "text": "DL3MBG, erzähl mir doch von deinem Antennenaufbau! Welchen Spiegel fährst du?",
+            "feedback": "Schlechtes Timing! Bei zunehmendem QSB auf Kontakt abschließen konzentrieren, nicht lockerer Chat."
+          }
+        }
+      },
+      "werner-agrees-close": {
+        "text": "[CALLSIGN]... QSL... [schwächer] ...guter Kontakt... 73... bis zum nächsten Sked... DL3... MBG... [schwächer] ...QRT...",
+        "hints": [
+          "Werner schließt mit 73",
+          "Signal schwindet während er sendet",
+          "QRT - beendet Sendung",
+          "Er erwähnt nächsten geplanten Kontakt"
+        ],
+        "explanation": "Werner stimmt zu abzuschließen und sendet 73. Das QRT zeigt dass er seine Sendung beendet. Mikrowellenoperatoren planen oft regelmäßige Skeds - der nächste ist vielleicht in einer Woche wenn gute Bedingungen vorhergesagt sind."
+      },
+      "user-final-73": {
+        "text": "DL3MBG, 73, guter Kontakt, [CALLSIGN] QRT.",
+        "hints": [
+          "Halte es kurz - Signal schwindet",
+          "Wesentlich: deren Rufzeichen, 73, dein Rufzeichen, QRT",
+          "Kann nächsten Sked bestätigen wenn kurz",
+          "Keine lange Rede in den schwächer werdenden Pfad"
+        ],
+        "explanation": "Bei schwächer werdenden Signalen halte deinen Abschluss kurz. Die wesentlichen Elemente sind: deren Rufzeichen, 73, dein Rufzeichen und QRT um zu zeigen dass du abschließt. Alles weitere riskiert im QSB verloren zu gehen.",
+        "options": {
+          "clean-close": {
+            "text": "DL3MBG, 73, guter Kontakt, [CALLSIGN] QRT.",
+            "feedback": "Sauberer, professioneller Abschluss. Perfekter Mikrowellenbetrieb."
+          },
+          "with-sked": {
+            "text": "DL3MBG, 73 Werner. Gleiche Zeit nächsten Samstag? [CALLSIGN] QRT.",
+            "feedback": "Gut - nächsten Sked bestätigt solange du noch Empfang hast. Professionell."
+          },
+          "too-long": {
+            "text": "DL3MBG, Werner, vielen Dank für den Kontakt heute! Wirklich toll dich auf 10 Gig zu arbeiten, Bedingungen waren ziemlich gut bis zum Ende. Hoffe dich bald wieder zu erwischen, vielleicht können wir einen Entfernungsrekord versuchen! 73 und alles Gute!",
+            "feedback": "Viel zu lang mit schwächer werdenden Signalen! Halte Abschlüsse kurz: Rufzeichen, 73, dein Rufzeichen, QRT."
+          }
+        }
+      },
+      "contact-complete": {
+        "text": "[Kontakt beendet - 10 GHz QSO geloggt]",
+        "hints": [],
+        "explanation": "Du hast ein erfolgreiches 10 GHz Mikrowellen-QSO abgeschlossen. Wichtige Techniken: Vorausplanung, präziser Locator-Austausch, Koordination der Antennenrichtung, Wetterbewusstsein, Signalrapporte mit QSB-Hinweisen und Wissen wann man bei schlechter werdenden Bedingungen abschließt. Mikrowellenbetrieb erfordert Präzision und Disziplin - Fähigkeiten die dich auf jedem Band zu einem besseren Operator machen."
       }
     }
   }
