@@ -29,6 +29,7 @@ export function ScenarioSelector({
     { id: 'sota', icon: '⛰️' },
     { id: 'contest', icon: '🏆' },
     { id: 'repeater', icon: '📡' },
+    { id: 'satellite', icon: '🛰️' },
   ];
 
   // Map scenario ID to translation key
@@ -39,6 +40,7 @@ export function ScenarioSelector({
       'sota-qso': 'sotaQso',
       'contest-qso': 'contestQso',
       'repeater-qso': 'repeaterQso',
+      'satellite-qso': 'satelliteQso',
     };
     return keyMap[id] || id;
   };

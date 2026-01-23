@@ -70,7 +70,9 @@ export function QSOScene({
           ? 'contest'
           : scenario?.category === 'repeater'
             ? 'repeater'
-            : 'dx',
+            : scenario?.category === 'satellite'
+              ? 'satellite'
+              : 'dx',
     state: currentStep?.speaker === 'other' && !isComplete ? 'transmitting' : 'listening',
   }), [scenario, currentStep, isComplete]);
 

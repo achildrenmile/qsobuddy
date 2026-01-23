@@ -31,6 +31,7 @@ export function OperatorAvatar({ config, side }: OperatorAvatarProps) {
     pota: 'bg-emerald-100 border-emerald-400',
     sota: 'bg-sky-100 border-sky-400',
     repeater: 'bg-indigo-100 border-indigo-400',
+    satellite: 'bg-violet-100 border-violet-400',
   };
 
   // Icon based on variant
@@ -41,6 +42,7 @@ export function OperatorAvatar({ config, side }: OperatorAvatarProps) {
     pota: '🌲',
     sota: '⛰️',
     repeater: '📡',
+    satellite: '🛰️',
   };
 
   const isTransmitting = state === 'transmitting';

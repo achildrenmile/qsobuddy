@@ -47,6 +47,10 @@
     "repeaterQso": {
       "title": "Lokales Relais-QSO",
       "description": "Lerne die korrekte VHF/UHF-Relais-Etikette. Relais-QSOs sind anders als auf Kurzwelle - kürzer, lokaler und folgen speziellen Konventionen."
+    },
+    "satelliteQso": {
+      "title": "QO-100 Satelliten-QSO",
+      "description": "Lerne den Funkbetrieb über den QO-100 geostationären Satelliten. Satelliten-QSOs erfordern klare Buchstabierung, Bewusstsein für Signalverzögerung und effizienten Austausch."
     }
   },
 
@@ -55,7 +59,8 @@
     "pota": "Parks on the Air",
     "sota": "Summits on the Air",
     "contest": "Contest-Betrieb",
-    "repeater": "Relaisbetrieb"
+    "repeater": "Relaisbetrieb",
+    "satellite": "Satellitenfunk"
   },
 
   "modes": {
@@ -334,6 +339,15 @@
         "Richtige Relais-Etikette anwenden",
         "Pausen korrekt handhaben",
         "Das QSO ordnungsgemäß beenden"
+      ]
+    },
+    "satelliteQso": {
+      "objectives": [
+        "Einen CQ-Ruf auf dem Satelliten beantworten",
+        "Klare Buchstabierung für Rufzeichenaustausch verwenden",
+        "Die Signalverzögerung des Satelliten beachten",
+        "QTH mit Land oder Locator austauschen",
+        "Effiziente Austausche für Satelliten-Etikette"
       ]
     }
   },
@@ -793,6 +807,148 @@
         "validation": {
           "include73": "Füge 73 beim Abschluss hinzu",
           "say73": "Sage 73 um ihnen alles Gute zu wünschen"
+        }
+      }
+    },
+    "satellite-qso": {
+      "satellite-cq": {
+        "text": "CQ QO-100, CQ QO-100, hier ist EA4TEST, Echo Alpha Vier Tango Echo Sierra Tango, rufe CQ über QO-100 und höre.",
+        "hints": [
+          "QO-100 ist die Amateurfunk-Nutzlast auf dem Es'hail-2 Satelliten",
+          "Es ist ein geostationärer Satellit der Europa, Afrika und Teile Asiens abdeckt",
+          "Das Signal reist ~36.000km hoch und zurück, was eine merkliche Verzögerung verursacht"
+        ],
+        "explanation": "QO-100 (Qatar-OSCAR-100) ist ein geostationärer Satellit mit Amateurfunk-Transpondern. Er bietet zuverlässige Abdeckung über ein weites Gebiet. Die ~500ms Rundlaufverzögerung erfordert Geduld bei QSOs."
+      },
+      "user-answer": {
+        "text": "EA4TEST, hier ist [CALLSIGN], [CALLSIGN_PHONETIC].",
+        "hints": [
+          "Auf dem Satelliten immer Buchstabierung für dein Rufzeichen verwenden",
+          "Die Verzögerung bedeutet, dass du länger auf Antworten warten musst",
+          "Adressiere sie, dann gib dein Rufzeichen mit Buchstabierung"
+        ],
+        "explanation": "Satelliten-QSOs erfordern klare Buchstabierung, da Signale schwanken oder schwach sein können. Die Laufzeitverzögerung bedeutet, dass Geduld zwischen Sendungen nötig ist.",
+        "options": {
+          "correct-answer": {
+            "text": "EA4TEST, hier ist [CALLSIGN], [CALLSIGN_PHONETIC].",
+            "feedback": "Perfekt! Klare Buchstabierung ist auf dem Satelliten essentiell, wo Signale schwach sein können."
+          },
+          "with-qo100": {
+            "text": "EA4TEST über QO-100, hier ist [CALLSIGN], [CALLSIGN_PHONETIC].",
+            "feedback": "Gut! QO-100 zu erwähnen ist optional aber völlig in Ordnung."
+          },
+          "no-phonetics": {
+            "text": "EA4TEST, hier ist [CALLSIGN].",
+            "feedback": "Auf dem Satelliten immer buchstabieren! Signale können schwach sein und klare Identifikation ist entscheidend."
+          }
+        },
+        "validation": {
+          "includeCallsign": "Adressiere zuerst die rufende Station",
+          "startWithCallsign": "Beginne mit deren Rufzeichen: EA4TEST"
+        }
+      },
+      "other-reply": {
+        "text": "[CALLSIGN], gute Aufnahme über den Satelliten! Du kommst mit 5 und 7 hier in Madrid an, etwas QSB. Name ist Miguel, Mike India Golf Uniform Echo Lima. QTH ist Madrid, Locator India November Acht Null. Wie ist dein QTH?",
+        "hints": [
+          "5 und 7 ist ein Signalrapport - gute Lesbarkeit aber nicht maximale Stärke",
+          "QSB bedeutet Signalschwankung - normal auf Satelliten",
+          "Sie geben ihren Grid-Locator (IN80) für präzise Standortangabe"
+        ],
+        "explanation": "Grid-Locator (Maidenhead-System) werden häufig in Satelliten-QSOs für präzisen Standortaustausch verwendet. QSB (Schwund) ist normal auf Satellitenstrecken."
+      },
+      "user-exchange": {
+        "text": "Hallo Miguel! Du kommst auch mit 5 und 7 an, mit etwas QSB hier auch. Name ist [NAME]. Mein QTH ist [QTH]. Gutes Signal über QO-100!",
+        "hints": [
+          "Gib ihnen einen Signalrapport",
+          "Gib deinen Namen und QTH (Standort) an",
+          "QSB zu erwähnen wenn du Schwankungen bemerkst ist hilfreich"
+        ],
+        "explanation": "Ein guter Satelliten-Austausch beinhaltet Signalrapport, Name und QTH. Ausbreitungsbedingungen wie QSB zu erwähnen hilft dem anderen Operator die Verbindungsqualität zu verstehen.",
+        "options": {
+          "full-exchange": {
+            "text": "Hallo Miguel! Du kommst mit 5 und 7 an, mit etwas QSB hier auch. Name ist [NAME]. Mein QTH ist [QTH]. Gutes Signal über QO-100!",
+            "feedback": "Ausgezeichnet! Vollständiger Austausch mit Signalrapport, Name und QTH."
+          },
+          "with-locator": {
+            "text": "Roger Miguel, 5 und 7 mit QSB. [NAME] in [QTH], Locator JN77. Zurück an dich.",
+            "feedback": "Super! Deinen Grid-Locator anzugeben wird in Satelliten-QSOs sehr geschätzt."
+          },
+          "minimal": {
+            "text": "5 und 7, [NAME], [QTH].",
+            "feedback": "Gültig aber könnte vollständiger sein. Satelliten-Operatoren schätzen etwas mehr Details."
+          }
+        },
+        "validation": {
+          "includeReport": "Gib einen Signalrapport",
+          "giveReport": "Gib einen Signalrapport wie \"5 und 7\" an"
+        }
+      },
+      "other-technical": {
+        "text": "QSL, [NAME]! Schön dich über den Vogel zu arbeiten. Ich fahre hier 10 Watt in eine 1,2m Schüssel. Der Satellit funktioniert heute gut, nicht zu viel QRM. Benutzt du auch eine Schüssel?",
+        "hints": [
+          "\"Der Vogel\" ist Funk-Slang für einen Satelliten",
+          "QO-100 Uplink ist bei ca. 2,4 GHz, was eine Schüsselantenne erfordert",
+          "QRM auf dem Satelliten bedeutet Störungen durch andere Stationen"
+        ],
+        "explanation": "QO-100 nutzt Mikrowellenfrequenzen. Der Uplink (2,4 GHz) benötigt typischerweise eine kleine Schüssel. Equipment-Diskussion ist üblich da Satellitenbetrieb spezialisierte Ausrüstung erfordert."
+      },
+      "user-technical": {
+        "text": "Ja, ich habe auch eine kleine Schüssel hier. Etwa 80cm mit 5 Watt. Der Satellit ist wirklich beeindruckend für DX!",
+        "hints": [
+          "Teile etwas über dein Satelliten-Setup",
+          "Schüsselgröße und Leistung sind übliche Themen",
+          "Halte es freundlich aber effizient"
+        ],
+        "explanation": "Equipment-Diskussion ist üblich in Satelliten-QSOs weil das Setup spezialisiert ist. Es hilft anderen zu lernen was für Satellitenkommunikation funktioniert.",
+        "options": {
+          "dish-setup": {
+            "text": "Ja, benutze eine 80cm Schüssel mit etwa 5 Watt hier. Der Satellit ist erstaunlich für DX über Kontinente!",
+            "feedback": "Super! Equipment-Details zu teilen ist üblich und wird geschätzt."
+          },
+          "simple-setup": {
+            "text": "Fahre hier eine kleine Schüssel, etwa 5 Watt. Schön dich über QO-100 zu arbeiten.",
+            "feedback": "Gute Antwort! Zeigt Interesse am Kontakt."
+          },
+          "minimal": {
+            "text": "Ja, kleine Schüssel hier. Zurück an dich.",
+            "feedback": "Gültig, aber Satelliten-Operatoren diskutieren gerne etwas mehr über ihre Setups."
+          }
+        }
+      },
+      "other-closing": {
+        "text": "Sehr schön, [NAME]! Also, danke für das QSO über QO-100. Ich gehe jetzt QRT. Vielleicht treffen wir uns wieder auf dem Satelliten. 73 und gutes DX! EA4TEST Ende mit [CALLSIGN].",
+        "hints": [
+          "QRT bedeutet vom Funk gehen",
+          "73 bedeutet beste Grüße",
+          "Sie enden mit beiden Rufzeichen"
+        ],
+        "explanation": "Satelliten-QSO-Abschlüsse sind ähnlich wie auf Kurzwelle - bedanke dich, sende 73 und gib beide Rufzeichen klar an. Der Kontakt wird für beide Stationen geloggt."
+      },
+      "user-closing": {
+        "text": "Danke Miguel! Tolles QSO über den Vogel. 73 und gutes DX! [CALLSIGN] Ende.",
+        "hints": [
+          "Bedanke dich für den Kontakt",
+          "Sende 73 (beste Grüße)",
+          "Beende mit deinem Rufzeichen"
+        ],
+        "explanation": "Ein korrekter Satelliten-QSO-Abschluss: bedanke dich für den Kontakt, sende 73 und gib dein Rufzeichen klar an. Du hast jetzt ein QO-100 Satelliten-QSO abgeschlossen!",
+        "options": {
+          "friendly-close": {
+            "text": "Danke für das QSO, Miguel! Toller Kontakt über QO-100. 73 und gutes DX, hoffe dich wieder zu arbeiten. [CALLSIGN] Ende.",
+            "feedback": "Perfekter Abschluss! Freundlich, vollständig und korrekte Satelliten-Etikette."
+          },
+          "standard-close": {
+            "text": "Danke Miguel, 73 über den Vogel! [CALLSIGN] Ende.",
+            "feedback": "Guter Standard-Abschluss für Satellit."
+          },
+          "no-callsign": {
+            "text": "Danke, 73!",
+            "feedback": "Gib immer dein Rufzeichen beim Abschluss an, besonders auf dem Satelliten."
+          }
+        },
+        "validation": {
+          "include73": "Füge 73 beim Abschluss hinzu",
+          "say73": "Sage 73 um beste Grüße zu senden"
         }
       }
     }
