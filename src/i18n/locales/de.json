@@ -59,6 +59,10 @@
     "pirateStationQso": {
       "title": "Unbekannte Station - Korrektes Beenden",
       "description": "Lerne den Umgang mit Situationen, in denen sich eine andere Station nicht korrekt identifiziert. Übe das Anfordern von Rufzeichen und professionelles Beenden wenn keine ordnungsgemäße Identifikation erfolgt."
+    },
+    "emergencyBreakinQso": {
+      "title": "Notfall-Einbruch",
+      "description": "Lerne den Umgang mit Prioritäts- oder Notfallverkehr der in dein QSO einbricht. Übe sofortige Bestätigung, Freigabe der Frequenz und Disziplin auf dem Band."
     }
   },
 
@@ -374,6 +378,15 @@
         "Ruhig und professionell beenden",
         "Rechtliche Pflicht zur Identifikation verstehen",
         "Konfrontation oder Belehrung vermeiden"
+      ]
+    },
+    "emergencyBreakinQso": {
+      "objectives": [
+        "Einen Prioritäts-Einbruch erkennen",
+        "Sofort und ohne Verzögerung bestätigen",
+        "Die Frequenz umgehend freigeben",
+        "Antworten minimal und effizient halten",
+        "QSO angemessen fortsetzen oder beenden"
       ]
     }
   },
@@ -1260,6 +1273,144 @@
           "engage-again": {
             "text": "Schau, ich versuche nur mich an die Regeln zu halten...",
             "feedback": "Lass dich nicht wieder reinziehen. Du hast deine Position klargemacht. Schweige."
+          }
+        }
+      }
+    },
+    "emergency-breakin-qso": {
+      "normal-qso": {
+        "text": "[CALLSIGN], ja das Wetter hier in München ist heute ganz schön. Etwa 20 Grad und sonnig. Wie ist es bei deinem QTH? Kommen.",
+        "hints": [
+          "Du bist mitten in einem normalen lockeren QSO",
+          "Hans spricht über das Wetter",
+          "Du bist dabei zu antworten als etwas passiert..."
+        ],
+        "explanation": "Das ist ein normales lockeres QSO im Gange. Du hast ein freundliches Gespräch über das Wetter als eine Prioritätssituation unterbrechen wird."
+      },
+      "user-interrupted": {
+        "text": "Hans, das Wetter hier ist auch—",
+        "hints": [
+          "Du beginnst deine normale Antwort",
+          "Aber hör hin - jemand bricht ein!"
+        ],
+        "explanation": "Du beginnst deine Antwort normal, aber ein Prioritätsruf wird gleich unterbrechen. Sei immer bereit das Senden zu stoppen wenn du \"Break\" oder \"Notfall\" hörst.",
+        "options": {
+          "start-response": {
+            "text": "Hans, das Wetter hier ist auch—",
+            "feedback": "Du beginnst zu antworten, aber du wirst gleich unterbrochen..."
+          }
+        }
+      },
+      "breakin-call": {
+        "text": "BREAK BREAK! Hier ist OE7EMG mit Prioritätsverkehr. Erbitte sofortige Nutzung der Frequenz.",
+        "hints": [
+          "\"BREAK BREAK\" signalisiert dringenden/Prioritätsverkehr",
+          "OE7EMG fordert die Frequenz für Prioritätsverkehr an",
+          "Du musst sofort bestätigen und freigeben"
+        ],
+        "explanation": "\"BREAK\" oder \"BREAK BREAK\" ist das internationale Signal für Prioritätsverkehr. Wenn du das hörst, stoppe sofort das Senden und bestätige. Das könnte Notfall- oder Sicherheitsverkehr sein."
+      },
+      "user-acknowledge": {
+        "text": "OE7EMG, bestätigt. Die Frequenz gehört dir. [CALLSIGN] steht bereit.",
+        "hints": [
+          "Bestätige sofort - keine Verzögerung",
+          "Gib die Frequenz klar frei",
+          "Halte es kurz - sie brauchen die Frequenz",
+          "Stelle keine Fragen"
+        ],
+        "explanation": "Bei Prioritätsverkehr bestätige sofort und gib ohne Fragen frei. Jede Sekunde zählt bei Notfällen. Verwende QRX um anzuzeigen dass du bereit stehst.",
+        "options": {
+          "immediate-yield": {
+            "text": "OE7EMG, bestätigt. Die Frequenz gehört dir. [CALLSIGN] steht bereit.",
+            "feedback": "Perfekt! Sofortige Bestätigung und klare Freigabe der Frequenz."
+          },
+          "short-yield": {
+            "text": "OE7EMG, bitte kommen. [CALLSIGN] QRX.",
+            "feedback": "Gut! Kurz und effizient. QRX zeigt an dass du bereit stehst."
+          },
+          "ask-questions": {
+            "text": "OE7EMG, was ist der Notfall? Was ist passiert?",
+            "feedback": "Stelle keine Fragen - gib einfach sofort frei. Sie brauchen die Frequenz jetzt."
+          }
+        },
+        "validation": {
+          "acknowledgeStation": "Bestätige die einbrechende Station",
+          "addressOE7EMG": "Sprich OE7EMG direkt an"
+        }
+      },
+      "emergency-traffic": {
+        "text": "Danke. OE7EMG ruft alle Stationen. Wir haben einen verletzten Wanderer am Großglockner, Position etwa 47.0742 Nord, 12.6947 Ost. Erbitte Weiterleitung an Bergrettung. Kann eine Station helfen?",
+        "hints": [
+          "Das ist echter Notfallverkehr",
+          "Sie brauchen Weiterleitung zur Bergrettung",
+          "Positionskoordinaten wurden gegeben",
+          "Bleibe still außer du kannst helfen"
+        ],
+        "explanation": "Das ist echter Notfallverkehr. Die Station braucht Hilfe bei der Weiterleitung zur Bergrettung. Wenn du nicht helfen kannst, bleibe still. Wenn du helfen kannst, antworte. Ansonsten halte dich raus."
+      },
+      "user-wait": {
+        "text": "OE7EMG, hier ist OE2MRC, Bergrettung-Verbindung. Wir haben deine Position. Team wird losgeschickt. Bitte bleibe auf dieser Frequenz für Koordination. Alle anderen Stationen bitte Frequenz freihalten.",
+        "hints": [
+          "Die Bergrettung hat geantwortet",
+          "Sie bitten die Frequenz freizuhalten",
+          "Deine Rolle ist jetzt still zu bleiben",
+          "Der Notfall wird bearbeitet"
+        ],
+        "explanation": "Die zuständige Stelle hat geantwortet. Wenn gebeten wird die Frequenz freizuhalten, tue genau das. Sende nicht außer du wirst direkt angesprochen oder hast kritische Informationen hinzuzufügen."
+      },
+      "user-silence": {
+        "text": "[Still bleiben - Frequenz wird für Notfall genutzt]",
+        "hints": [
+          "Die Frequenz wird für Notfälle genutzt",
+          "Sende nur wenn du kritische Informationen hast",
+          "Warte auf die Entwarnung"
+        ],
+        "explanation": "Während Notfalloperationen ist Disziplin entscheidend. Sende nur wenn du wesentliche Informationen hast. Ansonsten bleibe komplett still und höre mit.",
+        "options": {
+          "stay-silent": {
+            "text": "[Still bleiben - nicht senden]",
+            "feedback": "Richtig! Die Frequenz wird für Notfallkoordination genutzt. Bleibe still."
+          },
+          "offer-help": {
+            "text": "OE7EMG, hier ist [CALLSIGN], kann ich irgendwie helfen?",
+            "feedback": "Außer du hast spezifische Hilfe anzubieten, bleibe still. Die Profis kümmern sich darum."
+          },
+          "resume-qso": {
+            "text": "DL5ABC, sollen wir QSY auf eine andere Frequenz machen?",
+            "feedback": "Sende nicht auf einer Notfallfrequenz. Warte auf die Entwarnung."
+          }
+        }
+      },
+      "frequency-clear": {
+        "text": "An alle Stationen, hier ist OE2MRC. Notfallverkehr beendet. Rettungsteam unterwegs. Danke fürs Freihalten der Frequenz. Frequenz ist jetzt freigegeben. 73.",
+        "hints": [
+          "Der Notfallverkehr ist beendet",
+          "Die Frequenz wurde freigegeben",
+          "Du kannst jetzt den normalen Betrieb fortsetzen",
+          "Eine kurze Bestätigung ist höflich"
+        ],
+        "explanation": "Der Notfall ist bearbeitet und die Frequenz ist freigegeben. Du kannst jetzt den normalen Betrieb fortsetzen. Eine kurze Bestätigung ist angemessen."
+      },
+      "user-resume": {
+        "text": "OE2MRC, danke. Viel Erfolg bei der Rettung. [CALLSIGN]. DL5ABC, Hans, bist du noch da?",
+        "hints": [
+          "Die Frequenz ist jetzt frei",
+          "Du kannst der Notfallstation kurz danken",
+          "Versuche dein QSO fortzusetzen oder gehe QRT"
+        ],
+        "explanation": "Du hast den Notfall-Einbruch korrekt gehandhabt: sofortige Bestätigung, Freigabe ohne Fragen, Stille während des Notfalls und jetzt angemessene Fortsetzung. So sollte Prioritätsverkehr gehandhabt werden.",
+        "options": {
+          "thank-and-resume": {
+            "text": "OE2MRC, danke. Viel Erfolg bei der Rettung. [CALLSIGN]. Hans, DL5ABC, bist du noch da?",
+            "feedback": "Gut! Kurzer Dank an die Notfallstation, dann prüfen ob dein QSO-Partner noch verfügbar ist."
+          },
+          "just-resume": {
+            "text": "DL5ABC, Hans, sollen wir weitermachen? [CALLSIGN].",
+            "feedback": "Akzeptabel - Versuch das QSO fortzusetzen."
+          },
+          "qrt": {
+            "text": "Hier ist [CALLSIGN] und geht QRT. 73 an alle.",
+            "feedback": "Auch in Ordnung - du kannst nach der Unterbrechung deine Sitzung beenden."
           }
         }
       }
