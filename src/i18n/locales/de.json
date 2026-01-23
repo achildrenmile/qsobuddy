@@ -71,6 +71,10 @@
     "silentEmergencyQso": {
       "title": "Notfall im Gange - Schweigen",
       "description": "Lerne zu erkennen wann ein Notfall bereits im Gange ist und verstehe dass Schweigen die richtige Reaktion ist. Übe die Disziplin NICHT zu senden wenn du auf aktiven Notfallverkehr stößt."
+    },
+    "ssbCallingQso": {
+      "title": "2m SSB Anruffrequenz",
+      "description": "Lerne die korrekte Nutzung von 2m SSB Anruffrequenzen. Übe den Erstkontakt auf 144.300 MHz und das sofortige Wechseln auf eine andere Frequenz für das eigentliche QSO - halte die Anruffrequenz für andere frei."
     }
   },
 
@@ -413,6 +417,15 @@
         "Wissen dass man nicht bestätigt außer wenn gebeten",
         "Entscheiden ob mithören oder Frequenzwechsel",
         "Rechtliche und ethische Verantwortung verstehen"
+      ]
+    },
+    "ssbCallingQso": {
+      "objectives": [
+        "Die Anruffrequenz nur für den Erstkontakt nutzen",
+        "Eine QSY-Frequenz vorschlagen und vereinbaren",
+        "Die Anruffrequenz zügig verlassen",
+        "Das QSO auf der neuen Frequenz abschließen",
+        "Verstehen warum Anruffrequenzen frei bleiben müssen"
       ]
     }
   },
@@ -1762,6 +1775,182 @@
           "long-comment": {
             "text": "Das war spannend! Ich habe die ganze Zeit zugehört. Erzählt mir was passiert ist...",
             "feedback": "Frag nicht nach einer Zusammenfassung. Die Operatoren sind erschöpft. Halte jeden Kommentar kurz oder sag nichts."
+          }
+        }
+      }
+    },
+    "ssb-calling-qso": {
+      "cq-call": {
+        "text": "CQ CQ CQ auf 144.300, hier ist DL3SSB, Delta Lima Drei Sierra Sierra Bravo, rufe CQ auf 2 Meter SSB und höre.",
+        "hints": [
+          "144.300 MHz ist die 2m SSB Anruffrequenz in Region 1",
+          "CQ-Rufe auf der Anruffrequenz sollten schnell beantwortet werden",
+          "Nach dem Kontakt sollten beide Stationen auf eine andere Frequenz wechseln"
+        ],
+        "explanation": "144.300 MHz ist die internationale 2m SSB Anruffrequenz. Operatoren nutzen sie für den Erstkontakt und wechseln dann sofort auf eine andere Frequenz für das eigentliche QSO. Das hält die Anruffrequenz für andere frei."
+      },
+      "user-answer": {
+        "text": "DL3SSB, hier ist [CALLSIGN], [CALLSIGN_PHONETIC].",
+        "hints": [
+          "Halte es kurz auf der Anruffrequenz",
+          "Nur deren Rufzeichen und deins reicht",
+          "Details kommen nach dem Frequenzwechsel"
+        ],
+        "explanation": "Auf einer Anruffrequenz halte deine erste Antwort kurz. Identifiziere dich nur damit sie wissen dass jemand antwortet. Der detaillierte Austausch erfolgt nach dem QSY.",
+        "options": {
+          "correct-answer": {
+            "text": "DL3SSB, hier ist [CALLSIGN], [CALLSIGN_PHONETIC].",
+            "feedback": "Gut! Kurz und klar - genau richtig für eine Anruffrequenz."
+          },
+          "too-long": {
+            "text": "DL3SSB, guten Abend! Hier ist [CALLSIGN], [CALLSIGN_PHONETIC], rufe aus [QTH]. Wie nimmst du mich auf?",
+            "feedback": "Zu lang für die Anruffrequenz! Gib nur dein Rufzeichen - Details kommen nach dem QSY."
+          }
+        }
+      },
+      "other-acknowledge": {
+        "text": "[CALLSIGN], DL3SSB. Guten Abend! QSY 144.325? Ich wiederhole, QSY auf 144.325 MHz.",
+        "hints": [
+          "Sie schlagen vor auf 144.325 MHz zu wechseln",
+          "QSY bedeutet \"Frequenz wechseln\"",
+          "Bestätige die Frequenz bevor du wechselst"
+        ],
+        "explanation": "Die andere Station schlägt sofort eine QSY-Frequenz vor. Das ist korrekte Vorgehensweise - beginne keine Unterhaltung auf der Anruffrequenz. Die Frequenz wird zur Klarheit wiederholt."
+      },
+      "user-confirm-qsy": {
+        "text": "QSL, QSY 144.325. Bis gleich. [CALLSIGN].",
+        "hints": [
+          "Bestätige die QSY-Frequenz",
+          "Halte es kurz - nur bestätigen und wechseln",
+          "Du kannst eine alternative Frequenz vorschlagen wenn nötig"
+        ],
+        "explanation": "Bestätige immer die QSY-Frequenz vor dem Wechsel. Das stellt sicher dass beide Stationen zur gleichen Frequenz gehen. Ein kurzes \"QSL, bis gleich\" reicht.",
+        "options": {
+          "confirm-qsy": {
+            "text": "QSL, QSY 144.325. Bis gleich. [CALLSIGN].",
+            "feedback": "Perfekt! Du hast die Frequenz bestätigt und angekündigt dass du wechselst."
+          },
+          "suggest-different": {
+            "text": "QSY 144.350 stattdessen? Ich habe QRM auf .325. [CALLSIGN].",
+            "feedback": "Auch gut! Es ist in Ordnung eine Alternative vorzuschlagen wenn du Störungen hast."
+          },
+          "start-chatting": {
+            "text": "Freut mich dich zu hören! Ich bin in [QTH], arbeite mit 50 Watt in eine Yagi...",
+            "feedback": "Nein! Beginne kein QSO auf der Anruffrequenz. Erst QSY bestätigen, dann wechseln."
+          }
+        }
+      },
+      "other-confirms": {
+        "text": "QSL, 144.325. DL3SSB QSY.",
+        "hints": [
+          "Sie bestätigen und verlassen die Anruffrequenz",
+          "Beide Stationen wechseln jetzt auf 144.325",
+          "Die Anruffrequenz ist jetzt frei für andere"
+        ],
+        "explanation": "Mit beidseitiger Bestätigung wechseln beide auf die neue Frequenz. Der gesamte Austausch auf der Anruffrequenz dauerte nur Sekunden - so soll es sein."
+      },
+      "qsy-pause": {
+        "text": "[Beide Stationen wechseln auf 144.325 MHz...]",
+        "hints": [
+          "Wechsle deine Frequenz auf 144.325 MHz"
+        ],
+        "explanation": "Nach Einigung auf die QSY-Frequenz stellen beide Stationen ihre Geräte ein. Kurz darauf ruft eine Station um den Kontakt auf der neuen Frequenz herzustellen.",
+        "options": {
+          "tune": {
+            "text": "[Auf 144.325 MHz wechseln]",
+            "feedback": "Du hast auf die neue Frequenz gewechselt."
+          }
+        }
+      },
+      "other-calls-new-freq": {
+        "text": "[CALLSIGN], [CALLSIGN], hier ist DL3SSB auf 144.325. Wie nimmst du mich auf?",
+        "hints": [
+          "Sie rufen dich auf der neuen Frequenz",
+          "Jetzt könnt ihr euer eigentliches QSO führen",
+          "Gib ihnen einen Signalrapport und stelle dich vor"
+        ],
+        "explanation": "Auf der neuen Frequenz ruft typischerweise die Station zuerst die den QSY vorgeschlagen hat. Jetzt könnt ihr ein richtiges QSO führen ohne die Anruffrequenz zu blockieren."
+      },
+      "user-reply-new-freq": {
+        "text": "DL3SSB, [CALLSIGN]. Guten Abend Wolfgang! Du kommst mit 5 und 9 hier in [QTH] an. Name ist [NAME]. Danke für den QSY.",
+        "hints": [
+          "Jetzt kannst du einen vollständigen Austausch machen",
+          "Signalrapport, Name und QTH einschließen",
+          "Nimm dir Zeit - du bist nicht mehr auf der Anruffrequenz"
+        ],
+        "explanation": "Auf der Arbeitsfrequenz könnt ihr ein entspanntes QSO führen. Gib deinen Signalrapport, Namen und Standort. Das ist was die Anruffrequenz-Prozedur schützt - die Möglichkeit für alle richtige QSOs zu führen.",
+        "options": {
+          "full-exchange": {
+            "text": "DL3SSB, [CALLSIGN]. Guten Abend! Du kommst mit 5 und 9 hier in [QTH] an. Name ist [NAME]. Danke für den QSY.",
+            "feedback": "Ausgezeichnet! Jetzt kannst du einen richtigen Austausch mit Signalrapport, Name und QTH machen."
+          },
+          "with-conditions": {
+            "text": "DL3SSB, [CALLSIGN]. Du kommst mit 5 und 7 mit etwas QSB. Name ist [NAME], QTH ist [QTH]. Kommen.",
+            "feedback": "Gut! QSB (Schwund) zu erwähnen wenn du es bemerkst ist hilfreiche Information."
+          },
+          "too-brief": {
+            "text": "5 und 9.",
+            "feedback": "Zu kurz für ein lockeres QSO! Jetzt wo du von der Anruffrequenz weg bist kannst du dir Zeit nehmen."
+          }
+        }
+      },
+      "other-exchange": {
+        "text": "Danke [NAME]! Du kommst auch mit 5 und 9 hier in Nürnberg an, schönes Signal. Ich arbeite mit 50 Watt in eine 9-Element Yagi. Wir haben heute gute Bedingungen auf 2 Meter! Was ist dein Setup?",
+        "hints": [
+          "Sie teilen ihre Ausrüstungsinfos",
+          "Typische 2m SSB Themen: Antennen, Leistung, Bedingungen",
+          "Teile etwas über deine Station"
+        ],
+        "explanation": "2m SSB Operatoren diskutieren oft über Ausrüstung weil Antenne und Leistung die 2m Performance erheblich beeinflussen. Dieser technische Austausch ist normal und erwartet."
+      },
+      "user-chat": {
+        "text": "Ich arbeite mit etwa 25 Watt in eine kleine Yagi hier. Die Bedingungen sind heute gut. Zum ersten Mal arbeite ich dich, Wolfgang!",
+        "hints": [
+          "Teile etwas über dein Setup",
+          "Halte das Gespräch natürlich am Laufen",
+          "2m SSB wird oft für semi-lokale Kontakte genutzt"
+        ],
+        "explanation": "2m SSB QSOs sind oft freundliche Gespräche zwischen Operatoren die sich regelmäßig arbeiten könnten. Das Band unterstützt lokale und regionale Kontakte, besonders mit guten Antennen.",
+        "options": {
+          "share-setup": {
+            "text": "Ich arbeite mit etwa 25 Watt in eine kleine Yagi hier. Die Bedingungen scheinen heute gut zu sein! Zum ersten Mal arbeite ich dich, Wolfgang.",
+            "feedback": "Schön! Ausrüstungsinfos teilen und freundlich sein."
+          },
+          "brief-chat": {
+            "text": "Nur ein kleines Setup hier, 25 Watt. Gute Bedingungen auf jeden Fall. Kommen.",
+            "feedback": "Gut, hält das Gespräch am Laufen."
+          }
+        }
+      },
+      "other-closing": {
+        "text": "Sehr schön, [NAME]! Nun, ich lasse dich weiter. Danke fürs Beantworten meines CQ und für das nette QSO. Hoffe dich bald wieder auf 2 Meter zu arbeiten. 73 und gut DX! DL3SSB.",
+        "hints": [
+          "Sie beenden das QSO",
+          "Sende 73 und dein Rufzeichen",
+          "Ordentlicher Abschluss auf der Arbeitsfrequenz"
+        ],
+        "explanation": "Ein freundlicher Abschluss auf der Arbeitsfrequenz. Beachte dass hier das eigentliche QSO stattfindet - nicht auf der Anruffrequenz. Die Anruffrequenz wurde nur für ein paar Sekunden genutzt."
+      },
+      "user-closing": {
+        "text": "Danke Wolfgang! Tolles QSO. 73 und hoffe dich bald wieder zu hören. [CALLSIGN] Ende.",
+        "hints": [
+          "Bedanke dich für das QSO",
+          "Sende 73",
+          "Gib dein Rufzeichen beim Abschluss"
+        ],
+        "explanation": "Du hast erfolgreich ein korrektes 2m SSB QSO mit richtiger Anruffrequenz-Prozedur abgeschlossen! Wichtige Erkenntnis: Die Anruffrequenz (144.300) wurde nur etwa 10 Sekunden für den Erstkontakt genutzt. Das eigentliche QSO fand auf 144.325 statt, wodurch die Anruffrequenz für andere frei blieb. Diese Disziplin ermöglicht es vielen Operatoren effizient Kontakte zu machen.",
+        "options": {
+          "friendly-close": {
+            "text": "Danke Wolfgang! Tolles QSO. 73 und hoffe dich bald wieder zu hören. [CALLSIGN] Ende.",
+            "feedback": "Perfekter Abschluss! Du hast erfolgreich ein korrektes 2m SSB QSO mit richtiger Anruffrequenz-Prozedur abgeschlossen."
+          },
+          "standard-close": {
+            "text": "73 Wolfgang, danke für den Kontakt. [CALLSIGN] Ende.",
+            "feedback": "Guter Standard-Abschluss."
+          },
+          "return-to-calling": {
+            "text": "73! Gehe zurück auf 144.300 zum Hören. [CALLSIGN].",
+            "feedback": "Auch gut - du kannst zur Anruffrequenz zurückkehren um weitere Aktivität zu beobachten."
           }
         }
       }

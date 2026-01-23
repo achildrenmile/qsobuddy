@@ -71,6 +71,10 @@
     "silentEmergencyQso": {
       "title": "Emergency in Progress - Stay Silent",
       "description": "Learn to recognize when an emergency is already in progress and understand that silence is the correct response. Practice the discipline of NOT transmitting when you tune onto active emergency traffic."
+    },
+    "ssbCallingQso": {
+      "title": "2m SSB Calling Frequency",
+      "description": "Learn correct use of 2m SSB calling frequencies. Practice making initial contact on 144.300 MHz and immediately moving to another frequency for the actual QSO - keeping the calling frequency clear for others."
     }
   },
 
@@ -413,6 +417,15 @@
         "Know not to acknowledge unless requested",
         "Decide whether to monitor or change frequency",
         "Understand legal and ethical responsibility"
+      ]
+    },
+    "ssbCallingQso": {
+      "objectives": [
+        "Use the calling frequency only for initial contact",
+        "Suggest and agree on a QSY frequency",
+        "Move off the calling frequency promptly",
+        "Complete the QSO on the new frequency",
+        "Understand why calling frequencies must stay clear"
       ]
     }
   },
@@ -1762,6 +1775,182 @@
           "long-comment": {
             "text": "That was intense! I was listening the whole time. Tell me what happened...",
             "feedback": "Don't ask for a recap. The operators are tired. Keep any comment brief or say nothing."
+          }
+        }
+      }
+    },
+    "ssb-calling-qso": {
+      "cq-call": {
+        "text": "CQ CQ CQ on 144.300, this is DL3SSB, Delta Lima Three Sierra Sierra Bravo, calling CQ on 2 meter SSB and standing by.",
+        "hints": [
+          "144.300 MHz is the 2m SSB calling frequency in Region 1",
+          "CQ calls on the calling frequency should be answered promptly",
+          "After contact, both stations should QSY to another frequency"
+        ],
+        "explanation": "144.300 MHz is the international 2m SSB calling frequency. Operators use it to make initial contact, then immediately move to another frequency for the actual QSO. This keeps the calling frequency available for others."
+      },
+      "user-answer": {
+        "text": "DL3SSB, this is [CALLSIGN], [CALLSIGN_PHONETIC].",
+        "hints": [
+          "Keep it short on the calling frequency",
+          "Just their callsign and yours is enough",
+          "Details come after you move off frequency"
+        ],
+        "explanation": "On a calling frequency, keep your initial response brief. Just identify yourself so they know someone is answering. The detailed exchange happens after you QSY.",
+        "options": {
+          "correct-answer": {
+            "text": "DL3SSB, this is [CALLSIGN], [CALLSIGN_PHONETIC].",
+            "feedback": "Good! Short and clear - exactly right for a calling frequency."
+          },
+          "too-long": {
+            "text": "DL3SSB, good evening! This is [CALLSIGN], [CALLSIGN_PHONETIC], calling from [QTH]. How do you copy?",
+            "feedback": "Too long for the calling frequency! Just give your callsign - save the details for after QSY."
+          }
+        }
+      },
+      "other-acknowledge": {
+        "text": "[CALLSIGN], DL3SSB. Good evening! QSY 144.325? I say again, QSY to 144.325 MHz.",
+        "hints": [
+          "They suggest moving to 144.325 MHz",
+          "QSY means \"change frequency\"",
+          "You should confirm the frequency before moving"
+        ],
+        "explanation": "The other station immediately suggests a QSY frequency. This is correct procedure - do not start a conversation on the calling frequency. The frequency is repeated for clarity."
+      },
+      "user-confirm-qsy": {
+        "text": "QSL, QSY 144.325. See you there. [CALLSIGN].",
+        "hints": [
+          "Confirm the QSY frequency",
+          "Keep it brief - just acknowledge and move",
+          "You can suggest an alternative frequency if needed"
+        ],
+        "explanation": "Always confirm the QSY frequency before moving. This ensures both stations go to the same frequency. A brief \"QSL, see you there\" is sufficient.",
+        "options": {
+          "confirm-qsy": {
+            "text": "QSL, QSY 144.325. See you there. [CALLSIGN].",
+            "feedback": "Perfect! You confirmed the frequency and indicated you'll move there."
+          },
+          "suggest-different": {
+            "text": "QSY 144.350 instead? I have QRM on .325. [CALLSIGN].",
+            "feedback": "Also good! It's fine to suggest an alternative if you have interference."
+          },
+          "start-chatting": {
+            "text": "Great to meet you! I'm in [QTH], running 50 watts into a yagi...",
+            "feedback": "No! Don't start the QSO on the calling frequency. Confirm QSY first, then move."
+          }
+        }
+      },
+      "other-confirms": {
+        "text": "QSL, 144.325. DL3SSB QSY.",
+        "hints": [
+          "They confirm and clear the calling frequency",
+          "Both stations now move to 144.325",
+          "The calling frequency is now free for others"
+        ],
+        "explanation": "With both stations having confirmed, you both tune to the new frequency. The entire exchange on the calling frequency took only seconds - this is how it should be."
+      },
+      "qsy-pause": {
+        "text": "[Both stations tune to 144.325 MHz...]",
+        "hints": [
+          "Change your frequency to 144.325 MHz"
+        ],
+        "explanation": "After agreeing on the QSY frequency, both stations tune their radios. A moment later, one station calls to re-establish contact on the new frequency.",
+        "options": {
+          "tune": {
+            "text": "[Tune to 144.325 MHz]",
+            "feedback": "You've moved to the new frequency."
+          }
+        }
+      },
+      "other-calls-new-freq": {
+        "text": "[CALLSIGN], [CALLSIGN], this is DL3SSB on 144.325. How do you copy?",
+        "hints": [
+          "They're calling you on the new frequency",
+          "Now you can have your actual QSO",
+          "Give them a signal report and introduction"
+        ],
+        "explanation": "On the new frequency, the station that suggested QSY typically calls first. Now you can have a proper QSO without blocking the calling frequency."
+      },
+      "user-reply-new-freq": {
+        "text": "DL3SSB, [CALLSIGN]. Good evening Wolfgang! You are 5 and 9 here in [QTH]. Name is [NAME]. Thanks for the QSY.",
+        "hints": [
+          "Now you can give a full exchange",
+          "Include signal report, name, and QTH",
+          "Take your time - you're not on the calling frequency anymore"
+        ],
+        "explanation": "On the working frequency, you can have a relaxed QSO. Give your signal report, name, and location. This is what the calling frequency procedure protects - the ability for everyone to have proper QSOs.",
+        "options": {
+          "full-exchange": {
+            "text": "DL3SSB, [CALLSIGN]. Good evening! You are 5 and 9 here in [QTH]. Name is [NAME]. Thanks for the QSY.",
+            "feedback": "Excellent! Now you can have a proper exchange with signal report, name, and QTH."
+          },
+          "with-conditions": {
+            "text": "DL3SSB, [CALLSIGN]. You are 5 and 7 with some QSB. Name is [NAME], QTH is [QTH]. Over.",
+            "feedback": "Good! Mentioning QSB (fading) if you notice it is helpful information."
+          },
+          "too-brief": {
+            "text": "5 and 9.",
+            "feedback": "Too brief for a casual QSO! Now that you're off the calling frequency, you can take your time."
+          }
+        }
+      },
+      "other-exchange": {
+        "text": "Thanks [NAME]! You're also 5 and 9 here in Nuremberg, nice signal. I'm running 50 watts into a 9-element yagi. We have good conditions on 2 meters today! What's your setup?",
+        "hints": [
+          "They share their equipment info",
+          "Typical 2m SSB topics: antennas, power, conditions",
+          "Share something about your station"
+        ],
+        "explanation": "2m SSB operators often discuss equipment because antenna and power significantly affect 2m performance. This technical chat is normal and expected."
+      },
+      "user-chat": {
+        "text": "I'm running about 25 watts into a small yagi here. Conditions are good today. First time working you, Wolfgang!",
+        "hints": [
+          "Share some info about your setup",
+          "Keep the conversation going naturally",
+          "2m SSB is often used for semi-local contacts"
+        ],
+        "explanation": "2m SSB QSOs are often friendly chats between operators who may work each other regularly. The band supports local and regional contacts, especially with good antennas.",
+        "options": {
+          "share-setup": {
+            "text": "I'm running about 25 watts into a small yagi here. Conditions do seem good today! First time working you, Wolfgang.",
+            "feedback": "Nice! Sharing equipment details is common and appreciated."
+          },
+          "brief-chat": {
+            "text": "Just a small setup here, 25 watts. Good conditions for sure. Over.",
+            "feedback": "Good, keeping it conversational."
+          }
+        }
+      },
+      "other-closing": {
+        "text": "Very nice, [NAME]! Well, I'll let you go. Thanks for answering my CQ and for the nice QSO. Hope to work you again soon on 2 meters. 73 and good DX! DL3SSB.",
+        "hints": [
+          "They're wrapping up the QSO",
+          "Send 73 and your callsign",
+          "Proper closing on the working frequency"
+        ],
+        "explanation": "A friendly closing on the working frequency. Notice this is where the actual QSO happens - not on the calling frequency. The calling frequency was only used for a few seconds."
+      },
+      "user-closing": {
+        "text": "Thanks Wolfgang! Great QSO. 73 and hope to catch you again. [CALLSIGN] clear.",
+        "hints": [
+          "Thank them for the QSO",
+          "Send 73",
+          "Give your callsign when closing"
+        ],
+        "explanation": "You've completed a proper 2m SSB QSO! Key learning: the calling frequency (144.300) was only used for about 10 seconds to make initial contact. The actual QSO happened on 144.325, keeping the calling frequency clear for others. This discipline allows many operators to make contacts efficiently.",
+        "options": {
+          "friendly-close": {
+            "text": "Thanks Wolfgang! Great QSO. 73 and hope to catch you again soon. [CALLSIGN] clear.",
+            "feedback": "Perfect closing! You successfully completed a proper 2m SSB QSO with correct calling frequency procedure."
+          },
+          "standard-close": {
+            "text": "73 Wolfgang, thanks for the contact. [CALLSIGN] clear.",
+            "feedback": "Good standard closing."
+          },
+          "return-to-calling": {
+            "text": "73! Going back to 144.300 to listen. [CALLSIGN].",
+            "feedback": "Also good - you can return to the calling frequency to monitor for more activity."
           }
         }
       }
