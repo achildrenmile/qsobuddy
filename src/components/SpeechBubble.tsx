@@ -33,41 +33,41 @@ export function SpeechBubble({
   animation = 'appear',
   onQGroupClick,
 }: SpeechBubbleProps) {
-  // Determine colors based on context
+  // Determine colors based on context (dark theme)
   const getColors = () => {
     if (isHint) {
       return {
-        bg: 'bg-gray-100',
-        border: 'border-gray-400',
-        text: 'text-gray-700',
-        tail: 'border-gray-400',
+        bg: 'bg-slate-700',
+        border: 'border-slate-500',
+        text: 'text-slate-300',
+        tail: 'border-slate-500',
       };
     }
 
     if (type === 'cq' || type === 'directed_cq') {
       return {
-        bg: 'bg-blue-50',
-        border: 'border-blue-400',
-        text: 'text-blue-900',
-        tail: 'border-blue-400',
+        bg: 'bg-blue-500/20',
+        border: 'border-blue-500',
+        text: 'text-blue-200',
+        tail: 'border-blue-500',
       };
     }
 
     if (speaker === 'user') {
       return {
-        bg: 'bg-green-50',
-        border: 'border-green-400',
-        text: 'text-green-900',
-        tail: 'border-green-400',
+        bg: 'bg-green-500/20',
+        border: 'border-green-500',
+        text: 'text-green-200',
+        tail: 'border-green-500',
       };
     }
 
     // Other station
     return {
-      bg: 'bg-orange-50',
-      border: 'border-orange-400',
-      text: 'text-orange-900',
-      tail: 'border-orange-400',
+      bg: 'bg-orange-500/20',
+      border: 'border-orange-500',
+      text: 'text-orange-200',
+      tail: 'border-orange-500',
     };
   };
 
@@ -170,9 +170,9 @@ export function HintBubble({ hint, index }: HintBubbleProps) {
 
   return (
     <div className="flex justify-center my-2">
-      <div className="bg-gray-100 border border-gray-300 rounded-lg px-4 py-2 max-w-md text-center">
-        <span className="text-gray-500 text-sm mr-2">{t('hints.prefix', { number: index + 1 })}</span>
-        <span className="text-gray-700 text-sm">{hint}</span>
+      <div className="bg-slate-700 border border-slate-500 rounded-lg px-4 py-2 max-w-md text-center">
+        <span className="text-slate-400 text-sm mr-2">{t('hints.prefix', { number: index + 1 })}</span>
+        <span className="text-slate-200 text-sm">{hint}</span>
       </div>
     </div>
   );
@@ -190,14 +190,14 @@ export function ExplanationBubble({ explanation }: ExplanationBubbleProps) {
 
   return (
     <div className="flex justify-center my-3">
-      <div className="bg-amber-50 border border-amber-200 rounded-lg px-4 py-3 max-w-lg">
+      <div className="bg-amber-500/20 border border-amber-500/40 rounded-lg px-4 py-3 max-w-lg">
         <div className="flex items-start gap-2">
           <span className="text-xl">📖</span>
           <div>
-            <div className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-1">
+            <div className="text-xs font-semibold text-amber-400 uppercase tracking-wide mb-1">
               {t('hints.learn')}
             </div>
-            <p className="text-sm text-amber-900">{explanation}</p>
+            <p className="text-sm text-amber-200">{explanation}</p>
           </div>
         </div>
       </div>

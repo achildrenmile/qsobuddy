@@ -10,26 +10,33 @@ export default {
         'xs': '375px', // Extra small devices (small phones)
       },
       colors: {
-        // Custom colors for QSO transmissions
+        // Dark theme colors (matching firstcontact)
+        'dark': {
+          'primary': '#0f172a',   // slate-900
+          'secondary': '#1e293b', // slate-800
+          'tertiary': '#334155',  // slate-700
+          'border': '#475569',    // slate-600
+        },
+        // Custom colors for QSO transmissions (dark theme adjusted)
         'qso-cq': {
-          bg: '#dbeafe',
+          bg: 'rgba(59, 130, 246, 0.15)',
           border: '#3b82f6',
-          text: '#1e40af'
+          text: '#93c5fd'
         },
         'qso-user': {
-          bg: '#dcfce7',
+          bg: 'rgba(34, 197, 94, 0.15)',
           border: '#22c55e',
-          text: '#166534'
+          text: '#86efac'
         },
         'qso-other': {
-          bg: '#ffedd5',
+          bg: 'rgba(249, 115, 22, 0.15)',
           border: '#f97316',
-          text: '#9a3412'
+          text: '#fdba74'
         },
         'qso-hint': {
-          bg: '#f3f4f6',
-          border: '#9ca3af',
-          text: '#4b5563'
+          bg: 'rgba(100, 116, 139, 0.2)',
+          border: '#64748b',
+          text: '#94a3b8'
         }
       },
       animation: {

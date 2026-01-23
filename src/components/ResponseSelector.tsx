@@ -46,7 +46,7 @@ export function ResponseSelector({
 
   return (
     <div className="space-y-3 py-4">
-      <div className="text-center text-sm text-gray-600 mb-2">
+      <div className="text-center text-sm text-slate-400 mb-2">
         {t('scene.chooseResponse')}
       </div>
 
@@ -55,16 +55,16 @@ export function ResponseSelector({
           const isSelected = selectedId === option.id;
           const showResult = selectedId !== null;
 
-          let borderColor = 'border-gray-200';
-          let bgColor = 'bg-white hover:bg-gray-50';
+          let borderColor = 'border-dark-border';
+          let bgColor = 'bg-dark-secondary hover:bg-dark-tertiary';
 
           if (showResult && isSelected) {
             borderColor = isCorrect ? 'border-green-500' : 'border-orange-500';
-            bgColor = isCorrect ? 'bg-green-50' : 'bg-orange-50';
+            bgColor = isCorrect ? 'bg-green-500/20' : 'bg-orange-500/20';
           } else if (showResult && option.isCorrect) {
             // Highlight the correct answer if user got it wrong
-            borderColor = 'border-green-300';
-            bgColor = 'bg-green-50';
+            borderColor = 'border-green-400';
+            bgColor = 'bg-green-500/20';
           }
 
           return (
@@ -90,7 +90,7 @@ export function ResponseSelector({
                       ? isCorrect
                         ? 'border-green-500 bg-green-500'
                         : 'border-orange-500 bg-orange-500'
-                      : 'border-gray-300'
+                      : 'border-slate-500'
                     }
                   `}
                 >
@@ -115,7 +115,7 @@ export function ResponseSelector({
 
                 {/* Response text */}
                 <div className="flex-1">
-                  <div className="text-gray-800 text-sm md:text-base">
+                  <div className="text-slate-200 text-sm md:text-base">
                     {interpolate(option.text)}
                   </div>
                 </div>
@@ -131,8 +131,8 @@ export function ResponseSelector({
           className={`
             mt-4 p-3 rounded-lg text-sm
             ${isCorrect
-              ? 'bg-green-100 text-green-800 border border-green-200'
-              : 'bg-orange-100 text-orange-800 border border-orange-200'
+              ? 'bg-green-500/20 text-green-300 border border-green-500/40'
+              : 'bg-orange-500/20 text-orange-300 border border-orange-500/40'
             }
           `}
         >

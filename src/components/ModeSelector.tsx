@@ -29,7 +29,7 @@ export function ModeSelector({
 
   return (
     <div className="space-y-3">
-      <div className="text-center text-sm text-gray-600">
+      <div className="text-center text-sm text-slate-400">
         {t('modes.select')}
       </div>
 
@@ -49,20 +49,20 @@ export function ModeSelector({
                 transition-all duration-200
                 ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
                 ${isActive
-                  ? 'border-green-500 bg-green-50 shadow-md'
-                  : 'border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50 active:bg-gray-100'
+                  ? 'border-green-500 bg-green-500/20 shadow-md'
+                  : 'border-dark-border bg-dark-tertiary hover:border-slate-500 hover:bg-slate-600 active:bg-slate-500'
                 }
               `}
             >
               <span className="text-2xl mb-1">{mode.icon}</span>
               <span
                 className={`font-medium ${
-                  isActive ? 'text-green-700' : 'text-gray-700'
+                  isActive ? 'text-green-400' : 'text-slate-200'
                 }`}
               >
                 {t(`modes.${mode.id}.name`)}
               </span>
-              <span className="text-xs text-gray-500 text-center mt-1 hidden md:block">
+              <span className="text-xs text-slate-500 text-center mt-1 hidden md:block">
                 {t(`modes.${mode.id}.description`)}
               </span>
             </button>
@@ -71,7 +71,7 @@ export function ModeSelector({
       </div>
 
       {/* Mode description for mobile */}
-      <div className="text-center text-xs text-gray-500 md:hidden">
+      <div className="text-center text-xs text-slate-500 md:hidden">
         {t(`modes.${currentMode}.description`)}
       </div>
     </div>

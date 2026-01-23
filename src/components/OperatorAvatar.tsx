@@ -23,15 +23,15 @@ export function OperatorAvatar({ config, side }: OperatorAvatarProps) {
     thinking: 'animate-bounce',
   };
 
-  // Avatar colors based on variant
+  // Avatar colors based on variant (dark theme)
   const variantColors = {
-    user: 'bg-green-100 border-green-400',
-    dx: 'bg-orange-100 border-orange-400',
-    contest: 'bg-purple-100 border-purple-400',
-    pota: 'bg-emerald-100 border-emerald-400',
-    sota: 'bg-sky-100 border-sky-400',
-    repeater: 'bg-indigo-100 border-indigo-400',
-    satellite: 'bg-violet-100 border-violet-400',
+    user: 'bg-green-500/30 border-green-500',
+    dx: 'bg-orange-500/30 border-orange-500',
+    contest: 'bg-purple-500/30 border-purple-500',
+    pota: 'bg-emerald-500/30 border-emerald-500',
+    sota: 'bg-sky-500/30 border-sky-500',
+    repeater: 'bg-indigo-500/30 border-indigo-500',
+    satellite: 'bg-violet-500/30 border-violet-500',
   };
 
   // Icon based on variant
@@ -73,10 +73,10 @@ export function OperatorAvatar({ config, side }: OperatorAvatarProps) {
 
       {/* Name and callsign */}
       <div className="mt-2 text-center">
-        <div className="font-bold text-gray-800 text-sm md:text-base">
+        <div className="font-bold text-slate-100 text-sm md:text-base">
           {name}
         </div>
-        <div className="text-xs md:text-sm text-gray-600 font-mono">
+        <div className="text-xs md:text-sm text-slate-400 font-mono">
           {callsign}
         </div>
       </div>

@@ -90,7 +90,7 @@ export function FreeInput({
 
   return (
     <div className="space-y-3 py-4">
-      <div className="text-center text-sm text-gray-600 mb-2">
+      <div className="text-center text-sm text-slate-400 mb-2">
         {t('scene.typeTransmission')}
       </div>
 
@@ -107,19 +107,19 @@ export function FreeInput({
           maxLength={INPUT_LIMITS.freeResponse}
           className={`
             w-full px-4 py-3 rounded-lg border-2
-            text-gray-800 placeholder-gray-400
+            text-slate-100 placeholder-slate-500
             focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-green-400
             transition-colors
-            ${disabled ? 'bg-gray-100 cursor-not-allowed' : 'bg-white'}
-            ${feedback?.errors.length ? 'border-red-300' : 'border-gray-200'}
+            ${disabled ? 'bg-slate-700 cursor-not-allowed' : 'bg-dark-tertiary'}
+            ${feedback?.errors.length ? 'border-red-500' : 'border-dark-border'}
           `}
         />
 
         {/* Character indicator with limit */}
         <div className={`absolute bottom-2 right-2 text-xs ${
           input.length >= INPUT_LIMITS.freeResponse * 0.9
-            ? 'text-orange-500 font-medium'
-            : 'text-gray-400'
+            ? 'text-orange-400 font-medium'
+            : 'text-slate-500'
         }`}>
           {input.length}/{INPUT_LIMITS.freeResponse}
         </div>
@@ -135,7 +135,7 @@ export function FreeInput({
             flex items-center gap-2
             transition-all duration-200
             ${disabled || !input.trim()
-              ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
+              ? 'bg-slate-700 text-slate-500 cursor-not-allowed'
               : 'bg-green-500 hover:bg-green-600 text-white transform hover:scale-105'
             }
           `}
@@ -152,7 +152,7 @@ export function FreeInput({
           {feedback.errors.map((error, i) => (
             <div
               key={`error-${i}`}
-              className="p-3 rounded-lg bg-red-50 text-red-700 text-sm border border-red-200"
+              className="p-3 rounded-lg bg-red-500/20 text-red-400 text-sm border border-red-500/40"
             >
               <span className="font-medium mr-2">✗</span>
               {error}
@@ -163,7 +163,7 @@ export function FreeInput({
           {feedback.warnings.map((warning, i) => (
             <div
               key={`warning-${i}`}
-              className="p-3 rounded-lg bg-yellow-50 text-yellow-700 text-sm border border-yellow-200"
+              className="p-3 rounded-lg bg-yellow-500/20 text-yellow-400 text-sm border border-yellow-500/40"
             >
               <span className="font-medium mr-2">⚠</span>
               {warning}
@@ -174,7 +174,7 @@ export function FreeInput({
           {feedback.suggestions.map((suggestion, i) => (
             <div
               key={`suggestion-${i}`}
-              className="p-3 rounded-lg bg-blue-50 text-blue-700 text-sm border border-blue-200"
+              className="p-3 rounded-lg bg-blue-500/20 text-blue-400 text-sm border border-blue-500/40"
             >
               <span className="font-medium mr-2">💡</span>
               {suggestion}
@@ -184,7 +184,7 @@ export function FreeInput({
       )}
 
       {/* Quick tips */}
-      <div className="text-xs text-gray-500 text-center">
+      <div className="text-xs text-slate-500 text-center">
         {t('scene.pressEnter')}
       </div>
     </div>

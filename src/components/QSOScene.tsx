@@ -85,11 +85,11 @@ export function QSOScene({
     <div className="flex flex-col h-full">
       {/* Scene header - scenario info */}
       {scenario && (
-        <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-3">
+        <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-4 py-3">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="font-bold">{scenario.title}</h2>
-              <p className="text-blue-100 text-sm">
+              <p className="text-blue-200 text-sm">
                 {scenario.category === 'pota' && scenario.reference && (
                   <span className="mr-2">📍 {scenario.reference}</span>
                 )}
@@ -100,7 +100,7 @@ export function QSOScene({
               </p>
             </div>
             <div className="text-right text-sm">
-              <div className="text-blue-100">{t('scenarios.working')}</div>
+              <div className="text-blue-200">{t('scenarios.working')}</div>
               <div className="font-mono font-bold">{scenario.otherCallsign}</div>
             </div>
           </div>
@@ -108,16 +108,16 @@ export function QSOScene({
       )}
 
       {/* Main conversation area */}
-      <div className="flex-1 overflow-auto bg-gradient-to-b from-gray-50 to-white">
+      <div className="flex-1 overflow-auto bg-gradient-to-b from-dark-secondary to-dark-primary">
         {/* Operators */}
-        <div className="sticky top-0 bg-white/90 backdrop-blur border-b border-gray-100 z-10">
+        <div className="sticky top-0 bg-dark-secondary/90 backdrop-blur border-b border-dark-border z-10">
           <div className="flex items-center justify-between px-4 md:px-8 py-4">
             <OperatorAvatar config={otherOperator} side="left" />
 
             {/* Center indicator */}
             <div className="flex flex-col items-center">
               <div className="text-3xl">📻</div>
-              <div className="text-xs text-gray-500 mt-1">
+              <div className="text-xs text-slate-400 mt-1">
                 {state.isPlaying ? t('scene.onAir') : t('scene.standby')}
               </div>
             </div>
@@ -181,32 +181,32 @@ export function QSOScene({
           {/* Completion message */}
           {isComplete && state.feedback && (
             <div className="flex justify-center my-6">
-              <div className="bg-green-50 border-2 border-green-200 rounded-xl p-6 max-w-md text-center">
+              <div className="bg-green-500/20 border-2 border-green-500/40 rounded-xl p-6 max-w-md text-center">
                 <div className="text-4xl mb-3">🎉</div>
-                <h3 className="text-xl font-bold text-green-800 mb-2">
+                <h3 className="text-xl font-bold text-green-400 mb-2">
                   {t('completion.title')}
                 </h3>
-                <p className="text-green-700 mb-4">{state.feedback.message}</p>
+                <p className="text-green-300 mb-4">{state.feedback.message}</p>
 
                 {/* Score display */}
                 <div className="flex justify-center gap-8 mb-4">
                   <div>
-                    <div className="text-3xl font-bold text-green-600">
+                    <div className="text-3xl font-bold text-green-400">
                       {state.feedback.score}%
                     </div>
-                    <div className="text-xs text-green-600">{t('completion.score')}</div>
+                    <div className="text-xs text-green-400">{t('completion.score')}</div>
                   </div>
                   <div>
-                    <div className="text-3xl font-bold text-green-600">
+                    <div className="text-3xl font-bold text-green-400">
                       {state.feedback.correctResponses}/{state.feedback.totalResponses}
                     </div>
-                    <div className="text-xs text-green-600">{t('completion.correct')}</div>
+                    <div className="text-xs text-green-400">{t('completion.correct')}</div>
                   </div>
                 </div>
 
                 {/* Q-groups learned */}
                 {state.feedback.qGroupsUsed.length > 0 && (
-                  <div className="text-sm text-green-700 mb-3">
+                  <div className="text-sm text-green-300 mb-3">
                     <span className="font-medium">{t('completion.qCodesPracticed')} </span>
                     {state.feedback.qGroupsUsed.join(', ')}
                   </div>
@@ -214,7 +214,7 @@ export function QSOScene({
 
                 {/* Suggestions */}
                 {state.feedback.suggestions.length > 0 && (
-                  <div className="text-sm text-gray-600 bg-white rounded-lg p-3">
+                  <div className="text-sm text-slate-300 bg-dark-tertiary rounded-lg p-3">
                     {state.feedback.suggestions.map((suggestion, i) => (
                       <p key={i} className="mb-1 last:mb-0">💡 {suggestion}</p>
                     ))}
@@ -227,7 +227,7 @@ export function QSOScene({
 
         {/* User input area (guided/free modes) */}
         {!isComplete && awaitingInput && currentStep?.speaker === 'user' && (
-          <div className="px-4 md:px-8 py-4 bg-gray-50 border-t border-gray-200">
+          <div className="px-4 md:px-8 py-4 bg-dark-tertiary border-t border-dark-border">
             {mode === 'guided' && currentStep.options && (
               <ResponseSelector
                 options={currentStep.options}

@@ -37,8 +37,8 @@ export function LanguageSelector({ compact = false }: LanguageSelectorProps) {
                 min-h-[44px] min-w-[44px] flex items-center justify-center
                 active:scale-95
                 ${currentLang === code
-                  ? 'bg-blue-100 ring-2 ring-blue-400'
-                  : 'hover:bg-gray-100 active:bg-gray-200'
+                  ? 'bg-blue-500/30 ring-2 ring-blue-400'
+                  : 'hover:bg-dark-tertiary active:bg-slate-600'
                 }
               `}
               title={SUPPORTED_LANGUAGES[code].name}
@@ -59,8 +59,8 @@ export function LanguageSelector({ compact = false }: LanguageSelectorProps) {
         value={currentLang}
         onChange={(e) => handleChange(e.target.value as SupportedLanguage)}
         className="
-          appearance-none bg-white border border-gray-300 rounded-lg
-          pl-3 pr-8 py-1.5 text-sm
+          appearance-none bg-dark-tertiary border border-dark-border rounded-lg
+          pl-3 pr-8 py-1.5 text-sm text-slate-100
           focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400
           cursor-pointer
         "
@@ -76,7 +76,7 @@ export function LanguageSelector({ compact = false }: LanguageSelectorProps) {
       </select>
       {/* Dropdown arrow */}
       <div className="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
-        <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>
       </div>
