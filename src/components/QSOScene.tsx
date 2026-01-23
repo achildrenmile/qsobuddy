@@ -68,7 +68,9 @@ export function QSOScene({
         ? 'sota'
         : scenario?.category === 'contest'
           ? 'contest'
-          : 'dx',
+          : scenario?.category === 'repeater'
+            ? 'repeater'
+            : 'dx',
     state: currentStep?.speaker === 'other' && !isComplete ? 'transmitting' : 'listening',
   }), [scenario, currentStep, isComplete]);
 

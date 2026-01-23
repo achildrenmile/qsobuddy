@@ -28,6 +28,7 @@ export function ScenarioSelector({
     { id: 'pota', icon: '🌲' },
     { id: 'sota', icon: '⛰️' },
     { id: 'contest', icon: '🏆' },
+    { id: 'repeater', icon: '📡' },
   ];
 
   // Map scenario ID to translation key
@@ -37,6 +38,7 @@ export function ScenarioSelector({
       'pota-qso': 'potaQso',
       'sota-qso': 'sotaQso',
       'contest-qso': 'contestQso',
+      'repeater-qso': 'repeaterQso',
     };
     return keyMap[id] || id;
   };

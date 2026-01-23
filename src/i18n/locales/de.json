@@ -43,6 +43,10 @@
     "contestQso": {
       "title": "Contest-QSO",
       "description": "Erlebe das schnelle Tempo des Amateurfunk-Contests. Austausche sind kurz und standardisiert - jede Sekunde zählt wenn du versuchst hunderte Kontakte zu machen!"
+    },
+    "repeaterQso": {
+      "title": "Lokales Relais-QSO",
+      "description": "Lerne die korrekte VHF/UHF-Relais-Etikette. Relais-QSOs sind anders als auf Kurzwelle - kürzer, lokaler und folgen speziellen Konventionen."
     }
   },
 
@@ -50,7 +54,8 @@
     "casual": "Alltags-QSOs",
     "pota": "Parks on the Air",
     "sota": "Summits on the Air",
-    "contest": "Contest-Betrieb"
+    "contest": "Contest-Betrieb",
+    "repeater": "Relaisbetrieb"
   },
 
   "modes": {
@@ -320,6 +325,15 @@
         "Das schnelle Tempo von Contests lernen",
         "Wissen was \"Exchange\" bei Contests bedeutet",
         "Das \"TU QRZ\"-Muster üben"
+      ]
+    },
+    "repeaterQso": {
+      "objectives": [
+        "Korrekt über Relais rufen (kein CQ)",
+        "Sendungen kurz und prägnant halten",
+        "Richtige Relais-Etikette anwenden",
+        "Pausen korrekt handhaben",
+        "Das QSO ordnungsgemäß beenden"
       ]
     }
   },
@@ -645,6 +659,141 @@
           "Der Contest-Operator ist sofort bereit für den nächsten Anruf"
         ],
         "explanation": "\"TU QRZ\" ist das Contest-Muster: danke dem aktuellen Kontakt und rufe sofort nach dem nächsten. Kein Smalltalk!"
+      }
+    },
+    "repeater-qso": {
+      "repeater-call": {
+        "text": "OE2XZR über Relais, ist jemand QRV?",
+        "hints": [
+          "Auf Relais ruft man kein CQ",
+          "Stattdessen gibt man sein Rufzeichen und fragt ob jemand hört",
+          "QRV bedeutet \"bereit zur Kommunikation\""
+        ],
+        "explanation": "Auf Relais rufen wir kein CQ. Stattdessen geben Operatoren ihr Rufzeichen und fragen ob jemand QRV (bereit/hört) ist. Das ist höflicher für den lokalen Relaisbetrieb."
+      },
+      "user-answer": {
+        "text": "OE2XZR von [CALLSIGN], guten Abend.",
+        "hints": [
+          "Halte es kurz - das ist lokales Relais, nicht Kurzwelle",
+          "Adressiere sie, gib dein Rufzeichen, füge einen Gruß hinzu"
+        ],
+        "explanation": "Auf Relais sind Antworten kurz. Gib einfach deren Rufzeichen, deines und einen freundlichen Gruß. Kein Buchstabieren nötig bei einem klaren lokalen Signal.",
+        "options": {
+          "correct-answer": {
+            "text": "OE2XZR von [CALLSIGN], guten Abend.",
+            "feedback": "Perfekt! Kurz und höflich - genau richtig für den Relaisbetrieb."
+          },
+          "with-greeting": {
+            "text": "OE2XZR von [CALLSIGN], guten Abend, wie geht's?",
+            "feedback": "Gut! Freundlich und passend für lokales Relais-Plaudern."
+          },
+          "too-formal": {
+            "text": "OE2XZR, OE2XZR, hier ist [CALLSIGN], [CALLSIGN_PHONETIC], rufe OE2XZR.",
+            "feedback": "Zu formell für Relais! Auf lokalen Relais halte es kurz und einfach."
+          }
+        },
+        "validation": {
+          "startWithCallsign": "Beginne mit dem Rufzeichen der anderen Station",
+          "addressThem": "Adressiere sie zuerst: OE2XZR"
+        }
+      },
+      "other-reply": {
+        "text": "[CALLSIGN], guten Abend! Hier ist Franz aus Salzburg. Signal ist gut, kein QRM. Wie ist dein QTH?",
+        "hints": [
+          "Sie stellen sich mit Namen und Standort vor",
+          "QRM bedeutet Störung - sie sagen das Signal ist klar",
+          "QTH ist dein Standort"
+        ],
+        "explanation": "Typischer Relais-Austausch: Name, Standort und ein kurzer Signalrapport. QRM bezeichnet künstliche Störungen."
+      },
+      "user-exchange": {
+        "text": "Hallo Franz! Hier ist [NAME] aus [QTH]. Signal auch bei mir gut reinkommend.",
+        "hints": [
+          "Gib deinen Namen und Standort",
+          "Bestätige die Signalqualität",
+          "Halte es kurz"
+        ],
+        "explanation": "Relais-QSOs sind typischerweise kurz. Gib wesentliche Infos und halte Durchgänge kurz, damit andere Stationen das Relais nutzen können.",
+        "options": {
+          "full-exchange": {
+            "text": "Hallo Franz! Hier ist [NAME] aus [QTH]. Signal auch bei mir gut reinkommend.",
+            "feedback": "Ausgezeichnet! Freundlich, informativ und prägnant."
+          },
+          "short-exchange": {
+            "text": "Danke Franz, [NAME] aus [QTH], Signal ist gut.",
+            "feedback": "Gut! Kurz und auf den Punkt."
+          },
+          "too-long": {
+            "text": "Guten Abend Franz, vielen Dank für den Anruf. Mein Name ist [NAME] und ich befinde mich in [QTH]. Das Signal kommt sehr gut bei mir an, keine Störungen.",
+            "feedback": "Etwas zu lang für Relais. Halte Sendungen kurz, damit andere einbrechen können."
+          }
+        }
+      },
+      "other-chat": {
+        "text": "QSL, [NAME]. Bist du mobil oder von zu Hause QRV?",
+        "hints": [
+          "QSL bedeutet \"Ich bestätige\" oder \"verstanden\"",
+          "Sie fragen ob du mobil oder zu Hause bist"
+        ],
+        "explanation": "QSL wird oft als \"roger\" oder \"verstanden\" in lockeren QSOs verwendet. Nach mobil vs. zu Hause zu fragen ist üblicher Smalltalk."
+      },
+      "user-chat": {
+        "text": "Bin von zu Hause QRV, mit einem Handfunkgerät am Fenster. Und du?",
+        "hints": [
+          "Teile etwas über deine Station oder Situation",
+          "Halte es gesprächig aber kurz"
+        ],
+        "explanation": "Lokales Relais-Plaudern ist freundlich und locker. Teile etwas über deine Situation um das Gespräch natürlich zu halten.",
+        "options": {
+          "home-station": {
+            "text": "Bin von zu Hause QRV, mit einem Handfunkgerät am Fenster. Und du?",
+            "feedback": "Super! Infos über dein Setup zu teilen hält das Gespräch am Laufen."
+          },
+          "mobile": {
+            "text": "Bin gerade mobil unterwegs. Kurzer Stopp, daher nur ein kurzes QSO möglich.",
+            "feedback": "Gut! Ihnen mitzuteilen dass du wenig Zeit hast ist höflich."
+          },
+          "minimal": {
+            "text": "Von zu Hause.",
+            "feedback": "Gültig, aber du könntest etwas mehr zum Gespräch beitragen."
+          }
+        }
+      },
+      "other-closing": {
+        "text": "Alles klar, [NAME]. Ich muss dann auch langsam QRT machen. Danke für das nette QSO. 73 und vielleicht bis bald wieder. OE2XZR.",
+        "hints": [
+          "QRT bedeutet vom Funk gehen",
+          "73 ist der traditionelle Funkamateur-Gruß für \"beste Grüße\"",
+          "Sie enden mit ihrem Rufzeichen"
+        ],
+        "explanation": "Beim Abschluss auf Relais: kündige an dass du QRT gehst, danke für das QSO, sende 73 und gib dein Rufzeichen."
+      },
+      "user-closing": {
+        "text": "Danke Franz, war nett! 73, [CALLSIGN].",
+        "hints": [
+          "Bedanke dich für das QSO",
+          "Sende 73 (beste Grüße)",
+          "Beende mit deinem Rufzeichen"
+        ],
+        "explanation": "Ein korrekter Relais-Abschluss: bedanke dich, sende 73 und gib dein Rufzeichen. Jetzt hast du ein korrektes Relais-QSO abgeschlossen!",
+        "options": {
+          "friendly-close": {
+            "text": "Danke auch, Franz! War nett mit dir zu plaudern. 73 und bis bald, [CALLSIGN].",
+            "feedback": "Perfekter Abschluss! Freundlich und korrekt."
+          },
+          "short-close": {
+            "text": "Danke Franz, 73, [CALLSIGN].",
+            "feedback": "Gut! Kurz und korrekt."
+          },
+          "no-callsign": {
+            "text": "Danke, 73!",
+            "feedback": "Gib immer dein Rufzeichen beim Abmelden."
+          }
+        },
+        "validation": {
+          "include73": "Füge 73 beim Abschluss hinzu",
+          "say73": "Sage 73 um ihnen alles Gute zu wünschen"
+        }
       }
     }
   }

@@ -43,6 +43,10 @@
     "contestQso": {
       "title": "Contest QSO",
       "description": "Experience the fast pace of amateur radio contesting. Exchanges are brief and standardized - every second counts when you're trying to make hundreds of contacts!"
+    },
+    "repeaterQso": {
+      "title": "Local Repeater QSO",
+      "description": "Learn proper VHF/UHF repeater etiquette. Repeater QSOs are different from HF - they're shorter, more local, and follow specific conventions."
     }
   },
 
@@ -50,7 +54,8 @@
     "casual": "Casual QSOs",
     "pota": "Parks on the Air",
     "sota": "Summits on the Air",
-    "contest": "Contest Operating"
+    "contest": "Contest Operating",
+    "repeater": "Repeater Operation"
   },
 
   "modes": {
@@ -320,6 +325,15 @@
         "Learn the rapid-fire pace of contests",
         "Know what \"exchange\" means in contests",
         "Practice the \"TU QRZ\" pattern"
+      ]
+    },
+    "repeaterQso": {
+      "objectives": [
+        "Call correctly on a repeater (no CQ)",
+        "Keep transmissions short and concise",
+        "Use proper repeater etiquette",
+        "Handle breaks correctly",
+        "End the QSO properly"
       ]
     }
   },
@@ -645,6 +659,141 @@
           "The contest operator is immediately ready for the next call"
         ],
         "explanation": "\"TU QRZ\" is the contest pattern: thank the current contact and immediately call for the next one. No small talk!"
+      }
+    },
+    "repeater-qso": {
+      "repeater-call": {
+        "text": "OE2XZR on the repeater, anyone QRV?",
+        "hints": [
+          "On repeaters, stations don't call CQ",
+          "Instead they give their callsign and ask if anyone is listening",
+          "QRV means \"ready to communicate\""
+        ],
+        "explanation": "On repeaters, we don't call CQ. Instead, operators announce their callsign and ask if anyone is QRV (ready/listening). This is more polite for local repeater use."
+      },
+      "user-answer": {
+        "text": "OE2XZR from [CALLSIGN], good evening.",
+        "hints": [
+          "Keep it short - this is local repeater, not HF",
+          "Address them, give your callsign, add a greeting"
+        ],
+        "explanation": "On repeaters, answers are brief. Just give their callsign, yours, and a friendly greeting. No need for phonetics on a clear local signal.",
+        "options": {
+          "correct-answer": {
+            "text": "OE2XZR from [CALLSIGN], good evening.",
+            "feedback": "Perfect! Short and polite - exactly right for repeater operation."
+          },
+          "with-greeting": {
+            "text": "OE2XZR from [CALLSIGN], good evening, how's it going?",
+            "feedback": "Good! Friendly and appropriate for local repeater chat."
+          },
+          "too-formal": {
+            "text": "OE2XZR, OE2XZR, this is [CALLSIGN], [CALLSIGN_PHONETIC], calling OE2XZR.",
+            "feedback": "Too formal for repeater! On local repeaters, keep it short and simple."
+          }
+        },
+        "validation": {
+          "startWithCallsign": "Start with the other station's callsign",
+          "addressThem": "Address them first: OE2XZR"
+        }
+      },
+      "other-reply": {
+        "text": "[CALLSIGN], good evening! This is Franz from Salzburg. Signal is good, no QRM. What's your QTH?",
+        "hints": [
+          "They introduce themselves with name and location",
+          "QRM means interference - they're saying the signal is clear",
+          "QTH is your location"
+        ],
+        "explanation": "Typical repeater exchange: name, location, and a quick signal report. QRM refers to man-made interference."
+      },
+      "user-exchange": {
+        "text": "Hello Franz! This is [NAME] from [QTH]. Signal is good here too.",
+        "hints": [
+          "Give your name and location",
+          "Confirm signal quality",
+          "Keep it brief"
+        ],
+        "explanation": "Repeater QSOs are typically short. Give essential info and keep overs brief so other stations can use the repeater.",
+        "options": {
+          "full-exchange": {
+            "text": "Hello Franz! This is [NAME] from [QTH]. Signal is good here too.",
+            "feedback": "Excellent! Friendly, informative, and concise."
+          },
+          "short-exchange": {
+            "text": "Thanks Franz, [NAME] from [QTH], signal is good.",
+            "feedback": "Good! Short and to the point."
+          },
+          "too-long": {
+            "text": "Good evening Franz, thank you so much for the call. My name is [NAME] and I'm located in [QTH]. The signal is coming in very clearly here, no interference at all.",
+            "feedback": "A bit too long for repeater. Keep transmissions short so others can break in."
+          }
+        }
+      },
+      "other-chat": {
+        "text": "QSL, [NAME]. Are you mobile or QRV from home?",
+        "hints": [
+          "QSL means \"I confirm\" or \"understood\"",
+          "They're asking if you're mobile or at home"
+        ],
+        "explanation": "QSL is often used as \"roger\" or \"understood\" in casual QSOs. Asking about mobile vs. home operation is common small talk."
+      },
+      "user-chat": {
+        "text": "I'm QRV from home, using a handheld by the window. And you?",
+        "hints": [
+          "Share a bit about your station or situation",
+          "Keep it conversational but brief"
+        ],
+        "explanation": "Local repeater chat is friendly and casual. Share a bit about your situation to keep the conversation natural.",
+        "options": {
+          "home-station": {
+            "text": "I'm QRV from home, using a handheld by the window. And you?",
+            "feedback": "Great! Sharing info about your setup keeps the conversation going."
+          },
+          "mobile": {
+            "text": "I'm mobile right now. Quick stop, so only time for a short QSO.",
+            "feedback": "Good! Letting them know you have limited time is polite."
+          },
+          "minimal": {
+            "text": "From home.",
+            "feedback": "Valid, but you could add a bit more to the conversation."
+          }
+        }
+      },
+      "other-closing": {
+        "text": "Alright, [NAME]. I need to go QRT soon. Thanks for the nice QSO. 73 and maybe catch you again soon. OE2XZR.",
+        "hints": [
+          "QRT means going off the air",
+          "73 is the traditional ham farewell meaning \"best regards\"",
+          "They end with their callsign"
+        ],
+        "explanation": "When closing on a repeater, announce you're going QRT (off the air), thank them for the QSO, send 73, and give your callsign."
+      },
+      "user-closing": {
+        "text": "Thanks Franz, was nice! 73, [CALLSIGN].",
+        "hints": [
+          "Thank them for the QSO",
+          "Send 73 (best regards)",
+          "End with your callsign"
+        ],
+        "explanation": "A proper repeater closing: thank them, send 73, and give your callsign. Now you've completed a proper repeater QSO!",
+        "options": {
+          "friendly-close": {
+            "text": "Thanks to you too, Franz! Nice chatting with you. 73 and see you soon, [CALLSIGN].",
+            "feedback": "Perfect closing! Friendly and proper."
+          },
+          "short-close": {
+            "text": "Thanks Franz, 73, [CALLSIGN].",
+            "feedback": "Good! Short and correct."
+          },
+          "no-callsign": {
+            "text": "Thanks, 73!",
+            "feedback": "Always give your callsign when signing off."
+          }
+        },
+        "validation": {
+          "include73": "Include 73 when closing",
+          "say73": "Say 73 to wish them well"
+        }
       }
     }
   }

@@ -44,7 +44,7 @@ export type Mode = 'watch' | 'guided' | 'free';
 /**
  * Scenario categories for filtering
  */
-export type ScenarioCategory = 'casual' | 'pota' | 'sota' | 'contest';
+export type ScenarioCategory = 'casual' | 'pota' | 'sota' | 'contest' | 'repeater';
 
 // ============================================================================
 // SCENARIO STRUCTURE
@@ -383,7 +383,7 @@ export interface OperatorConfig {
   callsign: string;
 
   /** Avatar style/variant */
-  variant: 'user' | 'dx' | 'contest' | 'pota' | 'sota';
+  variant: 'user' | 'dx' | 'contest' | 'pota' | 'sota' | 'repeater';
 
   /** Current state */
   state: 'idle' | 'transmitting' | 'listening' | 'thinking';

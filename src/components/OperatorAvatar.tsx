@@ -30,6 +30,7 @@ export function OperatorAvatar({ config, side }: OperatorAvatarProps) {
     contest: 'bg-purple-100 border-purple-400',
     pota: 'bg-emerald-100 border-emerald-400',
     sota: 'bg-sky-100 border-sky-400',
+    repeater: 'bg-indigo-100 border-indigo-400',
   };
 
   // Icon based on variant
@@ -39,6 +40,7 @@ export function OperatorAvatar({ config, side }: OperatorAvatarProps) {
     contest: '🏆',
     pota: '🌲',
     sota: '⛰️',
+    repeater: '📡',
   };
 
   const isTransmitting = state === 'transmitting';
