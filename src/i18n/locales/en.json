@@ -239,7 +239,7 @@
 
   "footer": {
     "tagline": "QSO Buddy - Learn amateur radio QSOs the fun way!",
-    "clickQCode": "Click on any Q-code to learn what it means."
+    "openGlossary": "Open Q-Group Glossary"
   },
 
   "legal": {

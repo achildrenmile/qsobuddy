@@ -282,8 +282,13 @@ function App() {
       {view === 'home' && (
         <footer className="max-w-4xl mx-auto px-4 py-8 text-center text-sm text-gray-500">
           <p>{t('footer.tagline')}</p>
-          <p className="mt-1">
-            {t('footer.clickQCode')}
+          <p className="mt-2">
+            <button
+              onClick={() => setView('glossary')}
+              className="text-blue-600 hover:text-blue-800 underline font-medium transition-colors"
+            >
+              {t('footer.openGlossary')}
+            </button>
           </p>
           <div className="mt-4 flex justify-center gap-4">
             <button
