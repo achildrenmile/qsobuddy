@@ -16,6 +16,7 @@ import { QSOScene } from './components/QSOScene';
 import { ScenarioSelector } from './components/ScenarioSelector';
 import { ModeSelector } from './components/ModeSelector';
 import { LanguageSelector } from './components/LanguageSelector';
+import { LegalPage } from './components/LegalPage';
 import { ALL_SCENARIOS } from './data/scenarios';
 import type { Scenario } from './types';
 import './i18n';
@@ -24,7 +25,7 @@ import './index.css';
 /**
  * Application views/screens
  */
-type AppView = 'home' | 'setup' | 'practice';
+type AppView = 'home' | 'setup' | 'practice' | 'imprint' | 'privacy';
 
 function App() {
   const { t } = useTranslation();
@@ -260,6 +261,11 @@ function App() {
             )}
           </div>
         )}
+
+        {/* Legal Pages */}
+        {(view === 'imprint' || view === 'privacy') && (
+          <LegalPage type={view} onBack={handleBackToHome} />
+        )}
       </main>
 
       {/* Footer */}
@@ -269,6 +275,21 @@ function App() {
           <p className="mt-1">
             {t('footer.clickQCode')}
           </p>
+          <div className="mt-4 flex justify-center gap-4">
+            <button
+              onClick={() => setView('imprint')}
+              className="text-gray-500 hover:text-gray-700 underline transition-colors"
+            >
+              {t('legal.imprint.title')}
+            </button>
+            <span className="text-gray-300">|</span>
+            <button
+              onClick={() => setView('privacy')}
+              className="text-gray-500 hover:text-gray-700 underline transition-colors"
+            >
+              {t('legal.privacy.title')}
+            </button>
+          </div>
         </footer>
       )}
     </div>

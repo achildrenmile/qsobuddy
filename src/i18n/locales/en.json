@@ -230,8 +230,40 @@
   },
 
   "footer": {
-    "tagline": "QSO Buddy - Learn amateur radio QSOs the fun way! 📻",
+    "tagline": "QSO Buddy - Learn amateur radio QSOs the fun way!",
     "clickQCode": "Click on any Q-code to learn what it means."
+  },
+
+  "legal": {
+    "back": "Back to Home",
+    "imprint": {
+      "title": "Imprint",
+      "responsibleParty": "Responsible Party",
+      "responsiblePartyContent": "Andreas Stocker\nStrali Solutions\nMaria-Theresien-Straße 38/6\n6020 Innsbruck\nAustria",
+      "contact": "Contact",
+      "contactContent": "Email: andreas@strali.solutions\nPhone: +43 660 1234567",
+      "disclaimer": "Disclaimer",
+      "disclaimerContent": "The content of this website has been created with the utmost care. However, we cannot guarantee the accuracy, completeness, or timeliness of the content. As a service provider, we are responsible for our own content on these pages in accordance with general laws.",
+      "externalLinks": "Liability for Links",
+      "externalLinksContent": "Our website contains links to external third-party websites over whose content we have no influence. Therefore, we cannot accept any liability for this external content. The respective provider or operator of the linked pages is always responsible for the content of those pages."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "overview": "Overview",
+      "overviewContent": "The protection of your personal data is important to us. This privacy policy informs you about how we handle your data when you use QSO Buddy.",
+      "dataCollection": "Data Collection",
+      "dataCollectionContent": "QSO Buddy is a client-side web application. All inputs (callsign, name, learning progress) are processed and stored exclusively locally in your browser. No personal data is transmitted to our servers.",
+      "localStorage": "Local Storage",
+      "localStorageContent": "Your settings and learning progress are stored in your browser's Local Storage. This data does not leave your device and can be deleted at any time by clearing your browser data.",
+      "hosting": "Hosting",
+      "hostingContent": "This website is hosted on a private server accessible via Cloudflare Tunnels.\n\nWhen accessing the website, standard server logs are created which may contain:\n- IP address (anonymized by Cloudflare)\n- Date and time of access\n- Page accessed\n- Browser and operating system\n\nThis data is used exclusively for the technical provision and security of the website and is not combined with other data sources.",
+      "cookies": "Cookies",
+      "cookiesContent": "QSO Buddy does not use tracking cookies. Only technically necessary storage mechanisms (Local Storage) are used for your settings.",
+      "yourRights": "Your Rights",
+      "yourRightsContent": "Under the GDPR, you have the following rights:\n- Right to access your stored data\n- Right to rectification of inaccurate data\n- Right to erasure of your data\n- Right to restriction of processing\n- Right to data portability\n- Right to object\n\nSince QSO Buddy does not store personal data on servers, most of these rights are automatically fulfilled. If you have any questions, please contact us.",
+      "contact": "Contact for Privacy Inquiries",
+      "contactContent": "For questions about data protection, please contact us at: andreas@strali.solutions"
+    }
   },
 
   "qGroups": {
