@@ -48,6 +48,7 @@ export function ScenarioSelector({
       'silent-emergency-qso': 'silentEmergencyQso',
       'ssb-calling-qso': 'ssbCallingQso',
       'roundtable-qso': 'roundtableQso',
+      '80m-evening-qso': 'eightyMeterEveningQso',
     };
     return keyMap[id] || id;
   };

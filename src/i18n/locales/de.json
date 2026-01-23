@@ -79,6 +79,10 @@
     "roundtableQso": {
       "title": "2m SSB Ortsgruppen-Runde",
       "description": "Lerne die Teilnahme an einer lokalen 2m SSB Runde mit mehreren Stationen. Übe das Einchecken, Warten auf deine Runde, kurze Durchgaben und das korrekte Weitergeben an die nächste Station."
+    },
+    "eightyMeterEveningQso": {
+      "title": "80m Abend-Runde",
+      "description": "Lerne den entspannten Stil von 80-Meter Abend-Ragchews. Übe das Beitreten zu einem bestehenden Gruppen-QSO, längere gesprächige Durchgaben und den Umgang mit QRM und QRN typisch für dieses Band."
     }
   },
 
@@ -439,6 +443,15 @@
         "Durchgaben kurz und themenrelevant halten",
         "Korrekt an die nächste Station weitergeben",
         "Unterbrechungen angemessen einsetzen"
+      ]
+    },
+    "eightyMeterEveningQso": {
+      "objectives": [
+        "Höflich einem bestehenden QSO beitreten",
+        "Längere, gesprächige Durchgaben machen",
+        "Mit QRM und QRN elegant umgehen",
+        "An Gruppen-Diskussionen mit mehreren Stationen teilnehmen",
+        "Sich korrekt von einem Gruppen-QSO verabschieden"
       ]
     }
   },
@@ -2193,6 +2206,290 @@
             "feedback": "Zu lang! Alle schließen ab. Halte finale 73s kurz."
           }
         }
+      }
+    },
+    "80m-evening-qso": {
+      "tune-in": {
+        "text": "...ja genau, die Ausbreitung war diese Woche recht gut auf 80 Meter. Wir hatten gestern etwas QRN von den Gewittern aber heute Abend scheint es ruhig zu sein. Was meinst du, Sepp?",
+        "hints": [
+          "Du hast auf ein bestehendes QSO auf 80 Meter gedreht",
+          "Zwei Stationen führen ein entspanntes Gespräch",
+          "Hör zu um den Kontext zu verstehen bevor du beitrittst"
+        ],
+        "explanation": "80 Meter (3.5-4 MHz) ist bekannt für entspannte Abend-Ragchews. Das Band wird nach Sonnenuntergang mit regionalen Signalen lebendig. Es ist üblich auf bestehende QSOs zu drehen - hör erst zu um das Gespräch zu verstehen."
+      },
+      "sepp-replies": {
+        "text": "OE1HWS von OE3SPW. Ja Hans, da stimme ich zu. Heute Abend ist das Band ruhig, schön sauber. Mein S-Meter bewegt sich kaum. Gute Bedingungen für einen netten Abendplausch. Ist noch jemand da der sich anschließen möchte? Wir sind hier auf 3.650. Zurück an Hans, oder jede andere Station. OE3SPW.",
+        "hints": [
+          "Sepp (OE3SPW) ist im QSO mit Hans (OE1HWS)",
+          "Sie laden andere ein beizutreten",
+          "Das ist deine Chance dich zu melden",
+          "Warte auf eine Pause, dann ruf kurz"
+        ],
+        "explanation": "Auf 80m ist es üblich andere einzuladen einem QSO beizutreten. Wenn du so eine Einladung hörst, kannst du dich melden. Warte auf eine klare Pause, dann gib kurz dein Rufzeichen."
+      },
+      "user-breaks-in": {
+        "text": "OE1HWS, OE3SPW, guten Abend. Hier ist [CALLSIGN].",
+        "hints": [
+          "Sprich beide Stationen im QSO an",
+          "Gib dein Rufzeichen klar",
+          "Halte den ersten Ruf kurz",
+          "Das Gespräch kommt nachdem sie dich begrüßen"
+        ],
+        "explanation": "Beim Beitritt zu einem 80m Ragchew ist ein kurzer, höflicher Ruf angemessen. Sprich die Stationen an, gib dein Rufzeichen und warte bis sie dich ins Gespräch aufnehmen.",
+        "options": {
+          "polite-call": {
+            "text": "OE1HWS, OE3SPW, guten Abend. Hier ist [CALLSIGN].",
+            "feedback": "Gut! Du hast beide Stationen angesprochen und dich klar identifiziert."
+          },
+          "with-break": {
+            "text": "Break. [CALLSIGN].",
+            "feedback": "Auch akzeptabel - \"Break\" ist eine höfliche Art beizutreten. Auf 80m Ragchews ist ein freundlicherer Ruf aber üblicher."
+          },
+          "too-long": {
+            "text": "Guten Abend Hans und Sepp! Hier ist [CALLSIGN], [NAME] hier in [QTH]. Ich habe eurem Gespräch zugehört und würde gerne beitreten wenn es euch recht ist...",
+            "feedback": "Zu lang für einen ersten Ruf. Identifiziere dich erstmal nur - das Gespräch kommt nachdem sie dich begrüßen."
+          }
+        }
+      },
+      "hans-welcomes": {
+        "text": "[CALLSIGN], OE1HWS. Guten Abend! Herzlich willkommen. Ich bin Hans in Wien, und wir haben Sepp OE3SPW aus Amstetten. Schön dass du dabei bist. Wie ist dein Name und von wo rufst du? Zurück an dich. OE1HWS.",
+        "hints": [
+          "Hans begrüßt dich im QSO",
+          "Er stellt sich und Sepp vor",
+          "Er fragt nach deinem Namen und QTH",
+          "Jetzt kannst du dich ausführlicher vorstellen"
+        ],
+        "explanation": "Auf 80m ist die Begrüßung normalerweise warm und freundlich. Hans fragt nach deinem Namen und Standort - das ist der Beginn eines entspannten Ragchews wo du dir Zeit nehmen kannst."
+      },
+      "user-introduces": {
+        "text": "OE1HWS, [CALLSIGN]. Danke für die Begrüßung Hans. Mein Name ist [NAME] und ich rufe aus [QTH]. Arbeite hier mit etwa 100 Watt in einen Dipol. Ich hab gerade durchgestimmt und euch über die Ausbreitung reden hören. Freut mich euch kennenzulernen. Zurück an Hans oder Sepp.",
+        "hints": [
+          "80m ist entspannt - keine Eile",
+          "Gib deinen Namen und QTH",
+          "Erwähne etwas über deine Station wenn du magst",
+          "Kommentiere worüber sie gesprochen haben"
+        ],
+        "explanation": "80m QSOs sind gesprächig. Eine richtige Vorstellung enthält deinen Namen, Standort, vielleicht etwas über dein Setup, und idealerweise einen Kommentar der zum Gespräch passt.",
+        "options": {
+          "full-intro": {
+            "text": "OE1HWS, [CALLSIGN]. Danke Hans, freut mich. Mein Name ist [NAME], rufe aus [QTH]. Arbeite mit etwa 100 Watt in einen Dipol hier. Hab gehört wie ihr über die Ausbreitung redet - das Band klingt wirklich gut heute Abend. Zurück an Hans oder Sepp.",
+            "feedback": "Ausgezeichnet! Eine richtige 80m Vorstellung - Name, QTH, etwas über dein Setup und ein Kommentar zum Gespräch."
+          },
+          "shorter-intro": {
+            "text": "Danke Hans. [NAME] hier aus [QTH]. Guten Abend an dich und Sepp. Schöne Bedingungen heute Abend. Kommen.",
+            "feedback": "Gut - kürzer aber trotzdem freundlich und passend für 80m."
+          },
+          "too-brief": {
+            "text": "[NAME], [QTH]. Zurück an dich.",
+            "feedback": "Zu kurz für einen 80m Ragchew! Dieses Band ist für entspannte Gespräche - nimm dir Zeit und sei freundlich."
+          }
+        }
+      },
+      "sepp-comments": {
+        "text": "OE1HWS, [CALLSIGN], OE3SPW hier. Willkommen [NAME]! Schön dass du dabei bist. Ein Dipol für 80 Meter - das ist eine gute Antenne für dieses Band. Hängt der hoch? Ich arbeite mit einem Inverted V auf etwa 12 Metern hier. Funktioniert gut für die regionalen Kontakte. Hans, dein Signal ist immer noch sehr stark hier, etwa 5 und 9. [NAME], du kommst auch gut, vielleicht 5 und 7. Zurück an euch. OE3SPW.",
+        "hints": [
+          "Sepp ist freundlich und einladend",
+          "Er redet über Antennen - typisches 80m Thema",
+          "Er hat Signalrapporte gegeben",
+          "Das Gespräch ist entspannt und fließt natürlich"
+        ],
+        "explanation": "80m Ragchews beinhalten oft technische Diskussionen über Antennen, da sie auf diesem Band entscheidend sind. Sepps Antwort zeigt den typischen freundlichen 80m Gesprächsstil."
+      },
+      "user-discusses": {
+        "text": "OE3SPW, [CALLSIGN]. Danke Sepp! Ja, der Dipol hängt auf etwa 10 Metern. Nicht so hoch wie ich gerne hätte, aber es funktioniert erstmal. Ich höre dich mit etwa 5 und 8, und Hans kommt sehr stark, etwa 5 und 9 plus. Das Inverted V klingt nach einer guten Lösung. Hans, zurück an dich oder Sepp. [CALLSIGN].",
+        "hints": [
+          "Beantworte Sepps Frage über deine Antenne",
+          "Gib Signalrapporte zurück an sie",
+          "Füge natürlich zum Gespräch bei",
+          "Stell Fragen wenn du willst - hält das QSO am Laufen"
+        ],
+        "explanation": "In 80m Ragchews, nimm aktiv am Gespräch teil. Beantworte Fragen, gib Signalrapporte, teile deine Gedanken. Das ist kein schneller Contest-Austausch - es ist eine Unterhaltung.",
+        "options": {
+          "good-discussion": {
+            "text": "OE3SPW, [CALLSIGN]. Danke Sepp! Ja, mein Dipol hängt auf etwa 10 Metern, nicht so hoch wie ich möchte aber es funktioniert. Du kommst mit etwa 5 und 8, Hans mit 5 und 9 plus. Das Inverted V klingt praktisch. Hans, zurück an dich. [CALLSIGN].",
+            "feedback": "Super! Du hast seine Frage beantwortet, Signalrapporte gegeben und das Gespräch am Laufen gehalten."
+          },
+          "add-question": {
+            "text": "Danke Sepp. Dipol auf 10 Metern hier. Du kommst mit 5 und 8, Hans mit 5 und 9. Findest du das Inverted V ist ruhiger beim Empfang als ein normaler Dipol? Zurück an dich. [CALLSIGN].",
+            "feedback": "Ausgezeichnet! Fragen stellen hält das Ragchew am Laufen - sehr passend für 80m."
+          },
+          "too-short": {
+            "text": "Verstanden. Zurück an dich.",
+            "feedback": "Zu kurz! Das ist ein 80m Ragchew - trag zum Gespräch bei."
+          }
+        }
+      },
+      "qrn-appears": {
+        "text": "[CALLSIGN], OE3SPW, OE1HWS hier. Ja [NAME], Höhe ist immer... [Knacken]... die Herausforderung auf 80. Ich erinnere mich als ich... [Krachen]... sorry, hier kam gerade etwas QRN auf. Klingt nach fernen Blitzen. Ich versuch es nochmal. Das Inverted V ist ein guter Kompromiss für... [mehr Störungen]... nun, es scheint irgendwo Gewitteraktivität zu geben. Könnt ihr mich noch gut verstehen? OE1HWS.",
+        "hints": [
+          "QRN (atmosphärische Störungen) unterbricht",
+          "Ferne Blitze verursachen Störkrachen auf 80m",
+          "Hans fragt ob du ihn noch hörst",
+          "Das ist typisch für 80 Meter"
+        ],
+        "explanation": "QRN (natürliche Störungen, oft von Gewittern) ist üblich auf 80m, besonders an Sommerabenden. Ferne Blitze können Störkrachen verursachen. Gute Operatoren erkennen es an und passen sich an."
+      },
+      "user-confirms-copy": {
+        "text": "OE1HWS, [CALLSIGN]. Ja Hans, ich kann dich noch verstehen, vielleicht 5 und 7 jetzt mit dem QRN. Ich höre die Störungen auch - müssen Gewitter im Süden sein. Immer noch lesbar. Sepp, hast du das QRN dort auch? [CALLSIGN].",
+        "hints": [
+          "Bestätige dass du ihn noch hörst",
+          "Berichte wie das QRN das Signal beeinflusst",
+          "Beziehe die andere Station ins Gespräch ein",
+          "80m Operatoren diskutieren oft über Bedingungen"
+        ],
+        "explanation": "Wenn QRN oder QRM auftaucht, ist es gute Praxis zu berichten wie es den Empfang beeinflusst. Das hilft allen im QSO die aktuellen Bedingungen zu verstehen und sich anzupassen wenn nötig.",
+        "options": {
+          "good-response": {
+            "text": "OE1HWS, [CALLSIGN]. Ja Hans, ich kann dich noch verstehen, etwa 5 und 7 jetzt mit dem QRN. Ich höre die Störkrachen auch - müssen irgendwo Gewitter sein. Sepp, wie ist es bei dir? [CALLSIGN].",
+            "feedback": "Gut! Du hast bestätigt, den QRN-Einfluss erwähnt und Sepp ins Gespräch einbezogen."
+          },
+          "brief-confirm": {
+            "text": "Hans, [CALLSIGN]. Verstehe dich noch okay, etwa 5 und 7. Das QRN ist hier auch. Kommen.",
+            "feedback": "Akzeptabel - du hast bestätigt und über die Bedingungen berichtet."
+          },
+          "ignore-qrn": {
+            "text": "Ja, ich verstehe. Was hast du über das Inverted V gesagt?",
+            "feedback": "Es ist gute Praxis das QRN anzuerkennen und zu berichten wie es den Empfang beeinflusst. Das hilft der Gruppe sich anzupassen wenn nötig."
+          }
+        }
+      },
+      "sepp-reports-qrn": {
+        "text": "OE1HWS, [CALLSIGN], OE3SPW. Ja, ich habe hier auch etwas QRN, aber nicht zu schlimm. Hans, du bist immer noch 5 und 9 bei mir. [NAME], du bist etwas schwächer geworden, vielleicht 5 und 6 jetzt. Die Gewitter müssen zwischen uns sein. Nichts womit wir nicht klarkommen - das ist 80 Meter eben! Sollen wir weitermachen oder die Frequenz wechseln? Hans? OE3SPW.",
+        "hints": [
+          "Sepp berichtet über die QRN-Situation an seinem Standort",
+          "Er schlägt Optionen vor: weitermachen oder QSY",
+          "Das ist typische Problemlösung in einem Gruppen-QSO",
+          "Die Gruppe wird gemeinsam entscheiden"
+        ],
+        "explanation": "In Gruppen-QSOs ist der Umgang mit QRN oder QRM eine Gruppenentscheidung. Sepp bietet Optionen an und überlässt es der Gruppe. Diese gemeinschaftliche Herangehensweise ist typisch für 80m Ragchews."
+      },
+      "hans-decides": {
+        "text": "OE3SPW, [CALLSIGN], OE1HWS. Ich denke wir können hier weitermachen - das QRN scheint zu kommen und zu gehen. Wenn es schlimmer wird, können wir wechseln. Also [NAME], erzähl uns etwas mehr über dich. Wie lange bist du schon lizenziert? Was hat dich zum Amateurfunk gebracht? Nimm dir Zeit - dafür ist 80 Meter da, hi hi! OE1HWS.",
+        "hints": [
+          "Hans schlägt vor trotz des QRN weiterzumachen",
+          "Er lädt dich ein mehr über dich zu erzählen",
+          "\"hi hi\" ist Amateurfunk für Lachen/Humor",
+          "Das ist das Herz eines 80m Ragchews - freundlicher Plausch"
+        ],
+        "explanation": "80m wird das \"Gentleman's Band\" genannt wegen seines entspannten, freundlichen Stils. Hans' Einladung dir \"Zeit zu nehmen\" und deine Geschichte zu teilen ist typisch. \"Hi hi\" ist Amateurfunk-Lachen."
+      },
+      "user-shares-story": {
+        "text": "OE1HWS, [CALLSIGN]. Danke Hans. Ich bin seit etwa 2 Jahren lizenziert. Bin durch einen Freund dazu gekommen der mir seine Station gezeigt hat. Habe auf 2 Meter angefangen aber wollte bald Kurzwelle ausprobieren. 80 Meter ist mein Lieblingsband für die Abende geworden. Die Ragchews sind so viel entspannter als DX jagen, hi. Sepp, Hans, wie seid ihr dazu gekommen? [CALLSIGN].",
+        "hints": [
+          "Teile etwas von deiner Amateurfunk-Geschichte",
+          "Sei persönlich und freundlich",
+          "Stell Fragen zurück - halte das Gespräch am Fließen",
+          "Nimm dir Zeit - keine Eile auf 80m"
+        ],
+        "explanation": "80m Ragchews sind persönlich. Zu teilen wie du zum Hobby gekommen bist, was dir gefällt, und andere das Gleiche zu fragen schafft die warme Atmosphäre die dieses Band besonders macht.",
+        "options": {
+          "good-story": {
+            "text": "OE1HWS, [CALLSIGN]. Danke Hans. Bin seit etwa 2 Jahren lizenziert. Bin durch einen Freund dazu gekommen der mir seine Station gezeigt hat. Habe auf UKW angefangen aber wollte bald KW ausprobieren. 80 Meter ist mein Lieblingsband für Abende geworden - die Ragchews sind entspannt. Wie seid ihr beide dazu gekommen? [CALLSIGN].",
+            "feedback": "Perfekt! Eine persönliche Geschichte und eine Frage zurück an sie - toller Ragchew-Stil."
+          },
+          "shorter-story": {
+            "text": "Danke Hans. Seit 2 Jahren lizenziert, habe auf UKW angefangen, genieße jetzt 80m Abende. Wie seid ihr dazu gekommen? [CALLSIGN].",
+            "feedback": "Gut - hast deinen Hintergrund geteilt und sie gefragt. Könnte etwas länger für 80m Stil sein, aber funktioniert."
+          },
+          "just-facts": {
+            "text": "2 Jahre lizenziert. 100 Watt, Dipol-Antenne. Kommen.",
+            "feedback": "Zu unpersönlich! Hans hat nach deiner Geschichte und Interessen gefragt. 80m ist für freundliche Gespräche, nicht nur Fakten."
+          }
+        }
+      },
+      "hans-shares-story": {
+        "text": "[CALLSIGN], OE3SPW, OE1HWS. Ah, das ist eine schöne Geschichte [NAME]! Ich bin seit 1985 lizenziert - fast 40 Jahre jetzt, kaum zu glauben. Habe als Kurzwellenhörer angefangen, dann kam der Wunsch selbst zu senden. 80 Meter war immer meine Heimat, besonders für diese Abendplaudereien. Sepp, du bist etwas neuer, oder? Wie lange bei dir? OE1HWS.",
+        "hints": [
+          "Hans ist seit fast 40 Jahren Funkamateur",
+          "Er hat als Kurzwellenhörer angefangen",
+          "Er gibt an Sepp weiter um seine Geschichte zu teilen",
+          "Dieses Hin und Her ist typisch 80m Gespräch"
+        ],
+        "explanation": "Auf 80m triffst du Operatoren mit jahrzehntelanger Erfahrung. Das Teilen von Geschichten und Geschichte ist Teil dessen was diese QSOs besonders macht. Hör zu und lerne von erfahrenen Operatoren."
+      },
+      "sepp-shares-story": {
+        "text": "OE1HWS, [CALLSIGN], OE3SPW. Ja Hans, ich bin der Jüngste hier - erst 15 Jahre lizenziert, hi hi! Bin dazu gekommen weil mein Vater Funkamateur war. Er ist jetzt Silent Key, aber ich benutze noch immer ein paar seiner Geräte. Dieser alte Kenwood von ihm funktioniert noch einwandfrei. [NAME], hast du Funkamateure in der Familie oder Freunde? OE3SPW.",
+        "hints": [
+          "Sepps Vater war auch Funkamateur",
+          "\"Silent Key\" bedeutet sein Vater ist verstorben",
+          "Er benutzt noch die Geräte seines Vaters - sentimentaler Wert",
+          "Er fragt nach deinen Amateurfunk-Verbindungen"
+        ],
+        "explanation": "\"Silent Key\" (SK) ist der respektvolle Begriff für einen verstorbenen Funkamateur. Viele Operatoren kommen durch Familienverbindungen zum Hobby. Diese persönlichen Geschichten sind das Herz von 80m Ragchews."
+      },
+      "user-responds-personal": {
+        "text": "OE3SPW, [CALLSIGN]. Das ist eine schöne Geschichte Sepp, dass du die Geräte deines Vaters weiter nutzt. Keine Amateurfunk-Familie bei mir, aber mein Freund der mich dazu gebracht hat ist noch aktiv. Wir funken manchmal zusammen. Es ist schön jemanden zu haben mit dem man das Hobby teilen kann. Nun, es wird langsam spät - ich sollte wohl bald an den Abschluss denken. Danke euch beiden für das nette QSO. [CALLSIGN].",
+        "hints": [
+          "Reagiere auf Sepps persönliche Geschichte",
+          "Teile etwas zurück",
+          "Signalisiere wenn du bald aufhören musst",
+          "Bedanke dich für das QSO"
+        ],
+        "explanation": "In 80m Ragchews ist das Beenden allmählich und höflich. Signalisiere dass du gehen musst, bedanke dich bei allen und gib ihnen die Möglichkeit sich richtig zu verabschieden.",
+        "options": {
+          "warm-response": {
+            "text": "OE3SPW, [CALLSIGN]. Das ist eine schöne Geschichte Sepp, dass du die Geräte deines Vaters weiterbetreibst. Keine Amateurfunk-Familie bei mir, aber der Freund der mich dazu gebracht hat ist noch aktiv. Wir funken manchmal zusammen. Nun, es wird spät hier - ich sollte ans Beenden denken. Danke euch beiden für das nette QSO! [CALLSIGN].",
+            "feedback": "Perfekt! Du hast warm auf Sepps Geschichte reagiert und signalisiert dass du schließen musst - höflicher 80m Stil."
+          },
+          "just-closing": {
+            "text": "Schöne Geschichte Sepp. Ich muss jetzt los. 73. [CALLSIGN].",
+            "feedback": "Etwas abrupt für einen 80m Ragchew. Reagiere auf das was Sepp geteilt hat und beende eleganter."
+          },
+          "continue-longer": {
+            "text": "Das ist wunderbar Sepp. Keine Amateurfunk-Familie bei mir aber ich habe einen Freund der funkt. Was für ein Kenwood ist es? Ich interessiere mich für Vintage-Ausrüstung.",
+            "feedback": "Auch gut wenn du das Gespräch länger fortsetzen willst. 80m Ragchews können stundenlang gehen!"
+          }
+        }
+      },
+      "hans-acknowledges-closing": {
+        "text": "[CALLSIGN], OE3SPW, OE1HWS. Ah, die Zeit vergeht wenn man ein gutes QSO hat! [NAME], es war wirklich schön dass du dich heute Abend angeschlossen hast. Du bist herzlich eingeladen uns hier zu finden, die meisten Abende um diese Zeit. Sepp, noch ein paar Worte bevor wir schließen? OE1HWS.",
+        "hints": [
+          "Hans bestätigt deinen Abschluss",
+          "Er lädt dich ein wiederzukommen",
+          "Er gibt Sepp Gelegenheit für letzte Worte",
+          "Das ist richtige Gruppen-QSO Abschlussetikette"
+        ],
+        "explanation": "Auf 80m sind Abschiede warm und enthalten oft eine Einladung wiederzukommen. Regelmäßige 80m Operatoren bilden oft eine Gemeinschaft und treffen sich regelmäßig auf derselben Frequenz."
+      },
+      "sepp-says-goodbye": {
+        "text": "OE1HWS, [CALLSIGN], OE3SPW. Ja, [NAME], war schön dich heute Abend kennenzulernen. Hoffe dich bald wieder auf dem Band zu hören. Hans, wie immer ein Vergnügen. 73 an alle und gute Nacht. OE3SPW geht QRT.",
+        "hints": [
+          "Sepp verabschiedet sich herzlich",
+          "Er sendet 73 an alle",
+          "Er kündigt an dass er QRT geht (vom Band)",
+          "Jetzt bist du dran dich zu verabschieden"
+        ],
+        "explanation": "Sepps Abschluss ist typisch für 80m - warm, persönlich, mit 73 an alle. \"QRT\" gehen bedeutet für den Abend vom Band zu gehen."
+      },
+      "user-final-goodbye": {
+        "text": "OE3SPW, OE1HWS, [CALLSIGN]. 73 Sepp, hat mich gefreut. Hans, danke dass du mich ins QSO aufgenommen hast. Ich werde euch beide wieder suchen. Gute Nacht und 73. [CALLSIGN] geht auch QRT.",
+        "hints": [
+          "Verabschiede dich von jeder Station",
+          "Bedanke dich für das QSO",
+          "Erwähne dass du sie wieder suchen wirst",
+          "Sage 73 und gute Nacht"
+        ],
+        "explanation": "Du hast einen typischen 80m Abend-Ragchew abgeschlossen! Wichtige Fähigkeiten: höflich beitreten, längere gesprächige Durchgaben, QRN gemeinsam bewältigen, persönliche Geschichten teilen und warm abschließen. Das ist das \"Gentleman's Band\" von seiner besten Seite.",
+        "options": {
+          "warm-goodbye": {
+            "text": "OE3SPW, OE1HWS, [CALLSIGN]. 73 Sepp, hat mich gefreut! Hans, danke für die Aufnahme. Ich werde euch beide wieder suchen. Gute Nacht und 73. [CALLSIGN] geht QRT.",
+            "feedback": "Perfekter 80m Abschluss! Persönliche Verabschiedungen an jeden, Dank und Absicht wiederzukommen. Gut gemacht!"
+          },
+          "shorter-goodbye": {
+            "text": "73 an beide, gute Nacht. [CALLSIGN] QRT.",
+            "feedback": "Akzeptabel, aber etwas kurz für die Wärme eines 80m Ragchews."
+          },
+          "with-invitation": {
+            "text": "Danke euch beiden! 73 und gute Nacht. Vielleicht bis morgen Abend? [CALLSIGN] geht QRT.",
+            "feedback": "Super! Ein Wiedersehen vorzuschlagen zeigt dass dir der Ragchew gefallen hat - perfekter 80m Stil."
+          }
+        }
+      },
+      "hans-final": {
+        "text": "[CALLSIGN], OE3SPW, OE1HWS. 73 [NAME], freu mich darauf dich wieder zu hören. Gute Nacht allerseits. Hier ist OE1HWS, Hans in Wien, geht QRT. Gute Nacht!",
+        "hints": [],
+        "explanation": "Hans schließt das QSO mit einem warmen Abschied. So enden 80m Abend-Ragchews typischerweise - freundlich, persönlich, mit der Hoffnung sich bald wiederzusehen. Du hast die beste Seite der sozialen Seite des Amateurfunks erlebt."
       }
     }
   }
