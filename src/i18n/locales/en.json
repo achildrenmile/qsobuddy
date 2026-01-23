@@ -4,18 +4,15 @@
     "subtitle": "Learn Amateur Radio QSOs",
     "description": "Learn how to conduct amateur radio conversations (QSOs) through interactive, comic-style scenarios. Perfect for new hams or anyone wanting to practice POTA, SOTA, or contest operating."
   },
-
   "welcome": {
     "title": "Welcome to QSO Buddy! 👋",
     "description": "Learn how to conduct amateur radio conversations (QSOs) through interactive, comic-style scenarios. Perfect for new hams or anyone wanting to practice POTA, SOTA, or contest operating."
   },
-
   "nav": {
     "home": "Home",
     "scenarios": "Scenarios",
     "progress": "Progress"
   },
-
   "scenarios": {
     "choose": "Choose a Scenario",
     "selectType": "Select a QSO type to practice",
@@ -101,7 +98,6 @@
       "description": "Learn precision operating for 10 GHz microwave contacts. Practice pre-arranged skeds, antenna alignment, extended locator exchanges, and operating with awareness of weather and path conditions."
     }
   },
-
   "categories": {
     "casual": "Casual QSOs",
     "pota": "Parks on the Air",
@@ -110,7 +106,6 @@
     "repeater": "Repeater Operation",
     "satellite": "Satellite Operation"
   },
-
   "modes": {
     "select": "Select your practice mode:",
     "watch": {
@@ -126,7 +121,6 @@
       "description": "Type your own responses"
     }
   },
-
   "controls": {
     "play": "Play",
     "pause": "Pause",
@@ -138,7 +132,6 @@
     "chooseAnother": "Choose Another Scenario",
     "transmit": "Transmit"
   },
-
   "station": {
     "title": "Your Station",
     "callsign": "Your Callsign",
@@ -146,13 +139,11 @@
     "name": "Your Name",
     "namePlaceholder": "Alex"
   },
-
   "progress": {
     "qCodesLearned": "Q-codes learned:",
     "score": "Score",
     "correct": "Correct"
   },
-
   "scene": {
     "onAir": "On Air",
     "standby": "Standby",
@@ -163,14 +154,12 @@
     "chars": "chars",
     "pressEnter": "Press Enter to transmit"
   },
-
   "completion": {
     "title": "QSO Complete!",
     "score": "Score",
     "correct": "Correct",
     "qCodesPracticed": "Q-codes practiced:"
   },
-
   "feedback": {
     "excellent": "Excellent work! You handled that QSO like a pro.",
     "good": "Good job! You completed the QSO successfully.",
@@ -180,13 +169,11 @@
     "reviewHints": "Good progress! Review the hints for steps you found challenging",
     "qGroupsProgress": "You learned {{learned}} of {{total}} Q-groups in this scenario"
   },
-
   "errors": {
     "noOptionsAvailable": "No options available",
     "invalidOption": "Invalid option",
     "noCurrentStep": "No current step"
   },
-
   "validation": {
     "includeCallsign": "Include the callsign of the station you're calling",
     "startWithCallsign": "Start with their callsign: {{callsign}}",
@@ -204,7 +191,6 @@
     "considerIncluding": "Consider including: {{item}}",
     "formatCouldBeImproved": "Response format could be improved"
   },
-
   "hints": {
     "prefix": "Hint {{number}}:",
     "learn": "Learn",
@@ -221,7 +207,6 @@
     "thankThem": "Thank them for the QSO",
     "endWithCallsign": "End with your callsign and \"clear\""
   },
-
   "quickTips": {
     "watchMode": {
       "title": "Watch Mode",
@@ -236,12 +221,10 @@
       "description": "Type your own responses. The system validates your input."
     }
   },
-
   "footer": {
     "tagline": "QSO Buddy - Learn amateur radio QSOs the fun way!",
     "openGlossary": "Open Q-Group Glossary"
   },
-
   "legal": {
     "back": "Back to Home",
     "imprint": {
@@ -294,7 +277,6 @@
       }
     }
   },
-
   "glossary": {
     "title": "Q-Group Glossary",
     "description": "All Q-groups (Q-codes) at a glance. Click on a code to see details and mark it as learned.",
@@ -324,7 +306,6 @@
     "sometimesUsed": "Sometimes used",
     "rarelyUsed": "Rarely used"
   },
-
   "qGroups": {
     "common": "common",
     "occasional": "occasional",
@@ -336,171 +317,264 @@
       "question": "What is your location?",
       "statement": "My location is...",
       "explanation": "QTH refers to your location or city. When someone asks \"QTH?\" they want to know where you are.",
-      "examples": ["My QTH is Denver, Colorado", "QTH? (asking: where are you located?)"]
+      "examples": [
+        "My QTH is Denver, Colorado",
+        "QTH? (asking: where are you located?)"
+      ]
     },
     "QSL": {
       "question": "Can you acknowledge receipt?",
       "statement": "I acknowledge receipt / I confirm",
       "explanation": "QSL means \"I confirm\" or \"I acknowledge.\" Also refers to QSL cards - postcards confirming a contact.",
-      "examples": ["QSL on your signal report", "QSL? (did you receive?)", "Please QSL via bureau"]
+      "examples": [
+        "QSL on your signal report",
+        "QSL? (did you receive?)",
+        "Please QSL via bureau"
+      ]
     },
     "QRZ": {
       "question": "Who is calling me?",
       "statement": "You are being called by...",
       "explanation": "QRZ means \"Who is calling?\" Used when you hear someone calling but missed their callsign.",
-      "examples": ["QRZ? (who called me?)", "QRZ the station calling"]
+      "examples": [
+        "QRZ? (who called me?)",
+        "QRZ the station calling"
+      ]
     },
     "QSO": {
       "question": "Can you communicate with... directly?",
       "statement": "I can communicate with... directly",
       "explanation": "QSO refers to a contact or conversation between two stations. \"Having a QSO\" means having a radio contact.",
-      "examples": ["Thanks for the QSO", "This is my first QSO today", "Nice QSO, 73!"]
+      "examples": [
+        "Thanks for the QSO",
+        "This is my first QSO today",
+        "Nice QSO, 73!"
+      ]
     },
     "QRM": {
       "question": "Are you being interfered with?",
       "statement": "I am being interfered with",
       "explanation": "QRM refers to man-made interference from other stations or electrical equipment.",
-      "examples": ["I have some QRM here", "QRM on frequency"]
+      "examples": [
+        "I have some QRM here",
+        "QRM on frequency"
+      ]
     },
     "QRN": {
       "question": "Are you troubled by static?",
       "statement": "I am troubled by static",
       "explanation": "QRN refers to natural interference like static from thunderstorms or atmospheric noise.",
-      "examples": ["Heavy QRN from nearby storm", "QRN making copy difficult"]
+      "examples": [
+        "Heavy QRN from nearby storm",
+        "QRN making copy difficult"
+      ]
     },
     "QSB": {
       "question": "Is my signal fading?",
       "statement": "Your signal is fading",
       "explanation": "QSB indicates signal fading - the signal strength varying up and down.",
-      "examples": ["You have some QSB", "Copy is difficult due to QSB"]
+      "examples": [
+        "You have some QSB",
+        "Copy is difficult due to QSB"
+      ]
     },
     "QRP": {
       "question": "Shall I decrease power?",
       "statement": "Decrease power / Low power operation",
       "explanation": "QRP means low power operation, typically 5 watts or less. Many hams enjoy the challenge of QRP.",
-      "examples": ["I'm running QRP, 5 watts", "QRP station here", "Nice QRP contact!"]
+      "examples": [
+        "I'm running QRP, 5 watts",
+        "QRP station here",
+        "Nice QRP contact!"
+      ]
     },
     "QRO": {
       "question": "Shall I increase power?",
       "statement": "Increase power / High power operation",
       "explanation": "QRO means high power operation, the opposite of QRP.",
-      "examples": ["Running QRO today, 100 watts", "Please go QRO if possible"]
+      "examples": [
+        "Running QRO today, 100 watts",
+        "Please go QRO if possible"
+      ]
     },
     "QRV": {
       "question": "Are you ready?",
       "statement": "I am ready",
       "explanation": "QRV means ready to receive or ready for communication. Often used to indicate availability.",
-      "examples": ["QRV? (are you ready?)", "QRV for the contest"]
+      "examples": [
+        "QRV? (are you ready?)",
+        "QRV for the contest"
+      ]
     },
     "QRT": {
       "question": "Shall I stop transmitting?",
       "statement": "I am stopping transmission / Going off air",
       "explanation": "QRT means stopping transmission or going off the air. Used when ending operations.",
-      "examples": ["Going QRT for dinner", "QRT, 73!", "Time to QRT"]
+      "examples": [
+        "Going QRT for dinner",
+        "QRT, 73!",
+        "Time to QRT"
+      ]
     },
     "QSY": {
       "question": "Shall I change frequency?",
       "statement": "Change to frequency... / I am changing frequency",
       "explanation": "QSY means to change frequency. Used to move a conversation to a different frequency.",
-      "examples": ["QSY to 14.250", "Let's QSY up 5", "QSY? (shall we move?)"]
+      "examples": [
+        "QSY to 14.250",
+        "Let's QSY up 5",
+        "QSY? (shall we move?)"
+      ]
     },
     "QRX": {
       "question": "When will you call again?",
       "statement": "I will call you again at... / Stand by",
       "explanation": "QRX means \"stand by\" or \"wait.\" Used to ask someone to wait or indicate you need a moment.",
-      "examples": ["QRX one minute", "QRX while I check", "QRX please"]
+      "examples": [
+        "QRX one minute",
+        "QRX while I check",
+        "QRX please"
+      ]
     },
     "QRS": {
       "question": "Shall I send more slowly?",
       "statement": "Send more slowly",
       "explanation": "QRS is a request to send more slowly, often used in CW (Morse code).",
-      "examples": ["QRS please", "QRS for better copy"]
+      "examples": [
+        "QRS please",
+        "QRS for better copy"
+      ]
     },
     "QRQ": {
       "question": "Shall I send faster?",
       "statement": "Send faster",
       "explanation": "QRQ is a request to send faster, the opposite of QRS.",
-      "examples": ["QRQ OK (you can send faster)", "QRQ to 25 WPM"]
+      "examples": [
+        "QRQ OK (you can send faster)",
+        "QRQ to 25 WPM"
+      ]
     },
     "QRU": {
       "question": "Have you anything for me?",
       "statement": "I have nothing for you",
       "explanation": "QRU means \"I have nothing for you.\" Often used at the end of a contact or to indicate no traffic.",
       "detailedExplanation": "QRU indicates there is no further traffic or information to pass. It is commonly used in traffic nets to indicate a station has no messages to send. In casual contacts, it can signal that the operator has nothing more to add.",
-      "examples": ["QRU, 73", "QRU? (do you have anything else?)", "QRU, nothing further"]
+      "examples": [
+        "QRU, 73",
+        "QRU? (do you have anything else?)",
+        "QRU, nothing further"
+      ]
     },
     "QRL": {
       "question": "Is this frequency in use?",
       "statement": "This frequency is in use",
       "explanation": "QRL is used to check if a frequency is occupied before transmitting.",
       "detailedExplanation": "QRL is essential operating etiquette. Before calling CQ or starting a contact on a frequency, operators should ask \"QRL?\" to check if the frequency is in use. If someone responds \"QRL\" or \"Yes,\" you should find another frequency. This prevents interference with ongoing contacts that you may not be able to hear.",
-      "examples": ["QRL? (is this frequency in use?)", "QRL, please QSY", "Frequency is QRL"]
+      "examples": [
+        "QRL? (is this frequency in use?)",
+        "QRL, please QSY",
+        "Frequency is QRL"
+      ]
     },
     "QSK": {
       "question": "Can you hear me between your signals?",
       "statement": "I can hear you between my signals",
       "explanation": "QSK refers to full break-in operation, where you can hear between your own transmissions.",
       "detailedExplanation": "QSK (full break-in) is a mode where the receiver is active between transmitted elements, allowing the operator to hear the other station even while transmitting. This is particularly useful in CW for immediate interruption. In voice, it relates to the ability to break into a transmission.",
-      "examples": ["QSK? (can you hear me between signals?)", "Running QSK", "Break-in QSK operation"]
+      "examples": [
+        "QSK? (can you hear me between signals?)",
+        "Running QSK",
+        "Break-in QSK operation"
+      ]
     },
     "QTC": {
       "question": "How many messages have you to send?",
       "statement": "I have... messages for you",
       "explanation": "QTC refers to message traffic, used in traffic handling and nets.",
       "detailedExplanation": "QTC is used in formal traffic handling and emergency communications. It indicates how many messages (traffic) a station has to pass. In some contests, QTC exchanges are part of the scoring system. The number following QTC indicates the message count.",
-      "examples": ["QTC 3 (I have 3 messages)", "QTC? (do you have traffic?)", "No QTC (no messages)"]
+      "examples": [
+        "QTC 3 (I have 3 messages)",
+        "QTC? (do you have traffic?)",
+        "No QTC (no messages)"
+      ]
     },
     "QTR": {
       "question": "What is the correct time?",
       "statement": "The correct time is...",
       "explanation": "QTR asks for or provides the current time, typically in UTC.",
       "detailedExplanation": "QTR is used to synchronize time between stations. In amateur radio, time is almost always given in UTC (Coordinated Universal Time), also called Zulu time. Accurate time is important for logging contacts and for propagation-sensitive operations like meteor scatter.",
-      "examples": ["QTR? (what time is it?)", "QTR 1430Z", "QTR is 14:30 UTC"]
+      "examples": [
+        "QTR? (what time is it?)",
+        "QTR 1430Z",
+        "QTR is 14:30 UTC"
+      ]
     },
     "QRK": {
       "question": "What is the readability of my signals?",
       "statement": "The readability of your signals is...",
       "explanation": "QRK asks about signal readability on a 1-5 scale.",
       "detailedExplanation": "QRK specifically asks about readability (the R in RST reports). Readability is rated 1-5: 1=unreadable, 2=barely readable, 3=readable with difficulty, 4=readable with little difficulty, 5=perfectly readable. This is separate from signal strength.",
-      "examples": ["QRK? (what is my readability?)", "QRK 5 (perfectly readable)", "QRK 3, some QRM"]
+      "examples": [
+        "QRK? (what is my readability?)",
+        "QRK 5 (perfectly readable)",
+        "QRK 3, some QRM"
+      ]
     },
     "QSA": {
       "question": "What is the strength of my signals?",
       "statement": "The strength of your signals is...",
       "explanation": "QSA asks about signal strength on a 1-5 scale.",
       "detailedExplanation": "QSA specifically asks about signal strength (related to the S in RST). While the S-meter uses 1-9, QSA uses a 1-5 scale: 1=scarcely perceptible, 2=weak, 3=fairly good, 4=good, 5=very good. In practice, most operators now just use the RST system.",
-      "examples": ["QSA? (what is my signal strength?)", "QSA 5 (very good signal)", "QSA 2, weak but copyable"]
+      "examples": [
+        "QSA? (what is my signal strength?)",
+        "QSA 5 (very good signal)",
+        "QSA 2, weak but copyable"
+      ]
     },
     "QRG": {
       "question": "What is my exact frequency?",
       "statement": "Your exact frequency is...",
       "explanation": "QRG asks for or states the precise operating frequency.",
       "detailedExplanation": "QRG is used to determine or communicate the exact frequency of operation. This is useful when setting up a sked (scheduled contact), reporting a station to others, or when one station cannot accurately read their own frequency. Modern transceivers display frequency precisely, but QRG remains useful.",
-      "examples": ["QRG? (what is my exact frequency?)", "QRG 14.195.5", "Your QRG is 7.185 MHz"]
+      "examples": [
+        "QRG? (what is my exact frequency?)",
+        "QRG 14.195.5",
+        "Your QRG is 7.185 MHz"
+      ]
     },
     "QSX": {
       "question": "Will you listen on... frequency?",
       "statement": "I am listening on... frequency",
       "explanation": "QSX indicates split-frequency operation, listening on a different frequency than transmitting.",
       "detailedExplanation": "QSX indicates split-frequency operation where a station transmits on one frequency but listens on another. This is common in DX pileups where the rare station transmits on one frequency and asks callers to call on another frequency (or range) to spread out the pileup.",
-      "examples": ["QSX up 5 (listening 5 kHz up)", "QSX 14.200-14.210", "Working split, QSX up"]
+      "examples": [
+        "QSX up 5 (listening 5 kHz up)",
+        "QSX 14.200-14.210",
+        "Working split, QSX up"
+      ]
     },
     "QTF": {
       "question": "What is the bearing of your station?",
       "statement": "The bearing of my station is... degrees",
       "explanation": "QTF asks for antenna bearing or direction, important for directional antennas.",
       "detailedExplanation": "QTF communicates antenna bearing (direction in degrees from true north). This is particularly important on VHF/UHF and microwave frequencies where directional antennas are common. Operators may adjust their beam heading based on QTF information to optimize the signal path.",
-      "examples": ["QTF? (what is your beam heading?)", "QTF 225 degrees", "My QTF is 045"]
+      "examples": [
+        "QTF? (what is your beam heading?)",
+        "QTF 225 degrees",
+        "My QTF is 045"
+      ]
     },
     "QRR": {
       "question": "Are you ready for automatic operation?",
       "statement": "I am ready for automatic operation",
       "explanation": "QRR indicates readiness for automatic or emergency operation procedures.",
       "detailedExplanation": "QRR originally meant readiness for automatic operation but is sometimes used in emergency communications contexts. In emergency nets, it may indicate that a station is ready to receive emergency traffic or participate in emergency procedures.",
-      "examples": ["QRR? (ready for emergency operation?)", "QRR, standing by for traffic"]
+      "examples": [
+        "QRR? (ready for emergency operation?)",
+        "QRR, standing by for traffic"
+      ]
     }
   },
-
   "scenarioContent": {
     "casualQso": {
       "objectives": [
@@ -661,7 +735,6 @@
       ]
     }
   },
-
   "scenarioSteps": {
     "casual-qso": {
       "cq-call": {
@@ -3394,6 +3467,64 @@
         "hints": [],
         "explanation": "You completed a successful 10 GHz microwave QSO. Key techniques: pre-arranged scheduling, precise locator exchange, beam heading coordination, weather awareness, signal reporting with QSB notes, and knowing when to close as conditions degrade. Microwave operating demands precision and discipline - skills that make you a better operator on any band."
       }
+    }
+  },
+  "pileup": {
+    "title": "Pile-Up Training",
+    "description": "Practice managing pile-ups with multiple simultaneous callers",
+    "selectDifficulty": "Select Difficulty",
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced",
+    "round": "Round",
+    "incomingCalls": "Incoming Calls",
+    "askRepeat": "Ask for repeat",
+    "hint": "Hint",
+    "respondTo": "Respond to {{callsign}}",
+    "respondHint": "Enter the callsign and your signal report",
+    "yourResponse": "Your Response",
+    "transmit": "Transmit",
+    "worked": "Worked",
+    "accuracy": "Accuracy",
+    "exit": "Exit",
+    "log": "Log",
+    "phase": {
+      "listening": "Listening...",
+      "selecting": "Select a station",
+      "responding": "Responding",
+      "confirming": "Confirming",
+      "complete": "Complete"
+    },
+    "feedback": {
+      "correct": "Correct! {{callsign}} worked.",
+      "incorrect": "Try again - that was {{callsign}}",
+      "qrz": "QRZ? - Please repeat"
+    },
+    "complete": {
+      "title": "Pile-Up Complete!",
+      "subtitle": "Great job managing the pile-up!",
+      "stationsWorked": "Stations Worked",
+      "accuracy": "Accuracy",
+      "loggedContacts": "Logged Contacts",
+      "backToMenu": "Back to Menu"
+    },
+    "scenarios": {
+      "beginner": {
+        "title": "Pile-Up Training: Beginner",
+        "description": "Learn the basics of running a pile-up. Stations call one at a time with clear signals."
+      },
+      "intermediate": {
+        "title": "Pile-Up Training: Intermediate",
+        "description": "Handle multiple overlapping callers. Some partial callsigns require repeats."
+      },
+      "advanced": {
+        "title": "Pile-Up Training: Advanced",
+        "description": "Heavy pile-up conditions with QRM, QSB, and many overlapping callers."
+      }
+    },
+    "nav": {
+      "title": "Pile-Up Mode",
+      "subtitle": "Practice with multiple callers"
     }
   }
 }

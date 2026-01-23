@@ -18,15 +18,17 @@ import { ModeSelector } from './components/ModeSelector';
 import { LanguageSelector } from './components/LanguageSelector';
 import { LegalPage } from './components/LegalPage';
 import { QGroupGlossary } from './components/QGroupGlossary';
+import { PileUpScene } from './components/PileUpScene';
 import { ALL_SCENARIOS } from './data/scenarios';
-import type { Scenario } from './types';
+import { ALL_PILEUP_SCENARIOS } from './data/pileup-scenarios/dx-pileup';
+import type { Scenario, PileUpScenario } from './types';
 import './i18n';
 import './index.css';
 
 /**
  * Application views/screens
  */
-type AppView = 'home' | 'setup' | 'practice' | 'imprint' | 'privacy' | 'glossary';
+type AppView = 'home' | 'setup' | 'practice' | 'pileup' | 'pileup-practice' | 'imprint' | 'privacy' | 'glossary';
 
 function App() {
   const { t } = useTranslation();
@@ -36,6 +38,9 @@ function App() {
 
   // Selected scenario (before starting)
   const [selectedScenario, setSelectedScenario] = useState<Scenario | null>(null);
+
+  // Selected pile-up scenario
+  const [selectedPileUp, setSelectedPileUp] = useState<PileUpScenario | null>(null);
 
   // Scenario hook for state management
   const scenario = useScenario();
@@ -83,6 +88,23 @@ function App() {
       setTimeout(() => scenario.togglePlay(), 500);
     }
   }, [scenario]);
+
+  // Handle pile-up start
+  const handleStartPileUp = useCallback(() => {
+    if (!selectedPileUp) return;
+    setView('pileup-practice');
+  }, [selectedPileUp]);
+
+  // Handle pile-up completion
+  const handlePileUpComplete = useCallback((score: number, total: number) => {
+    console.log(`Pile-up completed: ${score}/${total}`);
+  }, []);
+
+  // Handle back from pile-up
+  const handleBackFromPileUp = useCallback(() => {
+    setView('pileup');
+    setSelectedPileUp(null);
+  }, []);
 
   return (
     <div className="min-h-screen bg-gray-100">
@@ -226,6 +248,26 @@ function App() {
                 description={t('quickTips.freeMode.description')}
               />
             </div>
+
+            {/* Pile-Up Mode Card */}
+            <div className="mt-8">
+              <button
+                onClick={() => setView('pileup')}
+                className="w-full p-6 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600
+                  text-white rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:scale-[1.02]"
+              >
+                <div className="flex items-center gap-4">
+                  <span className="text-4xl">📡</span>
+                  <div className="text-left">
+                    <h3 className="text-xl font-bold">{t('pileup.nav.title')}</h3>
+                    <p className="text-orange-100">{t('pileup.nav.subtitle')}</p>
+                  </div>
+                  <svg className="w-6 h-6 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </button>
+            </div>
           </div>
         )}
 
@@ -275,6 +317,92 @@ function App() {
         {/* Glossary */}
         {view === 'glossary' && (
           <QGroupGlossary onBack={handleBackToHome} />
+        )}
+
+        {/* Pile-Up Selection View */}
+        {view === 'pileup' && (
+          <div className="p-4 md:p-6">
+            {/* Back button */}
+            <button
+              onClick={handleBackToHome}
+              className="mb-4 flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+              {t('glossary.back')}
+            </button>
+
+            {/* Header */}
+            <div className="text-center mb-8 py-6">
+              <h2 className="text-3xl font-bold text-gray-800 mb-3">
+                {t('pileup.title')}
+              </h2>
+              <p className="text-gray-600 max-w-xl mx-auto">
+                {t('pileup.description')}
+              </p>
+            </div>
+
+            {/* Pile-up scenario cards */}
+            <div className="grid gap-4 md:grid-cols-3">
+              {ALL_PILEUP_SCENARIOS.map((pileup) => (
+                <button
+                  key={pileup.id}
+                  onClick={() => setSelectedPileUp(pileup)}
+                  className={`p-4 rounded-xl border-2 text-left transition-all hover:shadow-lg ${
+                    selectedPileUp?.id === pileup.id
+                      ? 'border-orange-500 bg-orange-50'
+                      : 'border-gray-200 bg-white hover:border-orange-300'
+                  }`}
+                >
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className={`px-2 py-1 text-xs rounded-full font-medium ${
+                      pileup.difficulty === 'beginner'
+                        ? 'bg-green-100 text-green-700'
+                        : pileup.difficulty === 'intermediate'
+                          ? 'bg-yellow-100 text-yellow-700'
+                          : 'bg-red-100 text-red-700'
+                    }`}>
+                      {t(`pileup.${pileup.difficulty}`)}
+                    </span>
+                    <span className="text-xs text-gray-500">
+                      {pileup.rounds.length} {t('pileup.round')}
+                    </span>
+                  </div>
+                  <h3 className="font-bold text-gray-800 mb-1">
+                    {t(`pileup.scenarios.${pileup.difficulty}.title`)}
+                  </h3>
+                  <p className="text-sm text-gray-600">
+                    {t(`pileup.scenarios.${pileup.difficulty}.description`)}
+                  </p>
+                </button>
+              ))}
+            </div>
+
+            {/* Start button */}
+            {selectedPileUp && (
+              <div className="mt-8 flex justify-center">
+                <button
+                  onClick={handleStartPileUp}
+                  className="px-8 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-lg
+                    transform hover:scale-105 transition-all duration-200 shadow-md hover:shadow-lg"
+                >
+                  {t('controls.startPractice')}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Pile-Up Practice View */}
+        {view === 'pileup-practice' && selectedPileUp && (
+          <div className="h-[calc(100vh-80px)]">
+            <PileUpScene
+              scenario={selectedPileUp}
+              onComplete={handlePileUpComplete}
+              onBack={handleBackFromPileUp}
+            />
+          </div>
         )}
       </main>
 

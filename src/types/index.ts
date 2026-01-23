@@ -404,3 +404,129 @@ export interface OperatorConfig {
   /** Current state */
   state: 'idle' | 'transmitting' | 'listening' | 'thinking';
 }
+
+// ============================================================================
+// PILE-UP MODE
+// ============================================================================
+
+/**
+ * Pile-up difficulty level
+ */
+export type PileUpDifficulty = 'beginner' | 'intermediate' | 'advanced';
+
+/**
+ * A station calling in a pile-up
+ */
+export interface PileUpCaller {
+  /** Unique ID for this caller */
+  id: string;
+
+  /** Full callsign */
+  callsign: string;
+
+  /** Callsign as heard (may be partial due to QRM/QSB) */
+  heardCallsign: string;
+
+  /** Signal strength 1-5 (affects clarity) */
+  signalStrength: number;
+
+  /** Whether this station has QSB (fading) */
+  hasQsb: boolean;
+
+  /** Timing offset in ms (for overlap simulation) */
+  timingOffset: number;
+
+  /** The transmission text */
+  text: string;
+
+  /** Whether this caller has been worked already */
+  worked: boolean;
+
+  /** Signal report to give this station */
+  signalReport: string;
+}
+
+/**
+ * A round in a pile-up (multiple stations calling)
+ */
+export interface PileUpRound {
+  /** Round number */
+  round: number;
+
+  /** Callers in this round */
+  callers: PileUpCaller[];
+
+  /** Hint for which station to pick (optional) */
+  hint?: string;
+
+  /** Explanation shown after round (watch mode) */
+  explanation?: string;
+}
+
+/**
+ * Pile-up scenario definition
+ */
+export interface PileUpScenario {
+  /** Unique identifier */
+  id: string;
+
+  /** Display title */
+  title: string;
+
+  /** Brief description */
+  description: string;
+
+  /** Difficulty level */
+  difficulty: PileUpDifficulty;
+
+  /** Estimated duration in minutes */
+  duration: number;
+
+  /** Learning objectives */
+  objectives: string[];
+
+  /** Q-groups that will be practiced */
+  qGroupsCovered: string[];
+
+  /** User's role description */
+  userRole: string;
+
+  /** Band/frequency context */
+  frequency: string;
+
+  /** Rounds of pile-up activity */
+  rounds: PileUpRound[];
+}
+
+/**
+ * State for pile-up mode
+ */
+export interface PileUpState {
+  /** Currently loaded pile-up scenario */
+  scenario: PileUpScenario | null;
+
+  /** Current round index */
+  currentRound: number;
+
+  /** Currently selected caller ID */
+  selectedCallerId: string | null;
+
+  /** Stations successfully worked */
+  workedStations: string[];
+
+  /** User's response for current exchange */
+  userResponse: string;
+
+  /** Phase of current round */
+  phase: 'listening' | 'selecting' | 'responding' | 'confirming' | 'complete';
+
+  /** Score tracking */
+  correctSelections: number;
+  totalAttempts: number;
+
+  /** Whether pile-up is complete */
+  isComplete: boolean;
+
+  /** Feedback messages */
+  feedback: string[];
+}
