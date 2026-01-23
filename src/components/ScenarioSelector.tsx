@@ -50,6 +50,7 @@ export function ScenarioSelector({
       'roundtable-qso': 'roundtableQso',
       '80m-evening-qso': 'eightyMeterEveningQso',
       '160m-nighttime-qso': 'topBandNighttimeQso',
+      '20m-degrading-qso': 'twentyMeterDegradingQso',
     };
     return keyMap[id] || id;
   };

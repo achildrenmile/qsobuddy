@@ -87,6 +87,10 @@
     "topBandNighttimeQso": {
       "title": "160m Nacht-QSO",
       "description": "Lerne den geduldigen, sorgfältigen Betriebsstil für 160 Meter - das \"Top Band\". Übe das Arbeiten sehr schwacher Signale, den Umgang mit hohem Rauschpegel und den Austausch wesentlicher Informationen unter schwierigen Bedingungen."
+    },
+    "twentyMeterDegradingQso": {
+      "title": "20m QSO mit schlechter werdenden Bedingungen",
+      "description": "Lerne dich anzupassen wenn die Bandbedingungen während eines QSOs schlechter werden. Starte mit guten Signalen, erlebe graduelles Fading und Rauschen, passe deinen Kommunikationsstil an und beende professionell wenn die Bedingungen zu schwierig werden."
     }
   },
 
@@ -465,6 +469,15 @@
         "Bei Bedarf um Wiederholung bitten",
         "Austausche kurz aber vollständig halten",
         "Geduld bei schwachen Signalen üben"
+      ]
+    },
+    "twentyMeterDegradingQso": {
+      "objectives": [
+        "Anzeichen für schlechter werdende Bedingungen erkennen",
+        "Sprechgeschwindigkeit bei Bedarf anpassen",
+        "Entscheiden wann ein QSO beendet werden sollte",
+        "Unter schwierigen Bedingungen professionell abschließen",
+        "Passende Q-Gruppen für Bedingungen verwenden"
       ]
     }
   },
@@ -2705,6 +2718,175 @@
         "text": "[Signal schwindet wieder] [CALLSIGN]... 73... [NAME]... gutes... DX... G4TPB... QRT...",
         "hints": [],
         "explanation": "Arthur beendet gerade als das Signal wieder zu schwinden beginnt - perfektes Timing. Du hast einen erfolgreichen 160m Kontakt durch schwierige Bedingungen gemacht. Das ist die Magie von Topband - jedes QSO ist eine Leistung."
+      }
+    },
+    "20m-degrading-qso": {
+      "strong-cq": {
+        "text": "CQ CQ CQ, hier ist VK3BDX, Victor Kilo Drei Bravo Delta X-ray, rufe CQ zwanzig Meter und höre.",
+        "hints": [
+          "Das ist ein starkes, klares Signal aus Australien",
+          "VK3 ist das Präfix für Victoria, Australien",
+          "20 Meter ist großartig für Weitverbindungen",
+          "Das Signal ist gerade ausgezeichnet - 5 und 9"
+        ],
+        "explanation": "20 Meter (14 MHz) ist eines der beliebtesten KW-Bänder für DX (Weitverbindungen). Bei guten Bedingungen können Signale sehr stark sein. Diese VK3-Station in Melbourne kommt laut und klar."
+      },
+      "user-answers": {
+        "text": "VK3BDX, hier ist [CALLSIGN], [CALLSIGN_PHONETIC].",
+        "hints": [
+          "Das Signal ist stark, aber nutze Buchstabierung für einen DX-Kontakt",
+          "Adressiere die Station und gib dein Rufzeichen klar",
+          "Australien ist ein schöner DX-Fang von Europa!"
+        ],
+        "explanation": "Beim Beantworten eines DX-CQ immer Buchstabierung nutzen. Selbst bei starken Signalen kann sich die Ausbreitung schnell ändern, und die DX-Station arbeitet möglicherweise ein Pileup.",
+        "options": {
+          "correct-answer": {
+            "text": "VK3BDX, hier ist [CALLSIGN], [CALLSIGN_PHONETIC].",
+            "feedback": "Perfekt! Klar und mit Buchstabierung für die DX-Station."
+          },
+          "with-greeting": {
+            "text": "VK3BDX, guten Abend! Hier ist [CALLSIGN], [CALLSIGN_PHONETIC], ruft.",
+            "feedback": "Gut! Ein freundlicher Gruß ist bei starkem Signal immer willkommen."
+          },
+          "no-phonetics": {
+            "text": "VK3BDX, hier ist [CALLSIGN].",
+            "feedback": "Bei starkem Signal akzeptabel, aber Buchstabierung ist bei DX immer hilfreich."
+          }
+        }
+      },
+      "good-reply": {
+        "text": "[CALLSIGN], guten Abend! Du bist 5 und 9 plus in Melbourne. Tolles Signal! Name hier ist Bruce, Bravo Romeo Uniform Charlie Echo. Was ist dein QTH? VK3BDX.",
+        "hints": [
+          "5 und 9 plus bedeutet ausgezeichnete Signalstärke",
+          "Bruce in Melbourne hört dich sehr gut",
+          "Er fragt nach deinem Standort (QTH)",
+          "Das ist der Beginn eines netten Ragchews"
+        ],
+        "explanation": "Ein \"5 und 9 plus\" Rapport bedeutet dein Signal ist stark und klar mit extra Reserve. Das ist ideal für ein längeres QSO. Bruce ist freundlich und möchte plaudern - typisch für VK-Operatoren!"
+      },
+      "user-exchange": {
+        "text": "Bruce, du bist auch 5 und 9 hier - wunderschönes Signal aus Melbourne! Name ist [NAME] und QTH ist [QTH]. Erstes Mal VK3 gearbeitet. Zurück zu dir.",
+        "hints": [
+          "Gib einen Signalrapport, deinen Namen und QTH",
+          "Das Band ist jetzt gut - genieße den Kontakt!",
+          "Sei gesprächig solange die Bedingungen es erlauben"
+        ],
+        "explanation": "Bei ausgezeichneten Bedingungen kannst du einen entspannten Austausch haben. Rapport, Name und QTH sind die Basics. Zu erwähnen dass es dein erster VK3-Kontakt ist gibt eine persönliche Note.",
+        "options": {
+          "full-exchange": {
+            "text": "Bruce, du bist auch 5 und 9 hier - wunderschönes Signal aus Melbourne! Name ist [NAME] und QTH ist [QTH]. Erstes Mal VK3 gearbeitet. Zurück zu dir.",
+            "feedback": "Ausgezeichnet! Vollständiger Austausch mit Signalrapport, Name und QTH."
+          },
+          "shorter-exchange": {
+            "text": "Danke Bruce, 5 und 9 hier auch. Name ist [NAME], QTH [QTH]. VK3BDX von [CALLSIGN].",
+            "feedback": "Gut! Effizient aber vollständiger Austausch."
+          }
+        }
+      },
+      "first-fade": {
+        "text": "[Leichtes Flattern auf dem Signal] Schön dich zu arbeiten [NAME]! Also du bist in [QTH]... [kurzer Schwund] ...das ist ein ordentlicher Pfad. Ich laufe 100 Watt auf eine 3-Element Yagi. Bekomme jetzt etwas QSB hier... du bist runter auf etwa 5 und 7. Wie kopierst du? VK3BDX.",
+        "hints": [
+          "Beachte das leichte Flattern - QSB beginnt",
+          "Signal ist von 5-9+ auf 5-7 gefallen",
+          "Bruce bemerkt die sich ändernden Bedingungen",
+          "Das Band beginnt sich zu verändern"
+        ],
+        "explanation": "QSB (Schwund) beginnt oft subtil. Bruce bemerkt die Änderung und meldet dass dein Signal gefallen ist. Das ist ein Warnsignal dass die Bedingungen weiter nachlassen könnten. 20m kann sich schnell ändern!"
+      },
+      "user-acknowledges-qsb": {
+        "text": "QSL Bruce, du hast auch etwas QSB hier - du warst 5-9 aber jetzt etwa 5-7. Noch gute Aufnahme aber. Ich laufe auch 100 Watt. Das Band scheint sich zu verändern. [CALLSIGN].",
+        "hints": [
+          "Berichte auch über das QSB das du beobachtest",
+          "Aktualisiere deinen Signalrapport für ihn",
+          "Halte den Austausch am Laufen - Bedingungen könnten schlechter werden"
+        ],
+        "explanation": "Wenn sich Bedingungen ändern ist es wichtig das anzuerkennen. Das hilft beiden Operatoren einzuschätzen wie viel Zeit sie noch für das QSO haben könnten.",
+        "options": {
+          "acknowledge-qsb": {
+            "text": "QSL Bruce, du hast auch etwas QSB hier - du warst 5-9 aber jetzt etwa 5-7. Noch gute Aufnahme. Laufe hier auch 100 Watt. Band scheint sich zu verändern. [CALLSIGN].",
+            "feedback": "Gut! Das QSB anerkennen und den Austausch fortsetzen solange es geht."
+          },
+          "brief-acknowledgment": {
+            "text": "Roger Bruce, bemerke auch QSB hier. Du bist 5-7 jetzt. Noch lesbar. [CALLSIGN].",
+            "feedback": "Gut - kürzer halten wenn sich Bedingungen ändern ist klug."
+          },
+          "ignore-qsb": {
+            "text": "Danke Bruce, schön dich zu arbeiten! Welche Antennen hast du? Kommen.",
+            "feedback": "Du solltest das QSB anerkennen - es ist wichtig Bedingungsberichte mit DX-Stationen zu teilen."
+          }
+        }
+      },
+      "conditions-worsen": {
+        "text": "[Signal schwindet mehr, etwas Rauschen] [CALLSIGN]... QSL wegen QSB... [Schwund]... du bist runter auf etwa... 4 mal 5 jetzt... bekomme auch etwas QRN hier... [Statik-Krachen]... Gewitter im Norden... müssen vielleicht... QRS... wenn das so weitergeht... VK3... BDX...",
+        "hints": [
+          "Signal ist deutlich gefallen - 4 mal 5",
+          "QRN (atmosphärisches Rauschen) kommt zum Problem dazu",
+          "Bruce schlägt vor QRS (langsamer) könnte nötig sein",
+          "Das QSO wird schwieriger"
+        ],
+        "explanation": "Mehrere Faktoren beeinflussen jetzt das QSO: QSB (Schwund), QRN (atmosphärisches Rauschen von Gewittern) und schwächer werdende Signale. Wenn sich Bedingungen so verschlechtern ist es Zeit über Beenden nachzudenken oder zumindest den Austausch zu vereinfachen."
+      },
+      "user-decides": {
+        "text": "VK3BDX... Bruce... QSL... du bist auch 4 mal 5 hier... mit QSB... schlage vor wir tauschen 73 solange wir noch kopieren können... [CALLSIGN]...",
+        "hints": [
+          "Bedingungen verschlechtern sich - erwäge abzuschließen",
+          "Es ist besser sauber zu beenden als den Kontakt zu verlieren",
+          "Schlage 73 vor solange ihr euch noch hören könnt",
+          "QRS (langsamer) könnte helfen, aber das Band schließt vielleicht"
+        ],
+        "explanation": "Eine wichtige Fähigkeit ist zu erkennen wann man abschließen sollte. Beenden solange man noch kopieren kann stellt sicher dass das QSO ordentlich abgeschlossen wird. Ein QSO verlängern zu wollen wenn das Band schließt resultiert oft in einem \"verlorenen\" Kontakt.",
+        "options": {
+          "suggest-closing": {
+            "text": "VK3BDX... Bruce... QSL... du bist auch 4 mal 5 hier mit QSB... schlage vor wir tauschen 73 solange wir noch kopieren... [CALLSIGN]...",
+            "feedback": "Kluge Entscheidung! Beenden während du noch lesbare Aufnahme hast stellt ein vollständiges QSO sicher."
+          },
+          "try-qrs": {
+            "text": "VK3BDX... Bruce... kopiert... werde QRS... du bist 4 mal 5... versuchen wir weiterzumachen... [CALLSIGN]...",
+            "feedback": "Du kannst es versuchen, aber sei bereit schnell abzuschließen wenn es schlechter wird."
+          },
+          "keep-going": {
+            "text": "VK3BDX, Bruce, ja bekomme auch QSB hier. Also erzähl mir von deinem Stations-Setup! Welches Gerät fährst du?",
+            "feedback": "Keine gute Wahl - das Band schließt schnell. Ausgedehnter Chat jetzt riskiert das QSO komplett zu verlieren."
+          }
+        }
+      },
+      "bruce-agrees": {
+        "text": "[Schwaches Signal, schwankend] [CALLSIGN]... QSL... gute Idee... [Schwund]... Band geht definitiv zu... danke für das QSO... [NAME]... schön zu arbeiten... [QTH]... 73 und hoffe... dich wieder zu erreichen... wenn Bedingungen besser sind... VK3... BDX... [Statik]...",
+        "hints": [
+          "Bruce stimmt zu dass es Zeit ist abzuschließen",
+          "Er drückt Dank aus solange er kann",
+          "Signal ist schwach aber noch hörbar",
+          "Tausche jetzt 73 bevor es komplett schwindet"
+        ],
+        "explanation": "Bruce stimmt zu dass die Bedingungen nachlassen und es Zeit ist abzuschließen. Er quetscht Dank rein und hofft dich wieder zu arbeiten. Das ist professioneller Betrieb - erkennen wann man würdevoll beenden sollte anstatt gegen das Band zu kämpfen."
+      },
+      "user-closing": {
+        "text": "VK3BDX... Bruce... 73... danke für das QSO... gutes DX... [CALLSIGN]... Ende...",
+        "hints": [
+          "Halte es kurz - Bedingungen sind schlecht",
+          "Wesentliche Elemente: deren Rufzeichen, 73, dein Rufzeichen",
+          "Riskiere keine lange Sendung die vielleicht nicht durchkommt"
+        ],
+        "explanation": "Beim Abschluss unter schlechter werdenden Bedingungen sei kurz. Bringe die wesentlichen Elemente durch: sie anerkennen, 73 senden und dein Rufzeichen geben. Ein langatmiger Abschluss riskiert im QSB verloren zu gehen.",
+        "options": {
+          "quick-73": {
+            "text": "VK3BDX... Bruce... 73... danke... gutes DX... [CALLSIGN]...",
+            "feedback": "Perfekt! Kurzer aber vollständiger Abschluss solange du noch Aufnahme hast."
+          },
+          "with-hope": {
+            "text": "VK3BDX... 73 Bruce... hoffe dich wieder zu arbeiten... [CALLSIGN] Ende...",
+            "feedback": "Gut - schneller Abschluss mit Hoffnung auf zukünftigen Kontakt."
+          },
+          "too-long": {
+            "text": "VK3BDX, Bruce, es war wirklich toll dich zu arbeiten trotz der Bedingungen! Danke so sehr für das nette QSO. Hoffe dich wieder zu erreichen wenn 20m in besserer Form ist. 73 und alles Gute nach Melbourne!",
+            "feedback": "Zu lang! Bei nachlassenden Bedingungen halte es kurz oder riskiere dass deine 73 nicht durchkommen."
+          }
+        }
+      },
+      "final-73": {
+        "text": "[Sehr schwach, kaum hörbar] ...[CALLSIGN]... 73... [NAME]... VK3... [schwindet ins Rauschen]...",
+        "hints": [],
+        "explanation": "Bruce bringt seine letzten 73 durch gerade als das Band schließt. Perfektes Timing! Du hast ein ordentliches QSO trotz schlechter werdender Bedingungen abgeschlossen. Genau so geht man mit einem schließenden Band um - es erkennen, sich anpassen und würdevoll beenden. Viele Operatoren halten zu lange durch und enden mit einem unvollständigen Kontakt."
       }
     }
   }
