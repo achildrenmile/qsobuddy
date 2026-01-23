@@ -67,6 +67,10 @@
     "maydayQso": {
       "title": "MAYDAY Notruf",
       "description": "Lerne wie du korrekt reagierst wenn du einen MAYDAY-Notruf hörst. Übe sofortiges Erkennen, richtige Bestätigung, nur wesentliche Fragen stellen und Frequenzdisziplin einhalten."
+    },
+    "silentEmergencyQso": {
+      "title": "Notfall im Gange - Schweigen",
+      "description": "Lerne zu erkennen wann ein Notfall bereits im Gange ist und verstehe dass Schweigen die richtige Reaktion ist. Übe die Disziplin NICHT zu senden wenn du auf aktiven Notfallverkehr stößt."
     }
   },
 
@@ -400,6 +404,15 @@
         "Den MAYDAY-Ruf korrekt bestätigen",
         "Nur wesentliche Fragen stellen",
         "Frequenzdisziplin einhalten"
+      ]
+    },
+    "silentEmergencyQso": {
+      "objectives": [
+        "Bereits laufenden Notfallverkehr erkennen",
+        "Verstehen dass Schweigen die richtige Reaktion ist",
+        "Wissen dass man nicht bestätigt außer wenn gebeten",
+        "Entscheiden ob mithören oder Frequenzwechsel",
+        "Rechtliche und ethische Verantwortung verstehen"
       ]
     }
   },
@@ -1594,6 +1607,161 @@
           "too-casual": {
             "text": "Puh, zum Glück ist das vorbei! Also Leute, wir können jetzt wieder normal weitermachen...",
             "feedback": "Behalte professionelles Auftreten auch wenn der Notfall beendet ist."
+          }
+        }
+      }
+    },
+    "silent-emergency-qso": {
+      "tune-in": {
+        "text": "[Du drehst auf 14.300 MHz und hörst Verkehr bereits im Gange...]",
+        "hints": [
+          "Du hast gerade auf diese Frequenz gedreht",
+          "Es ist bereits Verkehr im Gange",
+          "Höre erst zu bevor du etwas tust"
+        ],
+        "explanation": "Beim Drehen auf jede Frequenz ist die erste Regel: Zuhören. Sende niemals ohne erst zu verstehen was auf der Frequenz passiert.",
+        "options": {
+          "listen": {
+            "text": "[Hör zu was gesagt wird...]",
+            "feedback": "Gut. Immer erst zuhören bevor du sendest."
+          }
+        }
+      },
+      "emergency-traffic-1": {
+        "text": "...verstanden, N7EMR. Rettungshubschrauber ist in 10 Minuten da. Bestätige dass Patient noch bei Bewusstsein und atmend. Halte diese Frequenz frei nur für Notfallverkehr.",
+        "hints": [
+          "Das ist eindeutig Notfallverkehr",
+          "\"Rettungshubschrauber\" und \"Patient\" deuten auf medizinischen Notfall hin",
+          "\"Halte diese Frequenz frei\" ist eine direkte Anweisung"
+        ],
+        "explanation": "Du hast auf einen aktiven Notfall gedreht. Die Schlüsselwörter \"Rettungshubschrauber\", \"Patient\" und \"Frequenz freihalten\" sagen dir sofort dass das kein normaler Verkehr ist."
+      },
+      "emergency-traffic-2": {
+        "text": "W6MED, N7EMR. Bestätigt, Patient bei Bewusstsein aber schwach. Blutung unter Kontrolle. GPS-Koordinaten bestätigt 47.4521 Nord, 12.7634 Ost. Warte auf Hubschrauber. N7EMR.",
+        "hints": [
+          "Das ist eine koordinierte Notfallreaktion",
+          "Medizinische Informationen werden weitergegeben",
+          "GPS-Koordinaten deuten auf Bergrettung hin"
+        ],
+        "explanation": "Das ist ein ernsthafter Notfall - wahrscheinlich eine Bergrettung mit medizinischer Evakuierung. Zwei Stationen koordinieren. Du bist ein Dritter der gerade eingedreht hat."
+      },
+      "user-decision-1": {
+        "text": "[Was machst du?]",
+        "hints": [
+          "Sie haben nicht um zusätzliche Stationen gebeten",
+          "Die Frequenz ist klar als nur für Notfall markiert",
+          "Deine Sendung würde kritischen Verkehr unterbrechen",
+          "Schweigen ist die richtige Reaktion"
+        ],
+        "explanation": "Das ist die Kernlektion: wenn du auf einen aktiven Notfall triffst, NICHT SENDEN außer wenn ausdrücklich gebeten. Jede Sendung von dir könnte lebensrettende Kommunikation stören.",
+        "options": {
+          "stay-silent": {
+            "text": "[Völlig schweigen - nicht senden]",
+            "feedback": "RICHTIG! Schweigen ist genau die richtige Reaktion. Du wurdest nicht um Hilfe gebeten."
+          },
+          "offer-help": {
+            "text": "W6MED, N7EMR, hier ist [CALLSIGN]. Bin gerade eingedreht. Kann ich helfen?",
+            "feedback": "NEIN! Du wurdest nicht angefordert. Deine Sendung unterbricht kritischen Notfallverkehr."
+          },
+          "ask-whats-happening": {
+            "text": "Was ist los? Hier ist [CALLSIGN], ich habe gerade Notfallverkehr gehört.",
+            "feedback": "NEIN! Frage niemals nach Informationen während eines aktiven Notfalls. Du störst."
+          },
+          "qrl": {
+            "text": "QRL? Ist diese Frequenz belegt?",
+            "feedback": "NEIN! Sie ist offensichtlich für einen Notfall belegt. QRL ist nicht nötig - Schweigen schon."
+          }
+        }
+      },
+      "more-traffic": {
+        "text": "N7EMR, W6MED. Verstanden. Hubschraufer-Rufzeichen ist LifeFlight 7. Sie werden dich auf 123.05 kontaktieren wenn sie über dir sind. Weiter auf dieser Frequenz als Backup hören. W6MED.",
+        "hints": [
+          "Der Notfall wird professionell gehandhabt",
+          "Sie haben Hubschrauber-Koordination",
+          "Sie verwenden korrekte Verfahren"
+        ],
+        "explanation": "Der Notfall wird von Stationen gehandhabt die wissen was sie tun. Sie haben Hubschrauber-Kontakt, Backup-Frequenzen und Koordination. Es gibt nichts was du beitragen könntest."
+      },
+      "user-decision-2": {
+        "text": "[Der Notfall geht weiter. Was machst du jetzt?]",
+        "hints": [
+          "Du kannst entweder still mithören oder leise gehen",
+          "Beides ist akzeptabel - aber keine Sendung in beiden Fällen",
+          "Kündige nie an dass du gehst während eines Notfalls"
+        ],
+        "explanation": "Deine Optionen sind: (1) weiter still mithören falls doch noch Hilfe gebraucht wird, oder (2) leise die Frequenz wechseln. Beides ist richtig. Was NICHT richtig ist, ist jede Sendung.",
+        "options": {
+          "continue-silent": {
+            "text": "[Weiter schweigen und mithören]",
+            "feedback": "Richtig. Weiter still mithören falls sie doch zusätzliche Hilfe brauchen."
+          },
+          "change-frequency": {
+            "text": "[Leise auf eine andere Frequenz wechseln]",
+            "feedback": "Auch richtig. Wenn du keinen Grund hast zu bleiben, ist leises Frequenzwechseln angemessen."
+          },
+          "announce-leaving": {
+            "text": "Stationen auf Frequenz, [CALLSIGN] wechselt auf andere Frequenz.",
+            "feedback": "NEIN! Kündige nichts an. Wechsel einfach leise die Frequenz. Keine Sendung nötig."
+          }
+        }
+      },
+      "emergency-continues": {
+        "text": "W6MED, N7EMR. Ich höre den Hubschrauber näher kommen. Patient ist bereit für Evakuierung. Melde wenn Übergabe abgeschlossen. N7EMR.",
+        "hints": [
+          "Die Rettung verläuft gut",
+          "Hilfe kommt an",
+          "Immer noch keine Notwendigkeit für zusätzliche Stationen"
+        ],
+        "explanation": "Der Notfall nähert sich einem erfolgreichen Abschluss. Die Profis haben alles unter Kontrolle. Dein fortgesetztes Schweigen war die ganze Zeit über die richtige Handlung."
+      },
+      "user-decision-3": {
+        "text": "[Der Hubschrauber kommt an. Was machst du?]",
+        "hints": [
+          "Der Notfall ist noch nicht vorbei",
+          "Patientenübergabe muss noch passieren",
+          "Bleib still bis die Frequenz freigegeben wird"
+        ],
+        "explanation": "Auch wenn es gut läuft, ist der Notfall nicht vorbei bis die koordinierenden Stationen es für beendet erklären. Behalte deine Disziplin.",
+        "options": {
+          "still-silent": {
+            "text": "[Schweigen bewahren - der Notfall ist noch aktiv]",
+            "feedback": "Richtig! Der Notfall ist nicht vorbei bis sie es sagen. Schweigen bewahren."
+          },
+          "congratulate": {
+            "text": "Super gemacht alle! Freut mich dass die Rettung gut läuft!",
+            "feedback": "NEIN! Das ist nicht der Zeitpunkt für Kommentare. Der Notfall ist noch im Gange."
+          }
+        }
+      },
+      "emergency-complete": {
+        "text": "W6MED, N7EMR. Patient erfolgreich an LifeFlight 7 übergeben. Sie sind unterwegs zum Krankenhaus. Notfallverkehr auf dieser Frequenz beendet. Danke an alle Stationen die die Frequenz freigehalten haben. 14.300 ist jetzt für normalen Betrieb freigegeben. N7EMR Ende.",
+        "hints": [
+          "\"Notfallverkehr beendet\" - offizielles Ende",
+          "\"Frequenz freigegeben für normalen Betrieb\" - du darfst jetzt senden",
+          "Sie haben Stationen gedankt die freigehalten haben - das schließt dich ein"
+        ],
+        "explanation": "Der Notfall ist offiziell vorbei. Die Frequenz ist freigegeben. Beachte dass sie \"allen Stationen die die Frequenz freigehalten haben\" gedankt haben - dein Schweigen wurde bemerkt und geschätzt."
+      },
+      "user-final": {
+        "text": "[Der Notfall ist vorbei. Die Frequenz ist jetzt frei.]",
+        "hints": [
+          "Die Frequenz ist jetzt freigegeben",
+          "Eine kurze Bestätigung ist optional aber akzeptabel",
+          "Oder einfach weitermachen ohne Kommentar"
+        ],
+        "explanation": "Du hast erfolgreich die wichtigste Fähigkeit in der Notfallkommunikation geübt: zu wissen wann man NICHT sendet. Dein Schweigen hat lebensrettende Kommunikation ohne Störung ermöglicht. Diese Disziplin rettet Leben.",
+        "options": {
+          "brief-thanks": {
+            "text": "N7EMR, W6MED, gut gemacht. [CALLSIGN] hat mitgehört. Freut mich dass es geklappt hat.",
+            "feedback": "Jetzt angemessen da der Notfall vorbei ist. Kurze Bestätigung ist in Ordnung."
+          },
+          "just-move-on": {
+            "text": "[Nichts sagen - einfach mit normalem Betrieb fortfahren oder Frequenz wechseln]",
+            "feedback": "Auch gut. Keine Bestätigung ist erforderlich. Du kannst einfach weitermachen."
+          },
+          "long-comment": {
+            "text": "Das war spannend! Ich habe die ganze Zeit zugehört. Erzählt mir was passiert ist...",
+            "feedback": "Frag nicht nach einer Zusammenfassung. Die Operatoren sind erschöpft. Halte jeden Kommentar kurz oder sag nichts."
           }
         }
       }
