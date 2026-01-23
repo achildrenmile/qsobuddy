@@ -175,6 +175,10 @@
     "noCurrentStep": "Kein aktueller Schritt"
   },
   "validation": {
+    "emptyResponse": "Bitte gib eine Antwort ein",
+    "tooLong": "Antwort ist zu lang",
+    "rateLimited": "Zu viele Eingaben - bitte langsamer",
+    "invalidState": "Kann keine Antwort im aktuellen Zustand senden",
     "includeCallsign": "Gib das Rufzeichen der Station an, die du rufst",
     "startWithCallsign": "Beginne mit deren Rufzeichen: {{callsign}}",
     "useThisIs": "Verwende \"hier ist\" vor deinem Rufzeichen",

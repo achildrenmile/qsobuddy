@@ -4,10 +4,12 @@
  * Text input for free mode responses.
  * Shows validation feedback and suggestions.
  * All text is localized.
+ * Includes input sanitization and length limits.
  */
 
 import { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { INPUT_LIMITS, sanitizeInput } from '../utils/validation';
 
 interface FreeInputProps {
   onSubmit: (input: string) => {
@@ -42,9 +44,10 @@ export function FreeInput({
   }, [disabled]);
 
   const handleSubmit = () => {
-    if (!input.trim() || disabled) return;
+    const sanitized = sanitizeInput(input);
+    if (!sanitized || disabled) return;
 
-    const result = onSubmit(input.trim());
+    const result = onSubmit(sanitized);
 
     if (!result.isValid) {
       setFeedback({
@@ -69,6 +72,14 @@ export function FreeInput({
     }
   };
 
+  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const value = e.target.value;
+    // Enforce max length
+    if (value.length <= INPUT_LIMITS.freeResponse) {
+      setInput(value);
+    }
+  };
+
   const handleKeyDown = (e: React.KeyboardEvent) => {
     // Submit on Enter (without Shift)
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -88,11 +99,12 @@ export function FreeInput({
         <textarea
           ref={inputRef}
           value={input}
-          onChange={(e) => setInput(e.target.value)}
+          onChange={handleInputChange}
           onKeyDown={handleKeyDown}
           placeholder={placeholder || t('scene.transmissionPlaceholder')}
           disabled={disabled}
           rows={2}
+          maxLength={INPUT_LIMITS.freeResponse}
           className={`
             w-full px-4 py-3 rounded-lg border-2
             text-gray-800 placeholder-gray-400
@@ -103,9 +115,13 @@ export function FreeInput({
           `}
         />
 
-        {/* Character indicator */}
-        <div className="absolute bottom-2 right-2 text-xs text-gray-400">
-          {input.length} {t('scene.chars')}
+        {/* Character indicator with limit */}
+        <div className={`absolute bottom-2 right-2 text-xs ${
+          input.length >= INPUT_LIMITS.freeResponse * 0.9
+            ? 'text-orange-500 font-medium'
+            : 'text-gray-400'
+        }`}>
+          {input.length}/{INPUT_LIMITS.freeResponse}
         </div>
       </div>
 

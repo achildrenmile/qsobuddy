@@ -175,6 +175,10 @@
     "noCurrentStep": "No current step"
   },
   "validation": {
+    "emptyResponse": "Please enter a response",
+    "tooLong": "Response is too long",
+    "rateLimited": "Too many submissions - please slow down",
+    "invalidState": "Cannot submit response in current state",
     "includeCallsign": "Include the callsign of the station you're calling",
     "startWithCallsign": "Start with their callsign: {{callsign}}",
     "useThisIs": "Use \"this is\" before your callsign",

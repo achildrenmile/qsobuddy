@@ -3,6 +3,7 @@
  *
  * Main hook for managing scenario state.
  * Provides all actions and state needed for the UI.
+ * Includes rate limiting and state protection.
  */
 
 import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
@@ -29,6 +30,8 @@ import {
   interpolateText,
 } from '../engine/ScenarioEngine';
 import { translateScenarioStep } from '../utils/scenarioTranslations';
+import { createRateLimiter, RATE_LIMITS } from '../utils/rateLimit';
+import { validateFreeResponse } from '../utils/validation';
 
 export interface UseScenarioReturn {
   // State
@@ -64,6 +67,11 @@ export function useScenario(): UseScenarioReturn {
 
   // Timer ref for auto-advance in watch mode
   const timerRef = useRef<number | null>(null);
+
+  // Rate limiters for different actions
+  const submissionLimiter = useRef(createRateLimiter(RATE_LIMITS.submission));
+  const hintLimiter = useRef(createRateLimiter(RATE_LIMITS.hint));
+  const restartLimiter = useRef(createRateLimiter(RATE_LIMITS.restart));
 
   // Clear timer on unmount
   useEffect(() => {
@@ -113,12 +121,30 @@ export function useScenario(): UseScenarioReturn {
     });
   }, []);
 
-  // Handle guided response
+  // Handle guided response (with rate limiting and state guards)
   const handleGuidedResponse = useCallback((optionId: string) => {
+    // Rate limit check
+    if (!submissionLimiter.current.checkAndRecord()) {
+      return { feedback: 'Rate limited - please slow down', isCorrect: false };
+    }
+
     let feedback = '';
     let isCorrect = false;
 
     setState((prev) => {
+      // State guard: only allow in guided mode with active scenario
+      if (prev.mode !== 'guided' || !prev.scenario || prev.isComplete) {
+        feedback = 'Invalid state for guided response';
+        return prev;
+      }
+
+      // State guard: must have a current user step
+      const currentStep = getCurrentStep(prev);
+      if (!currentStep || currentStep.speaker !== 'user') {
+        feedback = 'Not your turn to respond';
+        return prev;
+      }
+
       const result = processGuidedResponse(prev, optionId);
       feedback = result.feedback;
       isCorrect = result.isCorrect;
@@ -128,8 +154,29 @@ export function useScenario(): UseScenarioReturn {
     return { feedback, isCorrect };
   }, []);
 
-  // Handle free response
+  // Handle free response (with rate limiting, validation, and state guards)
   const handleFreeResponse = useCallback((input: string) => {
+    // Rate limit check
+    if (!submissionLimiter.current.checkAndRecord()) {
+      return {
+        errors: ['Rate limited - please slow down'],
+        warnings: [],
+        suggestions: [],
+        isValid: false,
+      };
+    }
+
+    // Input validation
+    const validation = validateFreeResponse(input);
+    if (!validation.isValid) {
+      return {
+        errors: validation.error ? [validation.error] : ['Invalid input'],
+        warnings: [],
+        suggestions: [],
+        isValid: false,
+      };
+    }
+
     let result = {
       errors: [] as string[],
       warnings: [] as string[],
@@ -138,7 +185,20 @@ export function useScenario(): UseScenarioReturn {
     };
 
     setState((prev) => {
-      const processed = processFreeResponse(prev, input);
+      // State guard: only allow in free mode with active scenario
+      if (prev.mode !== 'free' || !prev.scenario || prev.isComplete) {
+        result.errors = ['Invalid state for free response'];
+        return prev;
+      }
+
+      // State guard: must have a current user step
+      const currentStep = getCurrentStep(prev);
+      if (!currentStep || currentStep.speaker !== 'user') {
+        result.errors = ['Not your turn to respond'];
+        return prev;
+      }
+
+      const processed = processFreeResponse(prev, validation.sanitized);
       result = {
         errors: processed.errors,
         warnings: processed.warnings,
@@ -151,9 +211,27 @@ export function useScenario(): UseScenarioReturn {
     return result;
   }, []);
 
-  // Handle hint request
+  // Handle hint request (with rate limiting and state guards)
   const handleRequestHint = useCallback(() => {
-    setState((prev) => showNextHint(prev));
+    // Rate limit check
+    if (!hintLimiter.current.checkAndRecord()) {
+      return;
+    }
+
+    setState((prev) => {
+      // State guard: only allow with active scenario that's not complete
+      if (!prev.scenario || prev.isComplete) {
+        return prev;
+      }
+
+      // State guard: must have a current step with hints
+      const currentStep = getCurrentStep(prev);
+      if (!currentStep || !currentStep.hints || currentStep.hints.length === 0) {
+        return prev;
+      }
+
+      return showNextHint(prev);
+    });
   }, []);
 
   // Handle play toggle
@@ -174,9 +252,20 @@ export function useScenario(): UseScenarioReturn {
     []
   );
 
-  // Handle reset
+  // Handle reset (with rate limiting)
   const handleReset = useCallback(() => {
-    setState((prev) => resetScenario(prev));
+    // Rate limit check
+    if (!restartLimiter.current.checkAndRecord()) {
+      return;
+    }
+
+    setState((prev) => {
+      // State guard: only allow with loaded scenario
+      if (!prev.scenario) {
+        return prev;
+      }
+      return resetScenario(prev);
+    });
   }, []);
 
   // Interpolate text helper
