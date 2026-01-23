@@ -42,6 +42,7 @@ export function ScenarioSelector({
       'repeater-qso': 'repeaterQso',
       'satellite-qso': 'satelliteQso',
       'weak-signal-qso': 'weakSignalQso',
+      'pirate-station-qso': 'pirateStationQso',
     };
     return keyMap[id] || id;
   };

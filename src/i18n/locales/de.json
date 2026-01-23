@@ -55,6 +55,10 @@
     "weakSignalQso": {
       "title": "Schwaches Signal / Schlechte Bedingungen",
       "description": "Lerne den Umgang mit schwierigen QSOs bei schwachen Signalen und Schwund. Übe höfliches Nachfragen, den Umgang mit unvollständiger Aufnahme und professionelles Beenden bei schlechten Bedingungen."
+    },
+    "pirateStationQso": {
+      "title": "Unbekannte Station - Korrektes Beenden",
+      "description": "Lerne den Umgang mit Situationen, in denen sich eine andere Station nicht korrekt identifiziert. Übe das Anfordern von Rufzeichen und professionelles Beenden wenn keine ordnungsgemäße Identifikation erfolgt."
     }
   },
 
@@ -361,6 +365,15 @@
         "Unvollständige Aufnahme professionell handhaben",
         "Wissen wann man ein QSO wegen Bedingungen beenden sollte",
         "Schwierige QSOs würdevoll beenden"
+      ]
+    },
+    "pirateStationQso": {
+      "objectives": [
+        "Ordnungsgemäße Stationsidentifikation anfordern",
+        "Erkennen wenn keine Identifikation erfolgt",
+        "Ruhig und professionell beenden",
+        "Rechtliche Pflicht zur Identifikation verstehen",
+        "Konfrontation oder Belehrung vermeiden"
       ]
     }
   },
@@ -1105,6 +1118,149 @@
         "validation": {
           "include73": "Füge 73 beim Abschluss hinzu",
           "say73": "Sende 73 um ihnen alles Gute zu wünschen"
+        }
+      }
+    },
+    "pirate-station-qso": {
+      "unknown-call": {
+        "text": "Hey, ist jemand auf der Frequenz? Suche einen Kontakt hier.",
+        "hints": [
+          "Diese Station hat kein Rufzeichen genannt",
+          "Alle Amateurfunkstationen müssen sich mit ihrem Rufzeichen identifizieren",
+          "Du solltest um ordnungsgemäße Identifikation bitten bevor du fortfährst"
+        ],
+        "explanation": "Amateurfunkvorschriften verlangen, dass sich Stationen mit ihrem zugewiesenen Rufzeichen identifizieren. Eine Station die sich nicht korrekt identifiziert könnte unlizenziert sein oder die korrekten Verfahren nicht kennen."
+      },
+      "user-request-id": {
+        "text": "Rufende Station, bitte identifiziere dich mit deinem Rufzeichen. Hier ist [CALLSIGN].",
+        "hints": [
+          "Bitte sie ihr Rufzeichen anzugeben",
+          "QRZ bedeutet \"wer ruft?\"",
+          "Identifiziere dich auch selbst"
+        ],
+        "explanation": "Wenn sich eine Station nicht identifiziert, bitte höflich um das Rufzeichen. Das gibt ihr die Chance ihre Unterlassung zu korrigieren - es könnte ein neuer Operator sein der es vergessen hat.",
+        "options": {
+          "polite-request": {
+            "text": "Rufende Station, bitte identifiziere dich mit deinem Rufzeichen. Hier ist [CALLSIGN].",
+            "feedback": "Gut! Eine höfliche, professionelle Bitte um Identifikation."
+          },
+          "use-qrz": {
+            "text": "QRZ? Bitte gib dein Rufzeichen. Hier ist [CALLSIGN].",
+            "feedback": "Gute Verwendung von QRZ um Identifikation anzufordern."
+          },
+          "just-respond": {
+            "text": "Hallo, hier ist [CALLSIGN]. Wie ist dein Rufzeichen?",
+            "feedback": "Akzeptabel, wobei direkteres Fragen nach dem Rufzeichen bevorzugt wird."
+          }
+        },
+        "validation": {
+          "requestCallsign": "Fordere ihr Rufzeichen an",
+          "askToIdentify": "Bitte sie sich mit ihrem Rufzeichen zu identifizieren"
+        }
+      },
+      "other-no-id": {
+        "text": "Ja, hallo! Ich bin Mike. Wie heißt du? Gutes Signal hast du.",
+        "hints": [
+          "Die Station hat immer noch kein Rufzeichen genannt",
+          "Nur einen Namen zu nennen ist keine ordnungsgemäße Identifikation",
+          "Du solltest nochmals deutlich nach dem Rufzeichen fragen"
+        ],
+        "explanation": "Die Station hat einen Namen genannt aber immer noch kein Rufzeichen. Amateurfunkvorschriften verlangen Rufzeichenidentifikation, nicht nur Namen. Eine weitere klare Anfrage ist angemessen."
+      },
+      "user-request-again": {
+        "text": "Mike, ich brauche bitte dein Rufzeichen. Wie ist dein Amateurfunk-Rufzeichen? Hier ist [CALLSIGN].",
+        "hints": [
+          "Fordere das Rufzeichen noch einmal klar an",
+          "Bleibe ruhig und professionell",
+          "Vermeide Anschuldigungen oder Konfrontation"
+        ],
+        "explanation": "Gib ihnen noch eine klare Gelegenheit sich zu identifizieren. Manche Operatoren sind neu oder nervös. Bleibe professionell - Anschuldigungen sind nicht nötig.",
+        "options": {
+          "clear-request": {
+            "text": "Mike, ich brauche bitte dein Rufzeichen. Wie ist dein Amateurfunk-Rufzeichen? Hier ist [CALLSIGN].",
+            "feedback": "Klare und direkte Anfrage ohne konfrontativ zu sein."
+          },
+          "explain-why": {
+            "text": "Mike, bitte nenne dein Rufzeichen. Ich kann ohne ordnungsgemäße Identifikation nicht fortfahren. [CALLSIGN].",
+            "feedback": "Gut - zu erklären dass du nicht fortfahren kannst ist fair und professionell."
+          },
+          "accusatory": {
+            "text": "Bist du überhaupt lizenziert? Gib mir sofort dein Rufzeichen!",
+            "feedback": "Vermeide Anschuldigungen oder Forderungen. Bleibe ruhig und professionell."
+          }
+        }
+      },
+      "other-deflects": {
+        "text": "Ach, mach dir keine Sorgen darum. Lass uns einfach plaudern! Also, wo bist du?",
+        "hints": [
+          "Die Station weicht der Identifikation aus",
+          "Das ist ein klares Zeichen sich zurückzuziehen",
+          "Führe das QSO nicht ohne ordnungsgemäße ID fort"
+        ],
+        "explanation": "Die Station weicht der Identifikation bewusst aus. An diesem Punkt hast du deine Sorgfaltspflicht erfüllt. Es ist Zeit sich professionell zurückzuziehen."
+      },
+      "user-disengage": {
+        "text": "Es tut mir leid, ich kann ohne ordnungsgemäße Identifikation nicht fortfahren. [CALLSIGN] geht QRT auf diesem Kontakt.",
+        "hints": [
+          "Erkläre klar dass du nicht fortfahren kannst",
+          "Gib dein Rufzeichen an",
+          "Belehre oder beschuldige nicht",
+          "Beende einfach den Kontakt"
+        ],
+        "explanation": "Ein professioneller Abgang: erkläre dass du nicht fortfahren kannst, gib dein Rufzeichen und beende. Keine Belehrungen, keine Anschuldigungen, keine Drohungen. Du hast deine Verantwortung erfüllt.",
+        "options": {
+          "professional-exit": {
+            "text": "Es tut mir leid, ich kann ohne ordnungsgemäße Identifikation nicht fortfahren. [CALLSIGN] geht QRT auf diesem Kontakt.",
+            "feedback": "Perfekt! Professionell, klar und ohne Konfrontation."
+          },
+          "brief-exit": {
+            "text": "Kann ohne Rufzeichen nicht fortfahren. [CALLSIGN] Ende.",
+            "feedback": "Gut. Kurz und professionell."
+          },
+          "with-explanation": {
+            "text": "Ohne ordnungsgemäße Identifikation muss ich diesen Kontakt beenden. [CALLSIGN] QRT.",
+            "feedback": "Gut. Nennt den Grund klar ohne zu belehren."
+          },
+          "lecture": {
+            "text": "Du brauchst eine Lizenz um zu funken! Das ist illegal! Ich melde dich!",
+            "feedback": "Vermeide Belehrungen oder Drohungen. Beende einfach professionell."
+          }
+        },
+        "validation": {
+          "indicateEnding": "Zeige an dass du den Kontakt beendest",
+          "stateQRT": "Sage dass du QRT gehst oder den Kontakt beendest"
+        }
+      },
+      "other-reaction": {
+        "text": "Hey, komm schon! Sei nicht so...",
+        "hints": [
+          "Sie versuchen vielleicht das Gespräch fortzusetzen",
+          "Du hast deine Position bereits klargemacht",
+          "Antworte einfach nicht weiter"
+        ],
+        "explanation": "Die Station versucht vielleicht fortzufahren oder zu protestieren. Du hast dich bereits korrekt zurückgezogen. Es ist nicht nötig weiter zu antworten oder in eine Diskussion einzusteigen."
+      },
+      "user-silence": {
+        "text": "[Keine Antwort - schweige]",
+        "hints": [
+          "Du hast den Kontakt bereits korrekt beendet",
+          "Keine weitere Antwort ist nötig",
+          "Lass dich nicht in eine Diskussion ziehen"
+        ],
+        "explanation": "Du hast das professionell gehandhabt. Du hast mehrere Gelegenheiten zur Identifikation gegeben und dich dann ruhig zurückgezogen als keine erfolgte. Das ist genau der richtige Ansatz - keine Konfrontation, keine Belehrung, nur professioneller Funkbetrieb.",
+        "options": {
+          "stay-silent": {
+            "text": "[Schweigen - nicht antworten]",
+            "feedback": "Richtig! Du hast bereits korrekt beendet. Keine weitere Antwort ist nötig."
+          },
+          "repeat-close": {
+            "text": "[CALLSIGN] Ende, kein weiterer Kontakt.",
+            "feedback": "Akzeptabel wenn du das Bedürfnis hast es zu wiederholen, aber Schweigen ist auch in Ordnung."
+          },
+          "engage-again": {
+            "text": "Schau, ich versuche nur mich an die Regeln zu halten...",
+            "feedback": "Lass dich nicht wieder reinziehen. Du hast deine Position klargemacht. Schweige."
+          }
         }
       }
     }
