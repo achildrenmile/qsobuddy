@@ -46,7 +46,7 @@ export function ResponseSelector({
 
   return (
     <div className="space-y-3 py-4">
-      <div className="text-center text-sm text-slate-400 mb-2">
+      <div className="text-center text-sm text-gray-600 dark:text-slate-400 mb-2">
         {t('scene.chooseResponse')}
       </div>
 
@@ -55,8 +55,8 @@ export function ResponseSelector({
           const isSelected = selectedId === option.id;
           const showResult = selectedId !== null;
 
-          let borderColor = 'border-dark-border';
-          let bgColor = 'bg-dark-secondary hover:bg-dark-tertiary';
+          let borderColor = 'border-gray-300 dark:border-dark-border';
+          let bgColor = 'bg-white hover:bg-gray-50 dark:bg-dark-secondary dark:hover:bg-dark-tertiary';
 
           if (showResult && isSelected) {
             borderColor = isCorrect ? 'border-green-500' : 'border-orange-500';
@@ -90,7 +90,7 @@ export function ResponseSelector({
                       ? isCorrect
                         ? 'border-green-500 bg-green-500'
                         : 'border-orange-500 bg-orange-500'
-                      : 'border-slate-500'
+                      : 'border-gray-400 dark:border-slate-500'
                     }
                   `}
                 >
@@ -115,7 +115,7 @@ export function ResponseSelector({
 
                 {/* Response text */}
                 <div className="flex-1">
-                  <div className="text-slate-200 text-sm md:text-base">
+                  <div className="text-gray-800 dark:text-slate-200 text-sm md:text-base">
                     {interpolate(option.text)}
                   </div>
                 </div>

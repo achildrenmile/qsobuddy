@@ -33,7 +33,7 @@ export function ControlBar({
   const { t } = useTranslation();
 
   return (
-    <div className="flex items-center justify-center gap-2 sm:gap-4 py-3 sm:py-4 px-4 sm:px-6 bg-dark-tertiary border-t border-dark-border">
+    <div className="flex items-center justify-center gap-2 sm:gap-4 py-3 sm:py-4 px-4 sm:px-6 bg-gray-100 dark:bg-dark-tertiary border-t border-gray-200 dark:border-dark-border">
       {/* Watch mode controls */}
       {mode === 'watch' && !isComplete && (
         <>
@@ -67,7 +67,7 @@ export function ControlBar({
             <button
               onClick={onAdvance}
               className="flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg font-medium
-                bg-slate-600 hover:bg-slate-500 active:bg-slate-400 text-slate-100 transition-colors min-h-[44px]"
+                bg-gray-500 hover:bg-gray-600 active:bg-gray-700 dark:bg-slate-600 dark:hover:bg-slate-500 dark:active:bg-slate-400 text-white dark:text-slate-100 transition-colors min-h-[44px]"
             >
               <StepIcon />
               <span className="hidden xs:inline">{t('controls.next')}</span>
@@ -86,7 +86,7 @@ export function ControlBar({
             transition-colors min-h-[44px]
             ${hasMoreHints
               ? 'bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white'
-              : 'bg-slate-700 text-slate-500 cursor-not-allowed'
+              : 'bg-gray-300 dark:bg-slate-700 text-gray-500 dark:text-slate-500 cursor-not-allowed'
             }
           `}
         >
@@ -96,7 +96,7 @@ export function ControlBar({
       )}
 
       {/* Mode indicator - hidden on very small screens */}
-      <div className="ml-auto hidden sm:flex items-center gap-2 text-sm text-slate-400">
+      <div className="ml-auto hidden sm:flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400">
         <ModeIcon mode={mode} />
         <span>{t(`modes.${mode}.name`)}</span>
       </div>

@@ -55,7 +55,7 @@ export function QGroupTooltip({ code, children, onLearn }: QGroupTooltipProps) {
     <span className="relative inline-block" ref={tooltipRef}>
       <button
         type="button"
-        className="font-bold text-blue-400 hover:text-blue-300 active:text-blue-200 underline decoration-dotted cursor-help min-h-[44px] min-w-[44px] inline-flex items-center justify-center -m-2 p-2"
+        className="font-bold text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300 active:text-blue-400 dark:active:text-blue-200 underline decoration-dotted cursor-help min-h-[44px] min-w-[44px] inline-flex items-center justify-center -m-2 p-2"
         onClick={() => {
           setIsOpen(!isOpen);
           if (onLearn) onLearn(code);
@@ -101,11 +101,11 @@ export function QGroupPopup({ definition, code, onClose }: QGroupPopupProps) {
   const examples = t(`qGroups.${code}.examples`, { returnObjects: true, defaultValue: definition.examples }) as string[];
 
   return (
-    <div className="bg-dark-secondary rounded-lg shadow-xl border border-dark-border p-3 sm:p-4 text-left">
+    <div className="bg-white dark:bg-dark-secondary rounded-lg shadow-xl border border-gray-200 dark:border-dark-border p-3 sm:p-4 text-left">
       {/* Header */}
       <div className="flex items-center justify-between gap-2 mb-2">
         <div className="flex items-center gap-2">
-          <span className="font-mono font-bold text-base sm:text-lg text-blue-400">
+          <span className="font-mono font-bold text-base sm:text-lg text-blue-600 dark:text-blue-400">
             {code}
           </span>
           <span
@@ -113,8 +113,8 @@ export function QGroupPopup({ definition, code, onClose }: QGroupPopupProps) {
               definition.frequency === 'common'
                 ? 'bg-green-500/20 text-green-400'
                 : definition.frequency === 'occasional'
-                  ? 'bg-yellow-500/20 text-yellow-400'
-                  : 'bg-slate-600 text-slate-300'
+                  ? 'bg-yellow-500/20 text-yellow-600 dark:text-yellow-400'
+                  : 'bg-gray-200 dark:bg-slate-600 text-gray-600 dark:text-slate-300'
             }`}
           >
             {t(`qGroups.${definition.frequency}`)}
@@ -124,7 +124,7 @@ export function QGroupPopup({ definition, code, onClose }: QGroupPopupProps) {
         {onClose && (
           <button
             onClick={onClose}
-            className="sm:hidden p-1 text-slate-400 hover:text-slate-200 min-h-[44px] min-w-[44px] flex items-center justify-center -m-2"
+            className="sm:hidden p-1 text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200 min-h-[44px] min-w-[44px] flex items-center justify-center -m-2"
             aria-label={t('help.close')}
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -136,31 +136,31 @@ export function QGroupPopup({ definition, code, onClose }: QGroupPopupProps) {
 
       {/* Question form */}
       <div className="mb-2">
-        <div className="text-xs text-slate-500 uppercase tracking-wide">
+        <div className="text-xs text-gray-500 dark:text-slate-500 uppercase tracking-wide">
           {t('qGroups.asQuestion')}
         </div>
-        <div className="text-sm text-slate-200">{question}</div>
+        <div className="text-sm text-gray-800 dark:text-slate-200">{question}</div>
       </div>
 
       {/* Statement form */}
       <div className="mb-3">
-        <div className="text-xs text-slate-500 uppercase tracking-wide">
+        <div className="text-xs text-gray-500 dark:text-slate-500 uppercase tracking-wide">
           {t('qGroups.asStatement')}
         </div>
-        <div className="text-sm text-slate-200">{statement}</div>
+        <div className="text-sm text-gray-800 dark:text-slate-200">{statement}</div>
       </div>
 
       {/* Explanation */}
-      <div className="text-sm text-slate-300 bg-dark-tertiary rounded p-2 mb-2">
+      <div className="text-sm text-gray-700 dark:text-slate-300 bg-gray-100 dark:bg-dark-tertiary rounded p-2 mb-2">
         {explanation}
       </div>
 
       {/* Examples */}
       <div>
-        <div className="text-xs text-slate-500 uppercase tracking-wide mb-1">
+        <div className="text-xs text-gray-500 dark:text-slate-500 uppercase tracking-wide mb-1">
           {t('qGroups.examples')}
         </div>
-        <ul className="text-xs text-slate-400 space-y-1">
+        <ul className="text-xs text-gray-600 dark:text-slate-400 space-y-1">
           {(Array.isArray(examples) ? examples : definition.examples).slice(0, 2).map((ex, i) => (
             <li key={i} className="italic">
               "{ex}"
@@ -170,7 +170,7 @@ export function QGroupPopup({ definition, code, onClose }: QGroupPopupProps) {
       </div>
 
       {/* Tooltip arrow */}
-      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-dark-secondary border-r border-b border-dark-border transform rotate-45" />
+      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white dark:bg-dark-secondary border-r border-b border-gray-200 dark:border-dark-border transform rotate-45" />
     </div>
   );
 }

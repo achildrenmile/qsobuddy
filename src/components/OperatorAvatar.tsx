@@ -73,10 +73,10 @@ export function OperatorAvatar({ config, side }: OperatorAvatarProps) {
 
       {/* Name and callsign */}
       <div className="mt-2 text-center">
-        <div className="font-bold text-slate-100 text-sm md:text-base">
+        <div className="font-bold text-gray-800 dark:text-slate-100 text-sm md:text-base">
           {name}
         </div>
-        <div className="text-xs md:text-sm text-slate-400 font-mono">
+        <div className="text-xs md:text-sm text-gray-600 dark:text-slate-400 font-mono">
           {callsign}
         </div>
       </div>

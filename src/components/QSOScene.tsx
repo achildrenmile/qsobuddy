@@ -108,16 +108,16 @@ export function QSOScene({
       )}
 
       {/* Main conversation area */}
-      <div className="flex-1 overflow-auto bg-gradient-to-b from-dark-secondary to-dark-primary">
+      <div className="flex-1 overflow-auto bg-gradient-to-b from-gray-100 to-gray-200 dark:from-dark-secondary dark:to-dark-primary">
         {/* Operators */}
-        <div className="sticky top-0 bg-dark-secondary/90 backdrop-blur border-b border-dark-border z-10">
+        <div className="sticky top-0 bg-white/90 dark:bg-dark-secondary/90 backdrop-blur border-b border-gray-200 dark:border-dark-border z-10">
           <div className="flex items-center justify-between px-4 md:px-8 py-4">
             <OperatorAvatar config={otherOperator} side="left" />
 
             {/* Center indicator */}
             <div className="flex flex-col items-center">
               <div className="text-3xl">📻</div>
-              <div className="text-xs text-slate-400 mt-1">
+              <div className="text-xs text-gray-500 dark:text-slate-400 mt-1">
                 {state.isPlaying ? t('scene.onAir') : t('scene.standby')}
               </div>
             </div>
@@ -227,7 +227,7 @@ export function QSOScene({
 
         {/* User input area (guided/free modes) */}
         {!isComplete && awaitingInput && currentStep?.speaker === 'user' && (
-          <div className="px-4 md:px-8 py-4 bg-dark-tertiary border-t border-dark-border">
+          <div className="px-4 md:px-8 py-4 bg-gray-50 dark:bg-dark-tertiary border-t border-gray-200 dark:border-dark-border">
             {mode === 'guided' && currentStep.options && (
               <ResponseSelector
                 options={currentStep.options}
