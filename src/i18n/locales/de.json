@@ -3526,5 +3526,76 @@
       "title": "Pile-Up Modus",
       "subtitle": "Trainiere mit mehreren Anrufern"
     }
+  },
+  "tutorial": {
+    "stepOf": "Schritt {{current}} von {{total}}",
+    "next": "Weiter",
+    "previous": "Zurück",
+    "skip": "Überspringen",
+    "finish": "Fertig",
+    "restart": "Tutorial neu starten",
+    "example": "Beispiel",
+    "keyboardNav": "Navigieren",
+    "keyboardSkip": "Überspringen",
+    "welcome": {
+      "title": "Willkommen bei QSO Buddy!",
+      "content1": "Schön, dass du hier bist! QSO Buddy hilft dir, Amateurfunk-Kontakte (QSOs) auf unterhaltsame und interaktive Weise zu erlernen.",
+      "content2": "In diesem kurzen Tutorial zeigen wir dir die Grundlagen des Funkverkehrs und wie du diese App optimal nutzen kannst. Los geht's!"
+    },
+    "qsoBasics": {
+      "title": "Was ist ein QSO?",
+      "content1": "Ein QSO (gesprochen: \"Kju-Ess-Oh\") ist ein Funkgespräch zwischen zwei oder mehr Amateurfunkstationen. Der Begriff stammt aus den internationalen Q-Gruppen.",
+      "content2": "Ein typisches QSO besteht aus: Anruf (CQ), Antwort, Austausch von Informationen (Namen, Standort, Signalstärke) und Verabschiedung.",
+      "example": "CQ CQ CQ, hier ist DL1ABC, Delta Lima Eins Alpha Bravo Charlie, CQ und auf Empfang."
+    },
+    "callsigns": {
+      "title": "Rufzeichen verstehen",
+      "content1": "Jeder lizenzierte Funkamateur hat ein einzigartiges Rufzeichen. Es besteht aus einem Präfix (Land), einer Nummer (Region) und einem Suffix (persönlich).",
+      "content2": "Beispiele: DL1ABC (Deutschland), OE5XYZ (Österreich), HB9QRS (Schweiz). Das Präfix zeigt das Land, die Zahl oft die Region.",
+      "example": "DL = Deutschland, OE = Österreich, HB9 = Schweiz",
+      "content3": "Gib hier dein eigenes Rufzeichen ein, damit es in den Übungen verwendet werden kann."
+    },
+    "cqCalling": {
+      "title": "CQ rufen",
+      "content1": "\"CQ\" ist der allgemeine Anruf an alle Stationen. Man spricht es \"Zeh-Kuh\" aus. Damit signalisierst du, dass du einen Funkpartner suchst.",
+      "content2": "Ein CQ-Ruf enthält: CQ (2-3 mal), dein Rufzeichen (2 mal, einmal buchstabiert), und \"auf Empfang\" oder \"kommen\".",
+      "example": "CQ CQ, hier ist OE8YML, Oscar Echo Acht Yankee Mike Lima, CQ und kommen.",
+      "content3": "Nach dem CQ-Ruf wartest du auf Antworten. Andere Stationen werden dich mit ihrem Rufzeichen anrufen."
+    },
+    "turnTaking": {
+      "title": "Gesprächsführung",
+      "content1": "Im Funk spricht immer nur eine Station gleichzeitig. Am Ende deiner Durchgabe signalisierst du mit \"kommen\" oder \"over\", dass der andere sprechen kann.",
+      "content2": "Höre aufmerksam zu und warte, bis die Gegenstelle \"kommen\" sagt. Unterbrich nicht – das gilt als unhöflich und erschwert die Kommunikation.",
+      "content3": "Bei längeren Durchgaben kannst du zwischendurch \"Pause\" oder \"Break\" sagen, um der anderen Station die Möglichkeit zu geben, einzuhaken.",
+      "example": "...und hier ist schönes Wetter heute. Wie ist das bei dir? Kommen."
+    },
+    "qCodes": {
+      "title": "Q-Gruppen",
+      "content1": "Q-Gruppen sind internationale Abkürzungen, die ursprünglich für den Morsefunk entwickelt wurden. Sie machen die Kommunikation effizienter.",
+      "content2": "Die wichtigsten Q-Gruppen: QTH (Standort), QSL (Bestätigung), QRM (Störung), QRT (ich beende). Als Frage wird ein ? angehängt.",
+      "example": "QTH? = Wo bist du? | QTH Berlin = Ich bin in Berlin | QSL = Verstanden",
+      "content3": "Dein Fortschritt bei den Q-Gruppen wird hier angezeigt. Klicke darauf, um das vollständige Glossar zu öffnen."
+    },
+    "phonetics": {
+      "title": "Buchstabiertafel",
+      "content1": "Um Verwechslungen zu vermeiden, werden Buchstaben phonetisch buchstabiert. International gilt das NATO-Alphabet: Alpha, Bravo, Charlie...",
+      "content2": "Zahlen werden einzeln gesprochen: 0=Zero, 1=One, 2=Two... oder auf Deutsch: Null, Eins, Zwo (nicht Zwei!).",
+      "example": "DL1ABC = Delta Lima One Alpha Bravo Charlie"
+    },
+    "closing": {
+      "title": "QSO beenden",
+      "content1": "Ein QSO wird mit \"73\" (beste Grüße) beendet. Das ist ein freundlicher Standardgruß unter Funkamateuren weltweit.",
+      "content2": "Nach der Verabschiedung sagst du dein Rufzeichen und fügst hinzu, dass du fertig bist, z.B. \"QRT\" oder \"End\".",
+      "example": "Vielen Dank für das QSO, Klaus! 73 und alles Gute. DL1ABC, QRT."
+    },
+    "appOverview": {
+      "title": "App-Übersicht",
+      "content1": "Jetzt kennst du die Grundlagen! Lass uns sehen, wie QSO Buddy dir beim Üben hilft.",
+      "content2": "Hier findest du verschiedene QSO-Szenarien zum Üben. Von einfachen Kontakten bis zu komplexen Situationen wie POTA/SOTA-Aktivierungen.",
+      "content3": "Wähle einen Übungsmodus: \"Beobachten\" zeigt dir ein komplettes QSO, \"Geführt\" lässt dich aus Optionen wählen, \"Frei\" prüft deine eigenen Eingaben.",
+      "content4": "Im Pile-Up Modus übst du das Arbeiten mehrerer Stationen gleichzeitig – eine wichtige Fähigkeit für DX und Conteste!",
+      "content5": "Du bist bereit! Wähle ein Szenario und starte dein erstes QSO. Viel Spaß und 73!",
+      "complete": "Geschafft!"
+    }
   }
 }

@@ -530,3 +530,90 @@ export interface PileUpState {
   /** Feedback messages */
   feedback: string[];
 }
+
+// ============================================================================
+// TUTORIAL / ONBOARDING
+// ============================================================================
+
+/**
+ * Tutorial module identifiers
+ */
+export type TutorialModule =
+  | 'welcome'
+  | 'qso-basics'
+  | 'callsigns'
+  | 'cq-calling'
+  | 'turn-taking'
+  | 'q-codes'
+  | 'phonetics'
+  | 'closing'
+  | 'app-overview';
+
+/**
+ * A single step within a tutorial module
+ */
+export interface TutorialStep {
+  /** Unique step ID */
+  id: string;
+
+  /** Module this step belongs to */
+  module: TutorialModule;
+
+  /** Translation key for title */
+  titleKey: string;
+
+  /** Translation key for content */
+  contentKey: string;
+
+  /** Optional element to highlight (CSS selector) */
+  highlightSelector?: string;
+
+  /** Position of the tooltip relative to highlighted element */
+  position?: 'top' | 'bottom' | 'left' | 'right' | 'center';
+
+  /** Optional action the user should take */
+  action?: 'click' | 'input' | 'observe';
+
+  /** Whether this step has an interactive example */
+  hasExample?: boolean;
+
+  /** Example content key */
+  exampleKey?: string;
+}
+
+/**
+ * Tutorial state
+ */
+export interface TutorialState {
+  /** Whether tutorial is currently active */
+  isActive: boolean;
+
+  /** Whether tutorial has been completed at least once */
+  hasCompleted: boolean;
+
+  /** Current module index */
+  currentModuleIndex: number;
+
+  /** Current step index within the module */
+  currentStepIndex: number;
+
+  /** Whether user has skipped the tutorial */
+  hasSkipped: boolean;
+}
+
+/**
+ * Tutorial progress stored in localStorage
+ */
+export interface TutorialProgress {
+  /** Whether tutorial was completed */
+  completed: boolean;
+
+  /** Whether tutorial was skipped */
+  skipped: boolean;
+
+  /** Timestamp of completion/skip */
+  timestamp: number;
+
+  /** Modules that have been viewed */
+  viewedModules: TutorialModule[];
+}

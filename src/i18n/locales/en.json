@@ -3526,5 +3526,76 @@
       "title": "Pile-Up Mode",
       "subtitle": "Practice with multiple callers"
     }
+  },
+  "tutorial": {
+    "stepOf": "Step {{current}} of {{total}}",
+    "next": "Next",
+    "previous": "Back",
+    "skip": "Skip",
+    "finish": "Finish",
+    "restart": "Restart Tutorial",
+    "example": "Example",
+    "keyboardNav": "Navigate",
+    "keyboardSkip": "Skip",
+    "welcome": {
+      "title": "Welcome to QSO Buddy!",
+      "content1": "Great to have you here! QSO Buddy helps you learn amateur radio contacts (QSOs) in a fun and interactive way.",
+      "content2": "In this short tutorial, we'll show you the basics of radio communication and how to get the most out of this app. Let's go!"
+    },
+    "qsoBasics": {
+      "title": "What is a QSO?",
+      "content1": "A QSO (pronounced \"Cue-Ess-Oh\") is a radio conversation between two or more amateur radio stations. The term comes from the international Q-codes.",
+      "content2": "A typical QSO consists of: a call (CQ), response, exchange of information (names, location, signal strength), and farewell.",
+      "example": "CQ CQ CQ, this is W1ABC, Whiskey One Alpha Bravo Charlie, CQ and standing by."
+    },
+    "callsigns": {
+      "title": "Understanding Callsigns",
+      "content1": "Every licensed amateur radio operator has a unique callsign. It consists of a prefix (country), a number (region), and a suffix (personal).",
+      "content2": "Examples: W1ABC (USA), G3XYZ (UK), VK2QRS (Australia). The prefix shows the country, the number often indicates the region.",
+      "example": "W = USA, G = UK, VK = Australia, DL = Germany",
+      "content3": "Enter your own callsign here so it can be used in the exercises."
+    },
+    "cqCalling": {
+      "title": "Calling CQ",
+      "content1": "\"CQ\" is the general call to all stations. It signals that you're looking for someone to talk to. Say it 2-3 times.",
+      "content2": "A CQ call contains: CQ (2-3 times), your callsign (twice, once phonetically), and \"standing by\" or \"over\".",
+      "example": "CQ CQ, this is K5ABC, Kilo Five Alpha Bravo Charlie, CQ and standing by.",
+      "content3": "After calling CQ, you wait for responses. Other stations will call you with their callsign."
+    },
+    "turnTaking": {
+      "title": "Turn-Taking",
+      "content1": "In radio, only one station speaks at a time. At the end of your transmission, signal with \"over\" or \"go ahead\" that the other can speak.",
+      "content2": "Listen carefully and wait until the other station says \"over\". Don't interrupt – it's considered impolite and makes communication difficult.",
+      "content3": "During longer transmissions, you can say \"break\" to give the other station a chance to respond.",
+      "example": "...and the weather is nice here today. How is it there? Over."
+    },
+    "qCodes": {
+      "title": "Q-Codes",
+      "content1": "Q-codes are international abbreviations originally developed for Morse code. They make communication more efficient.",
+      "content2": "The most important Q-codes: QTH (location), QSL (confirmation), QRM (interference), QRT (I'm ending). Add ? to make it a question.",
+      "example": "QTH? = Where are you? | QTH Berlin = I'm in Berlin | QSL = Understood",
+      "content3": "Your Q-code progress is shown here. Click to open the full glossary."
+    },
+    "phonetics": {
+      "title": "Phonetic Alphabet",
+      "content1": "To avoid confusion, letters are spelled using the phonetic alphabet. Internationally, the NATO alphabet is used: Alpha, Bravo, Charlie...",
+      "content2": "Numbers are spoken individually: 0=Zero, 1=One, 2=Two, 3=Three, 4=Four, 5=Five, 6=Six, 7=Seven, 8=Eight, 9=Niner.",
+      "example": "W1ABC = Whiskey One Alpha Bravo Charlie"
+    },
+    "closing": {
+      "title": "Ending a QSO",
+      "content1": "A QSO is ended with \"73\" (best regards). This is a friendly standard greeting among amateur radio operators worldwide.",
+      "content2": "After saying goodbye, state your callsign and indicate you're finished, e.g., \"clear\" or \"out\".",
+      "example": "Thanks for the QSO, John! 73 and all the best. W1ABC, clear."
+    },
+    "appOverview": {
+      "title": "App Overview",
+      "content1": "Now you know the basics! Let's see how QSO Buddy helps you practice.",
+      "content2": "Here you'll find various QSO scenarios to practice. From simple contacts to complex situations like POTA/SOTA activations.",
+      "content3": "Choose a practice mode: \"Watch\" shows you a complete QSO, \"Guided\" lets you choose from options, \"Free\" tests your own input.",
+      "content4": "In Pile-Up Mode, you practice working multiple stations at once – an important skill for DX and contests!",
+      "content5": "You're ready! Choose a scenario and start your first QSO. Have fun and 73!",
+      "complete": "All done!"
+    }
   }
 }

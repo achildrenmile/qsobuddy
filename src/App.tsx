@@ -12,6 +12,7 @@ import { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useScenario } from './hooks/useScenario';
 import { useQGroupTracker } from './hooks/useQGroupTracker';
+import { useTutorial } from './hooks/useTutorial';
 import { QSOScene } from './components/QSOScene';
 import { ScenarioSelector } from './components/ScenarioSelector';
 import { ModeSelector } from './components/ModeSelector';
@@ -19,6 +20,7 @@ import { LanguageSelector } from './components/LanguageSelector';
 import { LegalPage } from './components/LegalPage';
 import { QGroupGlossary } from './components/QGroupGlossary';
 import { PileUpScene } from './components/PileUpScene';
+import { TutorialOverlay } from './components/TutorialOverlay';
 import { ALL_SCENARIOS } from './data/scenarios';
 import { ALL_PILEUP_SCENARIOS } from './data/pileup-scenarios/dx-pileup';
 import type { Scenario, PileUpScenario } from './types';
@@ -47,6 +49,9 @@ function App() {
 
   // Q-group tracker for progress
   const qGroupTracker = useQGroupTracker();
+
+  // Tutorial for onboarding
+  const tutorial = useTutorial();
 
   // Handle scenario selection
   const handleSelectScenario = useCallback((s: Scenario) => {
@@ -132,6 +137,7 @@ function App() {
                 onClick={() => setView('glossary')}
                 className="flex items-center gap-2 text-sm hover:bg-gray-100 rounded-lg px-2 py-1 transition-colors"
                 title={t('glossary.openGlossary')}
+                data-tutorial="q-progress"
               >
                 <span className="text-gray-500 hidden sm:inline">{t('progress.qCodesLearned')}</span>
                 <span className="font-bold text-blue-600">
@@ -165,15 +171,17 @@ function App() {
             </div>
 
             {/* Scenario selection */}
-            <ScenarioSelector
-              scenarios={ALL_SCENARIOS}
-              onSelect={handleSelectScenario}
-              selectedId={selectedScenario?.id}
-            />
+            <div data-tutorial="scenario-list">
+              <ScenarioSelector
+                scenarios={ALL_SCENARIOS}
+                onSelect={handleSelectScenario}
+                selectedId={selectedScenario?.id}
+              />
+            </div>
 
             {/* Mode selection and start button */}
             {selectedScenario && (
-              <div className="mt-8 p-6 bg-white rounded-xl shadow-sm border border-gray-200">
+              <div className="mt-8 p-6 bg-white rounded-xl shadow-sm border border-gray-200" data-tutorial="mode-selector">
                 <ModeSelector
                   currentMode={scenario.state.mode}
                   onSelectMode={scenario.setMode}
@@ -192,7 +200,7 @@ function App() {
             )}
 
             {/* User settings */}
-            <div className="mt-8 p-4 bg-white rounded-xl shadow-sm border border-gray-200">
+            <div className="mt-8 p-4 bg-white rounded-xl shadow-sm border border-gray-200" data-tutorial="callsign-input">
               <h3 className="font-bold text-gray-700 mb-3">{t('station.title')}</h3>
               <div className="grid gap-4 md:grid-cols-2">
                 <div>
@@ -250,7 +258,7 @@ function App() {
             </div>
 
             {/* Pile-Up Mode Card */}
-            <div className="mt-8">
+            <div className="mt-8" data-tutorial="pileup-card">
               <button
                 onClick={() => setView('pileup')}
                 className="w-full p-6 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600
@@ -418,6 +426,14 @@ function App() {
               {t('footer.openGlossary')}
             </button>
           </p>
+          <p className="mt-2">
+            <button
+              onClick={tutorial.restart}
+              className="text-purple-600 hover:text-purple-800 underline font-medium transition-colors"
+            >
+              {t('tutorial.restart')}
+            </button>
+          </p>
           <div className="mt-4 flex justify-center gap-4">
             <button
               onClick={() => setView('imprint')}
@@ -434,6 +450,22 @@ function App() {
             </button>
           </div>
         </footer>
+      )}
+
+      {/* Tutorial Overlay */}
+      {tutorial.state.isActive && tutorial.currentStep && tutorial.currentModule && (
+        <TutorialOverlay
+          currentStep={tutorial.currentStep}
+          currentModule={tutorial.currentModule}
+          stepNumber={tutorial.currentStepNumber}
+          totalSteps={tutorial.totalSteps}
+          progressPercent={tutorial.progressPercent}
+          onNext={tutorial.next}
+          onPrevious={tutorial.previous}
+          onSkip={tutorial.skip}
+          isFirstStep={tutorial.currentStepNumber === 1}
+          isLastStep={tutorial.currentStepNumber === tutorial.totalSteps}
+        />
       )}
     </div>
   );
