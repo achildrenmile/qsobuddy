@@ -295,6 +295,36 @@
     }
   },
 
+  "glossary": {
+    "title": "Q-Gruppen Glossar",
+    "description": "Alle Q-Gruppen (Q-Codes) im Überblick. Klicke auf einen Code, um Details zu sehen und ihn als gelernt zu markieren.",
+    "back": "Zurück",
+    "openGlossary": "Glossar öffnen",
+    "progress": "Lernfortschritt",
+    "allCategories": "Alle",
+    "categories": {
+      "basic": "Grundbetrieb",
+      "traffic": "Verkehr & Steuerung",
+      "signal": "Signalqualität",
+      "equipment": "Richtung & Ausrüstung",
+      "emergency": "Notfall"
+    },
+    "categoryDescriptions": {
+      "basic": "Grundlegende Codes für den täglichen Amateurfunkbetrieb",
+      "traffic": "Codes für die Verkehrsabwicklung und Betriebssteuerung",
+      "signal": "Codes zur Beschreibung der Signallesbarkeit und -stärke",
+      "equipment": "Codes für Frequenz, Leistung und Antennenrichtung",
+      "emergency": "Codes für den Notfunkbetrieb"
+    },
+    "detailedExplanation": "Ausführliche Erklärung",
+    "legend": "Legende",
+    "learned": "Gelernt",
+    "notLearned": "Noch nicht gelernt",
+    "frequentlyUsed": "Häufig verwendet",
+    "sometimesUsed": "Gelegentlich verwendet",
+    "rarelyUsed": "Selten verwendet"
+  },
+
   "qGroups": {
     "common": "häufig",
     "occasional": "gelegentlich",
@@ -396,7 +426,78 @@
       "question": "Hast du etwas für mich?",
       "statement": "Ich habe nichts für dich",
       "explanation": "QRU bedeutet \"Ich habe nichts für dich.\" Oft am Ende eines Kontakts verwendet.",
-      "examples": ["QRU, 73", "QRU? (hast du noch etwas?)"]
+      "detailedExplanation": "QRU zeigt an, dass es keinen weiteren Verkehr oder keine weiteren Informationen zu übermitteln gibt. Es wird häufig in Verkehrsnetzen verwendet, um anzuzeigen, dass eine Station keine Nachrichten zu senden hat.",
+      "examples": ["QRU, 73", "QRU? (hast du noch etwas?)", "QRU, nichts weiter"]
+    },
+    "QRL": {
+      "question": "Ist diese Frequenz belegt?",
+      "statement": "Diese Frequenz ist belegt",
+      "explanation": "QRL wird verwendet, um zu prüfen, ob eine Frequenz belegt ist, bevor man sendet.",
+      "detailedExplanation": "QRL ist essentielle Betriebsetikette. Bevor man CQ ruft oder einen Kontakt auf einer Frequenz beginnt, sollten Operatoren \"QRL?\" fragen um zu prüfen ob die Frequenz belegt ist. Wenn jemand \"QRL\" oder \"Ja\" antwortet, sollte man eine andere Frequenz suchen.",
+      "examples": ["QRL? (ist diese Frequenz belegt?)", "QRL, bitte QSY", "Frequenz ist QRL"]
+    },
+    "QSK": {
+      "question": "Kannst du mich zwischen deinen Signalen hören?",
+      "statement": "Ich kann dich zwischen meinen Signalen hören",
+      "explanation": "QSK bezeichnet Full-Break-In-Betrieb, bei dem man zwischen den eigenen Sendungen hören kann.",
+      "detailedExplanation": "QSK (Full Break-In) ist ein Modus, bei dem der Empfänger zwischen gesendeten Elementen aktiv ist, sodass der Operator die andere Station auch während des Sendens hören kann. Dies ist besonders nützlich in CW für sofortige Unterbrechung.",
+      "examples": ["QSK? (kannst du zwischen Signalen hören?)", "Arbeite mit QSK", "Break-In QSK Betrieb"]
+    },
+    "QTC": {
+      "question": "Wie viele Nachrichten hast du zu senden?",
+      "statement": "Ich habe ... Nachrichten für dich",
+      "explanation": "QTC bezieht sich auf Nachrichtenverkehr, verwendet in der Verkehrsabwicklung und in Netzen.",
+      "detailedExplanation": "QTC wird im formellen Nachrichtenverkehr und in der Notfunkkommunikation verwendet. Es gibt an, wie viele Nachrichten (Verkehr) eine Station zu übermitteln hat. In manchen Contesten ist der QTC-Austausch Teil der Punktewertung.",
+      "examples": ["QTC 3 (ich habe 3 Nachrichten)", "QTC? (hast du Verkehr?)", "Kein QTC (keine Nachrichten)"]
+    },
+    "QTR": {
+      "question": "Wie spät ist es?",
+      "statement": "Die genaue Uhrzeit ist...",
+      "explanation": "QTR fragt nach oder gibt die aktuelle Uhrzeit an, typischerweise in UTC.",
+      "detailedExplanation": "QTR wird verwendet, um die Zeit zwischen Stationen zu synchronisieren. Im Amateurfunk wird die Zeit fast immer in UTC (koordinierte Weltzeit), auch Zulu-Zeit genannt, angegeben. Genaue Zeit ist wichtig für das Loggen von Kontakten.",
+      "examples": ["QTR? (wie spät ist es?)", "QTR 1430Z", "QTR ist 14:30 UTC"]
+    },
+    "QRK": {
+      "question": "Wie ist die Lesbarkeit meiner Signale?",
+      "statement": "Die Lesbarkeit deiner Signale ist...",
+      "explanation": "QRK fragt nach der Signallesbarkeit auf einer Skala von 1-5.",
+      "detailedExplanation": "QRK fragt speziell nach der Lesbarkeit (das R in RST-Rapporten). Lesbarkeit wird 1-5 bewertet: 1=unlesbar, 2=kaum lesbar, 3=lesbar mit Schwierigkeiten, 4=lesbar mit wenig Schwierigkeiten, 5=perfekt lesbar.",
+      "examples": ["QRK? (wie ist meine Lesbarkeit?)", "QRK 5 (perfekt lesbar)", "QRK 3, etwas QRM"]
+    },
+    "QSA": {
+      "question": "Wie ist die Stärke meiner Signale?",
+      "statement": "Die Stärke deiner Signale ist...",
+      "explanation": "QSA fragt nach der Signalstärke auf einer Skala von 1-5.",
+      "detailedExplanation": "QSA fragt speziell nach der Signalstärke (verwandt mit dem S in RST). Während das S-Meter 1-9 verwendet, nutzt QSA eine 1-5 Skala: 1=kaum wahrnehmbar, 2=schwach, 3=ziemlich gut, 4=gut, 5=sehr gut.",
+      "examples": ["QSA? (wie ist meine Signalstärke?)", "QSA 5 (sehr gutes Signal)", "QSA 2, schwach aber aufnehmbar"]
+    },
+    "QRG": {
+      "question": "Wie ist meine genaue Frequenz?",
+      "statement": "Deine genaue Frequenz ist...",
+      "explanation": "QRG fragt nach oder nennt die genaue Betriebsfrequenz.",
+      "detailedExplanation": "QRG wird verwendet, um die genaue Betriebsfrequenz zu ermitteln oder mitzuteilen. Dies ist nützlich beim Einrichten eines Skeds, beim Melden einer Station an andere, oder wenn eine Station ihre eigene Frequenz nicht genau ablesen kann.",
+      "examples": ["QRG? (wie ist meine genaue Frequenz?)", "QRG 14.195,5", "Dein QRG ist 7,185 MHz"]
+    },
+    "QSX": {
+      "question": "Wirst du auf ... Frequenz hören?",
+      "statement": "Ich höre auf ... Frequenz",
+      "explanation": "QSX zeigt Split-Betrieb an, bei dem auf einer anderen Frequenz gehört wird als gesendet.",
+      "detailedExplanation": "QSX zeigt Split-Frequenz-Betrieb an, bei dem eine Station auf einer Frequenz sendet aber auf einer anderen hört. Dies ist häufig in DX-Pileups, wo die seltene Station auf einer Frequenz sendet und Anrufer bittet, auf einer anderen Frequenz zu rufen.",
+      "examples": ["QSX up 5 (höre 5 kHz höher)", "QSX 14.200-14.210", "Arbeite Split, QSX up"]
+    },
+    "QTF": {
+      "question": "Wie ist die Peilung deiner Station?",
+      "statement": "Die Peilung meiner Station ist ... Grad",
+      "explanation": "QTF fragt nach der Antennenrichtung, wichtig für Richtantennen.",
+      "detailedExplanation": "QTF kommuniziert die Antennenrichtung (Richtung in Grad von geografisch Nord). Dies ist besonders wichtig auf VHF/UHF und Mikrowellenfrequenzen, wo Richtantennen üblich sind. Operatoren können ihre Strahlrichtung basierend auf QTF-Informationen anpassen.",
+      "examples": ["QTF? (wie ist deine Strahlrichtung?)", "QTF 225 Grad", "Mein QTF ist 045"]
+    },
+    "QRR": {
+      "question": "Bist du bereit für automatischen Betrieb?",
+      "statement": "Ich bin bereit für automatischen Betrieb",
+      "explanation": "QRR zeigt Bereitschaft für automatischen oder Notfallbetrieb an.",
+      "detailedExplanation": "QRR bedeutete ursprünglich Bereitschaft für automatischen Betrieb, wird aber manchmal im Notfunkkontexten verwendet. In Notfunknetzen kann es anzeigen, dass eine Station bereit ist, Notfallverkehr zu empfangen oder an Notfallverfahren teilzunehmen.",
+      "examples": ["QRR? (bereit für Notfallbetrieb?)", "QRR, stehe für Verkehr bereit"]
     }
   },
 

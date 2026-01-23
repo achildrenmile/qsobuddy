@@ -17,6 +17,7 @@ import { ScenarioSelector } from './components/ScenarioSelector';
 import { ModeSelector } from './components/ModeSelector';
 import { LanguageSelector } from './components/LanguageSelector';
 import { LegalPage } from './components/LegalPage';
+import { QGroupGlossary } from './components/QGroupGlossary';
 import { ALL_SCENARIOS } from './data/scenarios';
 import type { Scenario } from './types';
 import './i18n';
@@ -25,7 +26,7 @@ import './index.css';
 /**
  * Application views/screens
  */
-type AppView = 'home' | 'setup' | 'practice' | 'imprint' | 'privacy';
+type AppView = 'home' | 'setup' | 'practice' | 'imprint' | 'privacy' | 'glossary';
 
 function App() {
   const { t } = useTranslation();
@@ -104,8 +105,12 @@ function App() {
               {/* Language selector */}
               <LanguageSelector compact />
 
-              {/* Q-group progress indicator */}
-              <div className="flex items-center gap-2 text-sm">
+              {/* Q-group progress indicator - clickable to open glossary */}
+              <button
+                onClick={() => setView('glossary')}
+                className="flex items-center gap-2 text-sm hover:bg-gray-100 rounded-lg px-2 py-1 transition-colors"
+                title={t('glossary.openGlossary')}
+              >
                 <span className="text-gray-500 hidden sm:inline">{t('progress.qCodesLearned')}</span>
                 <span className="font-bold text-blue-600">
                   {qGroupTracker.learnedQGroups.length}/{qGroupTracker.totalQGroups}
@@ -116,7 +121,7 @@ function App() {
                     style={{ width: `${qGroupTracker.progress}%` }}
                   />
                 </div>
-              </div>
+              </button>
             </div>
           </div>
         </div>
@@ -265,6 +270,11 @@ function App() {
         {/* Legal Pages */}
         {(view === 'imprint' || view === 'privacy') && (
           <LegalPage type={view} onBack={handleBackToHome} />
+        )}
+
+        {/* Glossary */}
+        {view === 'glossary' && (
+          <QGroupGlossary onBack={handleBackToHome} />
         )}
       </main>
 

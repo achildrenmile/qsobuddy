@@ -295,6 +295,36 @@
     }
   },
 
+  "glossary": {
+    "title": "Q-Group Glossary",
+    "description": "All Q-groups (Q-codes) at a glance. Click on a code to see details and mark it as learned.",
+    "back": "Back",
+    "openGlossary": "Open glossary",
+    "progress": "Learning Progress",
+    "allCategories": "All",
+    "categories": {
+      "basic": "Basic Operating",
+      "traffic": "Traffic & Control",
+      "signal": "Signal Quality",
+      "equipment": "Direction & Equipment",
+      "emergency": "Emergency"
+    },
+    "categoryDescriptions": {
+      "basic": "Essential codes for everyday amateur radio operation",
+      "traffic": "Codes for traffic handling and operational control",
+      "signal": "Codes related to signal readability and strength",
+      "equipment": "Codes for frequency, power, and antenna direction",
+      "emergency": "Codes used in emergency communications"
+    },
+    "detailedExplanation": "Detailed Explanation",
+    "legend": "Legend",
+    "learned": "Learned",
+    "notLearned": "Not yet learned",
+    "frequentlyUsed": "Frequently used",
+    "sometimesUsed": "Sometimes used",
+    "rarelyUsed": "Rarely used"
+  },
+
   "qGroups": {
     "common": "common",
     "occasional": "occasional",
@@ -396,7 +426,78 @@
       "question": "Have you anything for me?",
       "statement": "I have nothing for you",
       "explanation": "QRU means \"I have nothing for you.\" Often used at the end of a contact or to indicate no traffic.",
-      "examples": ["QRU, 73", "QRU? (do you have anything else?)"]
+      "detailedExplanation": "QRU indicates there is no further traffic or information to pass. It is commonly used in traffic nets to indicate a station has no messages to send. In casual contacts, it can signal that the operator has nothing more to add.",
+      "examples": ["QRU, 73", "QRU? (do you have anything else?)", "QRU, nothing further"]
+    },
+    "QRL": {
+      "question": "Is this frequency in use?",
+      "statement": "This frequency is in use",
+      "explanation": "QRL is used to check if a frequency is occupied before transmitting.",
+      "detailedExplanation": "QRL is essential operating etiquette. Before calling CQ or starting a contact on a frequency, operators should ask \"QRL?\" to check if the frequency is in use. If someone responds \"QRL\" or \"Yes,\" you should find another frequency. This prevents interference with ongoing contacts that you may not be able to hear.",
+      "examples": ["QRL? (is this frequency in use?)", "QRL, please QSY", "Frequency is QRL"]
+    },
+    "QSK": {
+      "question": "Can you hear me between your signals?",
+      "statement": "I can hear you between my signals",
+      "explanation": "QSK refers to full break-in operation, where you can hear between your own transmissions.",
+      "detailedExplanation": "QSK (full break-in) is a mode where the receiver is active between transmitted elements, allowing the operator to hear the other station even while transmitting. This is particularly useful in CW for immediate interruption. In voice, it relates to the ability to break into a transmission.",
+      "examples": ["QSK? (can you hear me between signals?)", "Running QSK", "Break-in QSK operation"]
+    },
+    "QTC": {
+      "question": "How many messages have you to send?",
+      "statement": "I have... messages for you",
+      "explanation": "QTC refers to message traffic, used in traffic handling and nets.",
+      "detailedExplanation": "QTC is used in formal traffic handling and emergency communications. It indicates how many messages (traffic) a station has to pass. In some contests, QTC exchanges are part of the scoring system. The number following QTC indicates the message count.",
+      "examples": ["QTC 3 (I have 3 messages)", "QTC? (do you have traffic?)", "No QTC (no messages)"]
+    },
+    "QTR": {
+      "question": "What is the correct time?",
+      "statement": "The correct time is...",
+      "explanation": "QTR asks for or provides the current time, typically in UTC.",
+      "detailedExplanation": "QTR is used to synchronize time between stations. In amateur radio, time is almost always given in UTC (Coordinated Universal Time), also called Zulu time. Accurate time is important for logging contacts and for propagation-sensitive operations like meteor scatter.",
+      "examples": ["QTR? (what time is it?)", "QTR 1430Z", "QTR is 14:30 UTC"]
+    },
+    "QRK": {
+      "question": "What is the readability of my signals?",
+      "statement": "The readability of your signals is...",
+      "explanation": "QRK asks about signal readability on a 1-5 scale.",
+      "detailedExplanation": "QRK specifically asks about readability (the R in RST reports). Readability is rated 1-5: 1=unreadable, 2=barely readable, 3=readable with difficulty, 4=readable with little difficulty, 5=perfectly readable. This is separate from signal strength.",
+      "examples": ["QRK? (what is my readability?)", "QRK 5 (perfectly readable)", "QRK 3, some QRM"]
+    },
+    "QSA": {
+      "question": "What is the strength of my signals?",
+      "statement": "The strength of your signals is...",
+      "explanation": "QSA asks about signal strength on a 1-5 scale.",
+      "detailedExplanation": "QSA specifically asks about signal strength (related to the S in RST). While the S-meter uses 1-9, QSA uses a 1-5 scale: 1=scarcely perceptible, 2=weak, 3=fairly good, 4=good, 5=very good. In practice, most operators now just use the RST system.",
+      "examples": ["QSA? (what is my signal strength?)", "QSA 5 (very good signal)", "QSA 2, weak but copyable"]
+    },
+    "QRG": {
+      "question": "What is my exact frequency?",
+      "statement": "Your exact frequency is...",
+      "explanation": "QRG asks for or states the precise operating frequency.",
+      "detailedExplanation": "QRG is used to determine or communicate the exact frequency of operation. This is useful when setting up a sked (scheduled contact), reporting a station to others, or when one station cannot accurately read their own frequency. Modern transceivers display frequency precisely, but QRG remains useful.",
+      "examples": ["QRG? (what is my exact frequency?)", "QRG 14.195.5", "Your QRG is 7.185 MHz"]
+    },
+    "QSX": {
+      "question": "Will you listen on... frequency?",
+      "statement": "I am listening on... frequency",
+      "explanation": "QSX indicates split-frequency operation, listening on a different frequency than transmitting.",
+      "detailedExplanation": "QSX indicates split-frequency operation where a station transmits on one frequency but listens on another. This is common in DX pileups where the rare station transmits on one frequency and asks callers to call on another frequency (or range) to spread out the pileup.",
+      "examples": ["QSX up 5 (listening 5 kHz up)", "QSX 14.200-14.210", "Working split, QSX up"]
+    },
+    "QTF": {
+      "question": "What is the bearing of your station?",
+      "statement": "The bearing of my station is... degrees",
+      "explanation": "QTF asks for antenna bearing or direction, important for directional antennas.",
+      "detailedExplanation": "QTF communicates antenna bearing (direction in degrees from true north). This is particularly important on VHF/UHF and microwave frequencies where directional antennas are common. Operators may adjust their beam heading based on QTF information to optimize the signal path.",
+      "examples": ["QTF? (what is your beam heading?)", "QTF 225 degrees", "My QTF is 045"]
+    },
+    "QRR": {
+      "question": "Are you ready for automatic operation?",
+      "statement": "I am ready for automatic operation",
+      "explanation": "QRR indicates readiness for automatic or emergency operation procedures.",
+      "detailedExplanation": "QRR originally meant readiness for automatic operation but is sometimes used in emergency communications contexts. In emergency nets, it may indicate that a station is ready to receive emergency traffic or participate in emergency procedures.",
+      "examples": ["QRR? (ready for emergency operation?)", "QRR, standing by for traffic"]
     }
   },
 

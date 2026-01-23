@@ -304,11 +304,24 @@ export interface ScenarioFeedback {
 // ============================================================================
 
 /**
+ * Categories for Q-groups
+ */
+export type QGroupCategory =
+  | 'basic'      // Basic operating codes
+  | 'traffic'    // Traffic and control
+  | 'signal'     // Signal quality
+  | 'equipment'  // Direction and equipment
+  | 'emergency'; // Emergency context
+
+/**
  * Definition of a Q-group
  */
 export interface QGroupDefinition {
   /** The Q-code (e.g., "QTH") */
   code: string;
+
+  /** Category for filtering */
+  category: QGroupCategory;
 
   /** As a question */
   question: string;
@@ -318,6 +331,9 @@ export interface QGroupDefinition {
 
   /** Simple explanation for beginners */
   explanation: string;
+
+  /** Detailed explanation for learning */
+  detailedExplanation?: string;
 
   /** Common usage examples */
   examples: string[];
