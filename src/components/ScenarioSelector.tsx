@@ -105,31 +105,8 @@ export function ScenarioSelector({
                 </div>
               </div>
 
-              {/* Description */}
-              <p className="text-sm text-gray-600 dark:text-slate-400 mb-3">
-                {t(`scenarios.${scenarioKey}.description`)}
-              </p>
-
-              {/* Meta info */}
-              <div className="flex items-center gap-4 text-xs text-gray-500 dark:text-slate-500 mb-4">
-                <span className="flex items-center gap-1">
-                  <ClockIcon />
-                  ~{scenario.duration} {t('scenarios.minutes')}
-                </span>
-                <span className="flex items-center gap-1">
-                  <BookIcon />
-                  {t('scenarios.objectivesCount', { count: scenario.objectives.length })}
-                </span>
-                {scenario.qGroupsCovered.length > 0 && (
-                  <span className="flex items-center gap-1">
-                    <CodeIcon />
-                    {t('scenarios.qCodesCount', { count: scenario.qGroupsCovered.length })}
-                  </span>
-                )}
-              </div>
-
               {/* Start buttons */}
-              <div className="flex gap-2">
+              <div className="flex gap-2 mb-3">
                 <button
                   onClick={() => onStart(scenario, 'watch')}
                   className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 bg-blue-500 hover:bg-blue-600 active:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors min-h-[44px]"
@@ -144,6 +121,29 @@ export function ScenarioSelector({
                   <span>🎯</span>
                   <span>{t('modes.guided.name')}</span>
                 </button>
+              </div>
+
+              {/* Description */}
+              <p className="text-sm text-gray-600 dark:text-slate-400 mb-3">
+                {t(`scenarios.${scenarioKey}.description`)}
+              </p>
+
+              {/* Meta info */}
+              <div className="flex items-center gap-4 text-xs text-gray-500 dark:text-slate-500">
+                <span className="flex items-center gap-1">
+                  <ClockIcon />
+                  ~{scenario.duration} {t('scenarios.minutes')}
+                </span>
+                <span className="flex items-center gap-1">
+                  <BookIcon />
+                  {t('scenarios.objectivesCount', { count: scenario.objectives.length })}
+                </span>
+                {scenario.qGroupsCovered.length > 0 && (
+                  <span className="flex items-center gap-1">
+                    <CodeIcon />
+                    {t('scenarios.qCodesCount', { count: scenario.qGroupsCovered.length })}
+                  </span>
+                )}
               </div>
             </div>
           );
