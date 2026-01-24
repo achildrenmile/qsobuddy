@@ -101,7 +101,7 @@ export function HelpPanel({
       {/* Panel */}
       <div
         ref={panelRef}
-        className="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl z-50 flex flex-col animate-slide-in-right"
+        className="fixed right-0 top-0 h-full w-full max-w-md bg-white dark:bg-dark-secondary shadow-2xl z-50 flex flex-col animate-slide-in-right"
       >
         {/* Header */}
         <div className="p-4 bg-blue-600 text-white">
@@ -154,14 +154,14 @@ export function HelpPanel({
 
         {/* Category tabs */}
         {!searchQuery && (
-          <div className="p-2 border-b border-gray-200 overflow-x-auto">
+          <div className="p-2 border-b border-gray-200 dark:border-dark-border bg-white dark:bg-dark-secondary overflow-x-auto">
             <div className="flex gap-1 min-w-max">
               <button
                 onClick={() => onSetCategory('all')}
                 className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
                   selectedCategory === 'all'
-                    ? 'bg-blue-100 text-blue-700'
-                    : 'text-gray-600 hover:bg-gray-100'
+                    ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400'
+                    : 'text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-dark-tertiary'
                 }`}
               >
                 {t('help.allTopics')}
@@ -172,8 +172,8 @@ export function HelpPanel({
                   onClick={() => onSetCategory(cat)}
                   className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap flex items-center gap-1 ${
                     selectedCategory === cat
-                      ? 'bg-blue-100 text-blue-700'
-                      : 'text-gray-600 hover:bg-gray-100'
+                      ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400'
+                      : 'text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-dark-tertiary'
                   }`}
                 >
                   <span>{info.icon}</span>
@@ -185,9 +185,9 @@ export function HelpPanel({
         )}
 
         {/* Topics list */}
-        <div className="flex-1 overflow-y-auto p-4">
+        <div className="flex-1 overflow-y-auto p-4 bg-white dark:bg-dark-secondary">
           {topics.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-gray-500 dark:text-slate-400">
               <p>{t('help.noResults')}</p>
             </div>
           ) : (
@@ -206,7 +206,7 @@ export function HelpPanel({
         </div>
 
         {/* Footer */}
-        <div className="p-3 border-t border-gray-200 bg-gray-50 text-center text-xs text-gray-500">
+        <div className="p-3 border-t border-gray-200 dark:border-dark-border bg-gray-50 dark:bg-dark-tertiary text-center text-xs text-gray-500 dark:text-slate-500">
           <p>{t('help.footer')}</p>
         </div>
       </div>
@@ -243,18 +243,18 @@ function HelpTopicCard({ topic, isExpanded, onToggle, onNavigateToTopic }: HelpT
   const categoryInfo = HELP_CATEGORIES[topic.category];
 
   return (
-    <div className="border border-gray-200 rounded-lg overflow-hidden">
+    <div className="border border-gray-200 dark:border-dark-border rounded-lg overflow-hidden">
       {/* Header */}
       <button
         onClick={onToggle}
-        className="w-full p-3 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
+        className="w-full p-3 flex items-center justify-between text-left hover:bg-gray-50 dark:hover:bg-dark-tertiary transition-colors"
       >
         <div className="flex items-center gap-2">
           <span className="text-lg">{categoryInfo.icon}</span>
-          <span className="font-medium text-gray-800">{t(topic.titleKey)}</span>
+          <span className="font-medium text-gray-800 dark:text-slate-100">{t(topic.titleKey)}</span>
         </div>
         <svg
-          className={`w-5 h-5 text-gray-400 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
+          className={`w-5 h-5 text-gray-400 dark:text-slate-500 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -267,14 +267,14 @@ function HelpTopicCard({ topic, isExpanded, onToggle, onNavigateToTopic }: HelpT
       {isExpanded && (
         <div className="px-3 pb-3 pt-0">
           <div className="pl-8">
-            <p className="text-gray-600 text-sm leading-relaxed whitespace-pre-line">
+            <p className="text-gray-600 dark:text-slate-400 text-sm leading-relaxed whitespace-pre-line">
               {t(topic.contentKey)}
             </p>
 
             {/* Related topics */}
             {topic.relatedTopics && topic.relatedTopics.length > 0 && (
-              <div className="mt-3 pt-3 border-t border-gray-100">
-                <p className="text-xs text-gray-500 mb-2">{t('help.relatedTopics')}:</p>
+              <div className="mt-3 pt-3 border-t border-gray-100 dark:border-dark-border">
+                <p className="text-xs text-gray-500 dark:text-slate-500 mb-2">{t('help.relatedTopics')}:</p>
                 <div className="flex flex-wrap gap-1">
                   {topic.relatedTopics.map((relatedId) => {
                     const relatedTopic = getTopicById(relatedId);
@@ -283,7 +283,7 @@ function HelpTopicCard({ topic, isExpanded, onToggle, onNavigateToTopic }: HelpT
                       <button
                         key={relatedId}
                         onClick={() => onNavigateToTopic(relatedId)}
-                        className="px-2 py-1 text-xs bg-blue-50 text-blue-600 rounded hover:bg-blue-100 transition-colors"
+                        className="px-2 py-1 text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors"
                       >
                         {t(relatedTopic.titleKey)}
                       </button>

@@ -139,15 +139,16 @@ function App() {
               {/* Q-group progress indicator - clickable to open glossary */}
               <button
                 onClick={() => setView('glossary')}
-                className="flex items-center gap-2 text-sm hover:bg-gray-100 dark:hover:bg-dark-tertiary rounded-lg px-2 py-1 transition-colors"
+                className="flex items-center gap-2 text-sm bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/40 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors"
                 title={t('glossary.openGlossary')}
                 data-tutorial="q-progress"
               >
-                <span className="text-gray-500 dark:text-slate-400 hidden sm:inline">{t('progress.qCodesLearned')}</span>
+                <span className="text-lg">📖</span>
+                <span className="text-blue-700 dark:text-blue-300 hidden sm:inline font-medium">Q-Codes</span>
                 <span className="font-bold text-blue-600 dark:text-blue-400">
                   {qGroupTracker.learnedQGroups.length}/{qGroupTracker.totalQGroups}
                 </span>
-                <div className="w-16 sm:w-20 h-2 bg-gray-200 dark:bg-dark-tertiary rounded-full overflow-hidden">
+                <div className="w-12 sm:w-16 h-2 bg-blue-200 dark:bg-blue-800 rounded-full overflow-hidden">
                   <div
                     className="h-full bg-blue-500 transition-all duration-300"
                     style={{ width: `${qGroupTracker.progress}%` }}
@@ -286,25 +287,8 @@ function App() {
 
       {/* Footer */}
       {view === 'home' && (
-        <footer className="max-w-4xl mx-auto px-4 py-8 text-center text-sm text-gray-500 dark:text-slate-500">
-          <p>{t('footer.tagline')}</p>
-          <p className="mt-2">
-            <button
-              onClick={() => setView('glossary')}
-              className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 underline font-medium transition-colors"
-            >
-              {t('footer.openGlossary')}
-            </button>
-          </p>
-          <p className="mt-2">
-            <button
-              onClick={tutorial.restart}
-              className="text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300 underline font-medium transition-colors"
-            >
-              {t('tutorial.restart')}
-            </button>
-          </p>
-          <div className="mt-4 flex justify-center gap-4">
+        <footer className="max-w-4xl mx-auto px-4 py-6 text-center text-sm text-gray-500 dark:text-slate-500">
+          <div className="flex justify-center items-center gap-4 flex-wrap">
             <button
               onClick={() => setView('imprint')}
               className="text-gray-500 dark:text-slate-500 hover:text-gray-700 dark:hover:text-slate-300 underline transition-colors"
@@ -318,11 +302,20 @@ function App() {
             >
               {t('legal.privacy.title')}
             </button>
+            <span className="text-gray-300 dark:text-slate-600">|</span>
+            <a
+              href="https://github.com/achildrenmile/qsobuddy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-500 dark:text-slate-500 hover:text-gray-700 dark:hover:text-slate-300 underline transition-colors"
+            >
+              GitHub
+            </a>
           </div>
 
           {/* Parent site attribution */}
           {hasParentSite() && config.parentSiteName && (
-            <p className="mt-4 text-gray-400 dark:text-slate-600">
+            <p className="mt-3 text-gray-400 dark:text-slate-600">
               {t('footer.partOf')}{' '}
               <a
                 href={config.parentSiteUrl}
