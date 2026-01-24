@@ -8,6 +8,8 @@
  * - End QSO (sign off)
  */
 
+import { useTranslation } from 'react-i18next';
+
 interface ActionButtonsProps {
   onAnswer?: () => void;
   onBreakIn?: () => void;
@@ -31,6 +33,8 @@ export function ActionButtons({
   showRepeat = true,
   showEndQso = true,
 }: ActionButtonsProps) {
+  const { t } = useTranslation();
+
   const buttonBase = `
     flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium
     transition-all duration-200 transform
@@ -47,7 +51,7 @@ export function ActionButtons({
           className={`${buttonBase} bg-green-100 text-green-700 hover:bg-green-200 border border-green-300`}
         >
           <AnswerIcon />
-          Answer
+          {t('controls.answer')}
         </button>
       )}
 
@@ -58,7 +62,7 @@ export function ActionButtons({
           className={`${buttonBase} bg-yellow-100 text-yellow-700 hover:bg-yellow-200 border border-yellow-300`}
         >
           <BreakInIcon />
-          Break In
+          {t('controls.breakIn')}
         </button>
       )}
 
@@ -69,7 +73,7 @@ export function ActionButtons({
           className={`${buttonBase} bg-blue-100 text-blue-700 hover:bg-blue-200 border border-blue-300`}
         >
           <RepeatIcon />
-          Repeat?
+          {t('controls.repeat')}
         </button>
       )}
 
@@ -80,7 +84,7 @@ export function ActionButtons({
           className={`${buttonBase} bg-orange-100 text-orange-700 hover:bg-orange-200 border border-orange-300`}
         >
           <EndIcon />
-          73 / End
+          {t('controls.endQso')}
         </button>
       )}
     </div>

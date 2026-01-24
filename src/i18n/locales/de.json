@@ -9,6 +9,10 @@
     "dark": "Dunkel",
     "auto": "Automatisch"
   },
+  "language": {
+    "select": "Sprache wählen",
+    "switchTo": "Zu {{language}} wechseln"
+  },
   "welcome": {
     "title": "Willkommen bei QSO Buddy! 👋",
     "description": "Lerne Amateurfunk-Gespräche (QSOs) durch interaktive, comic-artige Szenarien. Perfekt für neue Funkamateure oder erfahrene Operatoren, die POTA, SOTA oder Contest-Betrieb üben möchten."
@@ -132,7 +136,11 @@
     "tryAgain": "Nochmal versuchen",
     "chooseAnother": "Anderes Szenario wählen",
     "transmit": "Senden",
-    "continue": "Weiter"
+    "continue": "Weiter",
+    "answer": "Antworten",
+    "breakIn": "Break In",
+    "repeat": "Bitte wiederholen?",
+    "endQso": "73 / Ende"
   },
   "station": {
     "title": "Deine Station",

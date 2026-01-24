@@ -14,8 +14,7 @@ interface LanguageSelectorProps {
 }
 
 export function LanguageSelector({ compact = false }: LanguageSelectorProps) {
-  // Using useTranslation to trigger re-render on language change
-  useTranslation();
+  const { t } = useTranslation();
   const currentLang = getCurrentLanguage();
 
   const handleChange = async (lang: SupportedLanguage) => {
@@ -42,7 +41,7 @@ export function LanguageSelector({ compact = false }: LanguageSelectorProps) {
                 }
               `}
               title={SUPPORTED_LANGUAGES[code].name}
-              aria-label={`Switch to ${SUPPORTED_LANGUAGES[code].name}`}
+              aria-label={t('language.switchTo', { language: SUPPORTED_LANGUAGES[code].name })}
             >
               {flag}
             </button>
@@ -64,7 +63,7 @@ export function LanguageSelector({ compact = false }: LanguageSelectorProps) {
           focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400
           cursor-pointer
         "
-        aria-label="Select language"
+        aria-label={t('language.select')}
       >
         {(Object.entries(SUPPORTED_LANGUAGES) as [SupportedLanguage, { name: string; flag: string }][]).map(
           ([code, { name, flag }]) => (

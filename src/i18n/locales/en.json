@@ -9,6 +9,10 @@
     "dark": "Dark",
     "auto": "Auto"
   },
+  "language": {
+    "select": "Select language",
+    "switchTo": "Switch to {{language}}"
+  },
   "welcome": {
     "title": "Welcome to QSO Buddy! 👋",
     "description": "Learn how to conduct amateur radio conversations (QSOs) through interactive, comic-style scenarios. Perfect for new hams or anyone wanting to practice POTA, SOTA, or contest operating."
@@ -132,7 +136,11 @@
     "tryAgain": "Try Again",
     "chooseAnother": "Choose Another Scenario",
     "transmit": "Transmit",
-    "continue": "Continue"
+    "continue": "Continue",
+    "answer": "Answer",
+    "breakIn": "Break In",
+    "repeat": "Repeat?",
+    "endQso": "73 / End"
   },
   "station": {
     "title": "Your Station",
