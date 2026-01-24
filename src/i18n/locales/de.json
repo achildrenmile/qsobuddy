@@ -2890,7 +2890,7 @@
           "Die Station ist G4TPB und ruft CQ",
           "Beachte das langsame, bewusste Tempo - normal für 160m"
         ],
-        "explanation": "160 Meter (1.8-2.0 MHz) wird \"Topband\" genannt und ist das anspruchsvollste KW-Amateurfunkband. Signale sind oft sehr schwach, Rauschpegel hoch, und Geduld unerlässlich. Das langsame Ruftempo hilft durch das Rauschen zu kopieren."
+        "explanation": "160 Meter (1.8-2.0 MHz) wird \"Topband\" genannt und ist das anspruchsvollste KW-Amateurfunkband. Signale sind oft sehr schwach, Rauschpegel hoch, und Geduld unerlässlich. Das langsame Ruftempo hilft, durch das Rauschen verstanden zu werden."
       },
       "user-listens": {
         "text": "[Höre sorgfältig um das Rufzeichen zu bestätigen bevor du rufst...]",
@@ -2927,7 +2927,7 @@
           "Sprich langsam - viel langsamer als normal",
           "Gib dein Rufzeichen zweimal mit Buchstabierung",
           "Pausiere zwischen den Elementen",
-          "Lass ihn durch das Rauschen kopieren"
+          "Gib ihm Zeit, dich durch das Rauschen zu verstehen"
         ],
         "explanation": "Auf 160m ist langsames Sprechen essentiell. QRS (langsamer) ist der Standard-Modus. Gib dein Rufzeichen mehrmals mit Buchstabierung. Die andere Station strengt sich an dich durch das Rauschen zu hören.",
         "options": {
@@ -2953,14 +2953,14 @@
           "Wiederhole dein Rufzeichen langsam und deutlich",
           "Das ist normal auf 160m - Geduld ist der Schlüssel"
         ],
-        "explanation": "Teilweises Kopieren ist sehr üblich auf 160m. Er hat den ersten Teil (OE8) gehört aber braucht den Rest. QRZ fragt nach deinem Rufzeichen. Wiederhole langsam und sei nicht frustriert - das ist normaler Topband-Betrieb."
+        "explanation": "Teilweises Aufnehmen ist sehr üblich auf 160m. Er hat den ersten Teil (OE8) gehört aber braucht den Rest. QRZ fragt nach deinem Rufzeichen. Wiederhole langsam und sei nicht frustriert - das ist normaler Topband-Betrieb."
       },
       "user-repeats-call": {
         "text": "G4TPB... mein Rufzeichen ist... [CALLSIGN]... ich wiederhole... [CALLSIGN_PHONETIC]... [CALLSIGN]...",
         "hints": [
           "Wiederhole dein volles Rufzeichen mit Buchstabierung",
           "Sei geduldig - das ist normal",
-          "Langsam sprechen hilft ihm zu kopieren",
+          "Langsam sprechen hilft ihm, dich zu verstehen",
           "Mehrfache Wiederholungen sind auf 160m üblich"
         ],
         "explanation": "Auf 160m erwarte mehrmaliges Wiederholen deines Rufzeichens. Werde nicht frustriert - der andere Operator arbeitet hart dich durch das Rauschen zu hören. Geduld ist essentiell.",
@@ -3061,7 +3061,7 @@
           "73 und Rufzeichen ist ausreichend",
           "Riskiere nicht das QSO mit einem langen Abschluss zu verlieren"
         ],
-        "explanation": "Du hast ein anspruchsvolles 160m QSO geschafft! Wichtige Fähigkeiten: sorgfältig zuhören, langsam sprechen, geduldig sein mit QSB und QRN, Austausche kurz halten, und teilweises Kopieren als normal akzeptieren. Das ist Topband-Betrieb vom Feinsten.",
+        "explanation": "Du hast ein anspruchsvolles 160m QSO geschafft! Wichtige Fähigkeiten: sorgfältig zuhören, langsam sprechen, geduldig sein mit QSB und QRN, Austausche kurz halten, und unvollständiges Verstehen als normal akzeptieren. Das ist Topband-Betrieb vom Feinsten.",
         "options": {
           "brief-73": {
             "text": "G4TPB... Arthur... QSL... danke... 73... gutes DX... [CALLSIGN]...",
@@ -3190,17 +3190,17 @@
         "explanation": "Mehrere Faktoren beeinflussen jetzt das QSO: QSB (Schwund), QRN (atmosphärisches Rauschen von Gewittern) und schwächer werdende Signale. Wenn sich Bedingungen so verschlechtern ist es Zeit über Beenden nachzudenken oder zumindest den Austausch zu vereinfachen."
       },
       "user-decides": {
-        "text": "VK3BDX... Bruce... QSL... du bist auch 4 mal 5 hier... mit QSB... schlage vor wir tauschen 73 solange wir noch kopieren können... [CALLSIGN]...",
+        "text": "VK3BDX... Bruce... QSL... du bist auch 4 mal 5 hier... mit QSB... schlage vor wir tauschen 73 solange wir uns noch verstehen... [CALLSIGN]...",
         "hints": [
           "Bedingungen verschlechtern sich - erwäge abzuschließen",
           "Es ist besser sauber zu beenden als den Kontakt zu verlieren",
           "Schlage 73 vor solange ihr euch noch hören könnt",
           "QRS (langsamer) könnte helfen, aber das Band schließt vielleicht"
         ],
-        "explanation": "Eine wichtige Fähigkeit ist zu erkennen wann man abschließen sollte. Beenden solange man noch kopieren kann stellt sicher dass das QSO ordentlich abgeschlossen wird. Ein QSO verlängern zu wollen wenn das Band schließt resultiert oft in einem \"verlorenen\" Kontakt.",
+        "explanation": "Eine wichtige Fähigkeit ist zu erkennen wann man abschließen sollte. Beenden solange man sich noch verstehen kann stellt sicher dass das QSO ordentlich abgeschlossen wird. Ein QSO verlängern zu wollen wenn das Band schließt resultiert oft in einem \"verlorenen\" Kontakt.",
         "options": {
           "suggest-closing": {
-            "text": "VK3BDX... Bruce... QSL... du bist auch 4 mal 5 hier mit QSB... schlage vor wir tauschen 73 solange wir noch kopieren... [CALLSIGN]...",
+            "text": "VK3BDX... Bruce... QSL... du bist auch 4 mal 5 hier mit QSB... schlage vor wir tauschen 73 solange wir uns noch verstehen... [CALLSIGN]...",
             "feedback": "Kluge Entscheidung! Beenden während du noch lesbare Aufnahme hast stellt ein vollständiges QSO sicher."
           },
           "try-qrs": {
