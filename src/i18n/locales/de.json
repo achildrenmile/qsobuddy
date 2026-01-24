@@ -984,10 +984,10 @@
     },
     "sota-qso": {
       "sota-cq": {
-        "text": "CQ SOTA, CQ SOTA von OE/KT-027. Hier ist OE8FHK/P, Oscar Echo Acht Foxtrot Hotel Kilo Portable, rufe CQ SOTA vom Dobratsch. QRP. QRZ?",
+        "text": "CQ SOTA, CQ SOTA von OE/KT-072. Hier ist OE8YYY/P, Oscar Echo Acht Yankee Yankee Yankee Portable, rufe CQ SOTA vom Dobratsch. QRP. QRZ?",
         "hints": [
           "\"CQ SOTA\" ruft nach Summits on the Air Chasern",
-          "OE/KT-027 ist die Gipfelreferenz (Region Kärnten, Österreich)",
+          "OE/KT-072 ist die Gipfelreferenz (Region Kärnten, Österreich)",
           "QRP bedeutet sie arbeiten mit niedriger Leistung (meist 5 Watt oder weniger)"
         ],
         "explanation": "SOTA-Aktivierer wandern auf Gipfel und arbeiten mit tragbarer Ausrüstung. QRP (niedrige Leistung) ist üblich weil sie auf Batterien angewiesen sind. Die Gipfelreferenz identifiziert den spezifischen Berg."
@@ -1012,7 +1012,7 @@
         }
       },
       "sota-weak-signal": {
-        "text": "[CALLSIGN], du bist 5-7 mit etwas QSB. Ich arbeite mit 5 Watt vom Gipfel. Du bist im Log für OE/KT-027!",
+        "text": "[CALLSIGN], du bist 5-7 mit etwas QSB. Ich arbeite mit 5 Watt vom Gipfel. Du bist im Log für OE/KT-072!",
         "hints": [
           "5-7 bedeutet lesbar aber nicht ganz so stark wie 5-9",
           "QSB bedeutet Signalschwund",
@@ -1021,7 +1021,7 @@
         "explanation": "SOTA-Signale haben oft QSB (Schwund) wegen der Berglage und QRP-Leistung. Erwarte nicht 5-9 Signale von jedem Gipfel-Aktivierer!"
       },
       "user-sota-exchange": {
-        "text": "Danke Hans! Du bist 5-5 hier in [STATE]. Tolles Signal für QRP!",
+        "text": "Danke Christina! Du bist 5-5 hier in [STATE]. Tolles Signal für QRP!",
         "hints": [
           "Gib einen ehrlichen Signalrapport - es hilft ihnen",
           "SOTA-Aktivierer schätzen Ermutigung",

@@ -25,10 +25,10 @@ export const sotaQsoScenario: Scenario = {
     'Complete an efficient signal exchange',
   ],
   qGroupsCovered: ['QRP', 'QSB', 'QSL'],
-  otherCallsign: 'OE8HJK/P',
-  otherName: 'Hans',
+  otherCallsign: 'OE8YYY/P',
+  otherName: 'Christina',
   otherQth: 'Dobratsch, Kärnten',
-  reference: 'OE/KT-027',
+  reference: 'OE/KT-072',
 
   startStep: 'sota-cq',
 
@@ -38,10 +38,10 @@ export const sotaQsoScenario: Scenario = {
       id: 'sota-cq',
       speaker: 'other',
       type: 'directed_cq',
-      text: 'CQ SOTA, CQ SOTA from OE/KT-027. This is OE8HJK/P, Oscar Echo Eight Hotel Juliet Kilo portable, calling CQ SOTA from Dobratsch. QRP. QRZ?',
+      text: 'CQ SOTA, CQ SOTA from OE/KT-072. This is OE8YYY/P, Oscar Echo Eight Yankee Yankee Yankee portable, calling CQ SOTA from Dobratsch. QRP. QRZ?',
       hints: [
         '"CQ SOTA" calls for Summits on the Air chasers',
-        'OE/KT-027 is the summit reference (Kärnten region, Austria)',
+        'OE/KT-072 is the summit reference (Kärnten region, Austria)',
         'QRP means they\'re running low power (usually 5 watts or less)',
       ],
       explanation:
@@ -90,7 +90,7 @@ export const sotaQsoScenario: Scenario = {
       id: 'sota-weak-signal',
       speaker: 'other',
       type: 'exchange',
-      text: '[CALLSIGN], you\'re 5-7 with some QSB. I\'m running 5 watts from the summit. You\'re in the log for OE/KT-027!',
+      text: '[CALLSIGN], you\'re 5-7 with some QSB. I\'m running 5 watts from the summit. You\'re in the log for OE/KT-072!',
       hints: [
         '5-7 means readable but not quite as strong as 5-9',
         'QSB means signal fading',
