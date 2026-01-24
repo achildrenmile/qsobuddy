@@ -8,7 +8,7 @@
  * Secondary language: English (en)
  */
 
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useScenario } from './hooks/useScenario';
 import { useQGroupTracker } from './hooks/useQGroupTracker';
@@ -18,7 +18,6 @@ import { useTheme } from './hooks/useTheme';
 import { useConfig } from './hooks/useConfig';
 import { QSOScene } from './components/QSOScene';
 import { ScenarioSelector } from './components/ScenarioSelector';
-import { ModeSelector } from './components/ModeSelector';
 import { LanguageSelector } from './components/LanguageSelector';
 import { ThemeToggle } from './components/ThemeToggle';
 import { LegalPage } from './components/LegalPage';
@@ -26,7 +25,7 @@ import { QGroupGlossary } from './components/QGroupGlossary';
 import { TutorialOverlay } from './components/TutorialOverlay';
 import { HelpPanel, HelpButton } from './components/HelpPanel';
 import { ALL_SCENARIOS } from './data/scenarios';
-import type { Scenario } from './types';
+import type { Scenario, Mode } from './types';
 import './i18n';
 import './index.css';
 
@@ -40,9 +39,6 @@ function App() {
 
   // Current view
   const [view, setView] = useState<AppView>('home');
-
-  // Selected scenario (before starting)
-  const [selectedScenario, setSelectedScenario] = useState<Scenario | null>(null);
 
   // Scenario hook for state management
   const scenario = useScenario();
@@ -62,35 +58,21 @@ function App() {
   // Runtime config for parent site branding
   const { config, hasParentSite } = useConfig();
 
-  // Ref for auto-scrolling to start button
-  const startSectionRef = useRef<HTMLDivElement>(null);
-
-  // Handle scenario selection
-  const handleSelectScenario = useCallback((s: Scenario) => {
-    setSelectedScenario(s);
-    // Auto-scroll to start section after selection
-    setTimeout(() => {
-      startSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 100);
-  }, []);
-
-  // Handle mode selection and start
-  const handleStartPractice = useCallback(() => {
-    if (!selectedScenario) return;
-
+  // Handle direct start from scenario card
+  const handleStartPractice = useCallback((selectedScenario: Scenario, mode: Mode) => {
+    scenario.setMode(mode);
     scenario.loadScenario(selectedScenario);
     setView('practice');
 
     // In watch mode, start playing automatically
-    if (scenario.state.mode === 'watch') {
+    if (mode === 'watch') {
       setTimeout(() => scenario.togglePlay(), 500);
     }
-  }, [selectedScenario, scenario]);
+  }, [scenario]);
 
   // Handle going back to home
   const handleBackToHome = useCallback(() => {
     setView('home');
-    setSelectedScenario(null);
     scenario.reset();
   }, [scenario]);
 
@@ -225,39 +207,13 @@ function App() {
               </div>
             </div>
 
-            {/* Scenario selection */}
+            {/* Scenario selection with direct start buttons */}
             <div data-tutorial="scenario-list">
               <ScenarioSelector
                 scenarios={ALL_SCENARIOS}
-                onSelect={handleSelectScenario}
-                selectedId={selectedScenario?.id}
+                onStart={handleStartPractice}
               />
             </div>
-
-            {/* Mode selection and start button - auto-scrolled into view */}
-            {selectedScenario && (
-              <div
-                ref={startSectionRef}
-                className="mt-6 p-6 bg-gradient-to-b from-green-50 to-white dark:from-green-900/20 dark:to-dark-secondary rounded-xl shadow-lg border-2 border-green-200 dark:border-green-800"
-                data-tutorial="mode-selector"
-              >
-                <ModeSelector
-                  currentMode={scenario.state.mode}
-                  onSelectMode={scenario.setMode}
-                />
-
-                <div className="mt-6 flex justify-center">
-                  <button
-                    onClick={handleStartPractice}
-                    className="px-10 py-4 bg-green-500 hover:bg-green-600 text-white text-lg font-bold rounded-xl
-                      transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl
-                      animate-pulse hover:animate-none"
-                  >
-                    {t('controls.startPractice')}
-                  </button>
-                </div>
-              </div>
-            )}
 
             {/* Quick tips */}
             <div className="mt-8 grid gap-4 md:grid-cols-2">

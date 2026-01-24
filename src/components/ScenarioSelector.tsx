@@ -1,24 +1,22 @@
 /**
  * ScenarioSelector Component
  *
- * Displays available scenarios as cards for selection.
- * Shows difficulty, duration, and learning objectives.
+ * Displays available scenarios as cards with direct start buttons.
+ * Each card has Watch and Guided mode buttons for immediate start.
  * All text is localized.
  */
 
 import { useTranslation } from 'react-i18next';
-import type { Scenario, ScenarioCategory } from '../types';
+import type { Scenario, ScenarioCategory, Mode } from '../types';
 
 interface ScenarioSelectorProps {
   scenarios: Scenario[];
-  onSelect: (scenario: Scenario) => void;
-  selectedId?: string;
+  onStart: (scenario: Scenario, mode: Mode) => void;
 }
 
 export function ScenarioSelector({
   scenarios,
-  onSelect,
-  selectedId,
+  onStart,
 }: ScenarioSelectorProps) {
   const { t } = useTranslation();
 
@@ -71,20 +69,12 @@ export function ScenarioSelector({
       <div className="grid gap-4 md:grid-cols-2">
         {scenarios.map((scenario) => {
           const category = categories.find((c) => c.id === scenario.category);
-          const isSelected = selectedId === scenario.id;
           const scenarioKey = getScenarioKey(scenario.id);
 
           return (
-            <button
+            <div
               key={scenario.id}
-              onClick={() => onSelect(scenario)}
-              className={`
-                text-left p-4 rounded-xl border-2 transition-all duration-200
-                ${isSelected
-                  ? 'border-green-500 bg-green-50 dark:bg-green-500/20 ring-2 ring-green-200 dark:ring-green-500/30'
-                  : 'border-gray-200 dark:border-dark-border bg-white dark:bg-dark-secondary hover:border-gray-300 dark:hover:border-slate-500 hover:shadow-md'
-                }
-              `}
+              className="p-4 rounded-xl border-2 border-gray-200 dark:border-dark-border bg-white dark:bg-dark-secondary hover:border-gray-300 dark:hover:border-slate-500 hover:shadow-md transition-all duration-200"
             >
               {/* Header */}
               <div className="flex items-start justify-between mb-2">
@@ -121,7 +111,7 @@ export function ScenarioSelector({
               </p>
 
               {/* Meta info */}
-              <div className="flex items-center gap-4 text-xs text-gray-500 dark:text-slate-500">
+              <div className="flex items-center gap-4 text-xs text-gray-500 dark:text-slate-500 mb-4">
                 <span className="flex items-center gap-1">
                   <ClockIcon />
                   ~{scenario.duration} {t('scenarios.minutes')}
@@ -138,23 +128,24 @@ export function ScenarioSelector({
                 )}
               </div>
 
-              {/* Learning objectives (collapsed by default, shown on selection) */}
-              {isSelected && (
-                <div className="mt-3 pt-3 border-t border-gray-200 dark:border-dark-border">
-                  <div className="text-xs font-semibold text-gray-700 dark:text-slate-300 mb-2">
-                    {t('scenarios.whatYouWillLearn')}
-                  </div>
-                  <ul className="text-xs text-gray-600 dark:text-slate-400 space-y-1">
-                    {(t(`scenarioContent.${scenarioKey}.objectives`, { returnObjects: true }) as string[]).map((obj, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="text-green-500 dark:text-green-400 mt-0.5">✓</span>
-                        {obj}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </button>
+              {/* Start buttons */}
+              <div className="flex gap-2">
+                <button
+                  onClick={() => onStart(scenario, 'watch')}
+                  className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 bg-blue-500 hover:bg-blue-600 active:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors min-h-[44px]"
+                >
+                  <span>👁️</span>
+                  <span>{t('modes.watch.name')}</span>
+                </button>
+                <button
+                  onClick={() => onStart(scenario, 'guided')}
+                  className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-sm font-medium rounded-lg transition-colors min-h-[44px]"
+                >
+                  <span>🎯</span>
+                  <span>{t('modes.guided.name')}</span>
+                </button>
+              </div>
+            </div>
           );
         })}
       </div>
