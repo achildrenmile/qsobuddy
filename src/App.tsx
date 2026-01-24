@@ -8,7 +8,7 @@
  * Secondary language: English (en)
  */
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useScenario } from './hooks/useScenario';
 import { useQGroupTracker } from './hooks/useQGroupTracker';
@@ -62,9 +62,16 @@ function App() {
   // Runtime config for parent site branding
   const { config, hasParentSite } = useConfig();
 
+  // Ref for auto-scrolling to start button
+  const startSectionRef = useRef<HTMLDivElement>(null);
+
   // Handle scenario selection
   const handleSelectScenario = useCallback((s: Scenario) => {
     setSelectedScenario(s);
+    // Auto-scroll to start section after selection
+    setTimeout(() => {
+      startSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 100);
   }, []);
 
   // Handle mode selection and start
@@ -176,13 +183,46 @@ function App() {
         {view === 'home' && (
           <div className="p-4 md:p-6">
             {/* Welcome section */}
-            <div className="text-center mb-8 py-6">
+            <div className="text-center mb-6 py-4">
               <h2 className="text-3xl font-bold text-gray-800 dark:text-slate-100 mb-3">
                 {t('welcome.title')}
               </h2>
               <p className="text-gray-600 dark:text-slate-400 max-w-xl mx-auto">
                 {t('welcome.description')}
               </p>
+            </div>
+
+            {/* User settings - compact, above scenarios */}
+            <div className="mb-6 p-3 bg-white dark:bg-dark-secondary rounded-xl shadow-sm border border-gray-200 dark:border-dark-border" data-tutorial="callsign-input">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-sm font-medium text-gray-700 dark:text-slate-300">{t('station.title')}:</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="text"
+                    value={scenario.state.userCallsign}
+                    onChange={(e) =>
+                      scenario.updateSettings({
+                        callsign: e.target.value.toUpperCase(),
+                      })
+                    }
+                    className="w-28 px-2 py-1.5 bg-white dark:bg-dark-tertiary border border-gray-300 dark:border-dark-border rounded-lg
+                      font-mono uppercase text-sm text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500
+                      focus:ring-2 focus:ring-blue-400 focus:border-blue-400"
+                    placeholder={t('station.callsignPlaceholder')}
+                  />
+                  <input
+                    type="text"
+                    value={scenario.state.userName}
+                    onChange={(e) =>
+                      scenario.updateSettings({ name: e.target.value })
+                    }
+                    className="w-24 px-2 py-1.5 bg-white dark:bg-dark-tertiary border border-gray-300 dark:border-dark-border rounded-lg
+                      text-sm text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500
+                      focus:ring-2 focus:ring-blue-400 focus:border-blue-400"
+                    placeholder={t('station.namePlaceholder')}
+                  />
+                </div>
+              </div>
             </div>
 
             {/* Scenario selection */}
@@ -194,9 +234,13 @@ function App() {
               />
             </div>
 
-            {/* Mode selection and start button */}
+            {/* Mode selection and start button - auto-scrolled into view */}
             {selectedScenario && (
-              <div className="mt-8 p-6 bg-white dark:bg-dark-secondary rounded-xl shadow-sm border border-gray-200 dark:border-dark-border" data-tutorial="mode-selector">
+              <div
+                ref={startSectionRef}
+                className="mt-6 p-6 bg-gradient-to-b from-green-50 to-white dark:from-green-900/20 dark:to-dark-secondary rounded-xl shadow-lg border-2 border-green-200 dark:border-green-800"
+                data-tutorial="mode-selector"
+              >
                 <ModeSelector
                   currentMode={scenario.state.mode}
                   onSelectMode={scenario.setMode}
@@ -205,55 +249,15 @@ function App() {
                 <div className="mt-6 flex justify-center">
                   <button
                     onClick={handleStartPractice}
-                    className="px-8 py-3 bg-green-500 hover:bg-green-600 text-white font-bold rounded-lg
-                      transform hover:scale-105 transition-all duration-200 shadow-md hover:shadow-lg"
+                    className="px-10 py-4 bg-green-500 hover:bg-green-600 text-white text-lg font-bold rounded-xl
+                      transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl
+                      animate-pulse hover:animate-none"
                   >
                     {t('controls.startPractice')}
                   </button>
                 </div>
               </div>
             )}
-
-            {/* User settings */}
-            <div className="mt-8 p-4 bg-white dark:bg-dark-secondary rounded-xl shadow-sm border border-gray-200 dark:border-dark-border" data-tutorial="callsign-input">
-              <h3 className="font-bold text-gray-700 dark:text-slate-200 mb-3">{t('station.title')}</h3>
-              <div className="grid gap-4 md:grid-cols-2">
-                <div>
-                  <label className="block text-sm text-gray-600 dark:text-slate-400 mb-1">
-                    {t('station.callsign')}
-                  </label>
-                  <input
-                    type="text"
-                    value={scenario.state.userCallsign}
-                    onChange={(e) =>
-                      scenario.updateSettings({
-                        callsign: e.target.value.toUpperCase(),
-                      })
-                    }
-                    className="w-full px-3 py-2 bg-white dark:bg-dark-tertiary border border-gray-300 dark:border-dark-border rounded-lg
-                      font-mono uppercase text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500
-                      focus:ring-2 focus:ring-blue-400 focus:border-blue-400"
-                    placeholder={t('station.callsignPlaceholder')}
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm text-gray-600 dark:text-slate-400 mb-1">
-                    {t('station.name')}
-                  </label>
-                  <input
-                    type="text"
-                    value={scenario.state.userName}
-                    onChange={(e) =>
-                      scenario.updateSettings({ name: e.target.value })
-                    }
-                    className="w-full px-3 py-2 bg-white dark:bg-dark-tertiary border border-gray-300 dark:border-dark-border rounded-lg
-                      text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500
-                      focus:ring-2 focus:ring-blue-400 focus:border-blue-400"
-                    placeholder={t('station.namePlaceholder')}
-                  />
-                </div>
-              </div>
-            </div>
 
             {/* Quick tips */}
             <div className="mt-8 grid gap-4 md:grid-cols-2">
