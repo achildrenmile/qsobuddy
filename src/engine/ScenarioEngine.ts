@@ -293,8 +293,9 @@ export function updateUserSettings(
 ): ScenarioState {
   return {
     ...state,
-    userCallsign: settings.callsign || state.userCallsign,
-    userName: settings.name || state.userName,
+    // Use explicit undefined check to allow empty strings
+    userCallsign: settings.callsign !== undefined ? settings.callsign : state.userCallsign,
+    userName: settings.name !== undefined ? settings.name : state.userName,
   };
 }
 
