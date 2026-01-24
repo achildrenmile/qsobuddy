@@ -26,7 +26,7 @@ export const casualQsoScenario: Scenario = {
     'End the QSO properly with 73',
   ],
   qGroupsCovered: ['QTH', 'QSL', 'QSO', 'QRZ'],
-  otherCallsign: 'OE8XKX',
+  otherCallsign: 'OE8FHK',
   otherName: 'Franz',
   otherQth: 'Villach, Kärnten',
 
@@ -38,7 +38,7 @@ export const casualQsoScenario: Scenario = {
       id: 'cq-call',
       speaker: 'other',
       type: 'cq',
-      text: 'CQ CQ CQ, this is OE8XKX, Oscar Echo Eight X-ray Kilo X-ray, calling CQ and standing by.',
+      text: 'CQ CQ CQ, this is OE8FHK, Oscar Echo Eight Foxtrot Hotel Kilo, calling CQ and standing by.',
       hints: [
         'CQ is a general call to any station',
         'The callsign is given twice, then phonetically',
@@ -56,12 +56,12 @@ export const casualQsoScenario: Scenario = {
       id: 'user-answer',
       speaker: 'user',
       type: 'answer',
-      text: 'OE8XKX, this is [CALLSIGN], [CALLSIGN_PHONETIC].',
-      expectedPattern: '^OE8XKX.+this is.+',
+      text: 'OE8FHK, this is [CALLSIGN], [CALLSIGN_PHONETIC].',
+      expectedPattern: '^OE8FHK.+this is.+',
       options: [
         {
           id: 'correct-answer',
-          text: 'OE8XKX, this is [CALLSIGN], [CALLSIGN_PHONETIC].',
+          text: 'OE8FHK, this is [CALLSIGN], [CALLSIGN_PHONETIC].',
           isCorrect: true,
           feedback: 'Perfect! You addressed the calling station and gave your callsign clearly.',
         },
@@ -70,7 +70,7 @@ export const casualQsoScenario: Scenario = {
           text: 'This is [CALLSIGN], [CALLSIGN_PHONETIC].',
           isCorrect: false,
           feedback:
-            'Almost! It\'s good practice to address the station you\'re calling (OE8XKX) before giving your callsign.',
+            'Almost! It\'s good practice to address the station you\'re calling (OE8FHK) before giving your callsign.',
         },
         {
           id: 'just-callsign',
@@ -83,9 +83,9 @@ export const casualQsoScenario: Scenario = {
       validation: [
         {
           type: 'contains',
-          value: 'OE8XKX',
+          value: 'OE8FHK',
           message: 'Include the callsign of the station you\'re calling',
-          hint: 'Start with their callsign: OE8XKX',
+          hint: 'Start with their callsign: OE8FHK',
           severity: 'error',
         },
         {
@@ -226,7 +226,7 @@ export const casualQsoScenario: Scenario = {
       id: 'other-closing',
       speaker: 'other',
       type: 'closing',
-      text: 'Well, it\'s been great talking with you, [NAME]. Thanks for the QSO! I\'ll let you go. 73 and hope to catch you again soon. OE8XKX clear with [CALLSIGN].',
+      text: 'Well, it\'s been great talking with you, [NAME]. Thanks for the QSO! I\'ll let you go. 73 and hope to catch you again soon. OE8FHK clear with [CALLSIGN].',
       hints: [
         '73 means "best regards" - a traditional ham radio farewell',
         '"Clear" indicates the QSO is ending',

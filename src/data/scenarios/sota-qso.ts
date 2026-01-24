@@ -25,7 +25,7 @@ export const sotaQsoScenario: Scenario = {
     'Complete an efficient signal exchange',
   ],
   qGroupsCovered: ['QRP', 'QSB', 'QSL'],
-  otherCallsign: 'OE8XKX/P',
+  otherCallsign: 'OE8HJK/P',
   otherName: 'Hans',
   otherQth: 'Dobratsch, Kärnten',
   reference: 'OE/KT-027',
@@ -38,7 +38,7 @@ export const sotaQsoScenario: Scenario = {
       id: 'sota-cq',
       speaker: 'other',
       type: 'directed_cq',
-      text: 'CQ SOTA, CQ SOTA from OE/KT-027. This is OE8XKX/P, Oscar Echo Eight X-ray Kilo X-ray portable, calling CQ SOTA from Dobratsch. QRP. QRZ?',
+      text: 'CQ SOTA, CQ SOTA from OE/KT-027. This is OE8HJK/P, Oscar Echo Eight Hotel Juliet Kilo portable, calling CQ SOTA from Dobratsch. QRP. QRZ?',
       hints: [
         '"CQ SOTA" calls for Summits on the Air chasers',
         'OE/KT-027 is the summit reference (Kärnten region, Austria)',

@@ -26,7 +26,7 @@ export const potaQsoScenario: Scenario = {
     'Know what "hunter" and "activator" mean',
   ],
   qGroupsCovered: ['QSL', 'QRZ', 'QSY'],
-  otherCallsign: 'OE8XBB/P',
+  otherCallsign: 'OE8ABC/P',
   otherName: 'Maria',
   otherQth: 'Nationalpark Hohe Tauern, Kärnten',
   reference: 'OE-0001',
@@ -39,7 +39,7 @@ export const potaQsoScenario: Scenario = {
       id: 'pota-cq',
       speaker: 'other',
       type: 'directed_cq',
-      text: 'CQ POTA, CQ POTA, this is OE8XBB/P activating OE-0001, Oscar Echo Zero Zero Zero One, Nationalpark Hohe Tauern. QRZ?',
+      text: 'CQ POTA, CQ POTA, this is OE8ABC/P activating OE-0001, Oscar Echo Zero Zero Zero One, Nationalpark Hohe Tauern. QRZ?',
       hints: [
         '"CQ POTA" is a directed call for Parks on the Air hunters',
         'OE-0001 is the POTA park reference number',
@@ -75,7 +75,7 @@ export const potaQsoScenario: Scenario = {
         },
         {
           id: 'full-call',
-          text: 'OE8XBB/P, this is [CALLSIGN], [CALLSIGN_PHONETIC]',
+          text: 'OE8ABC/P, this is [CALLSIGN], [CALLSIGN_PHONETIC]',
           isCorrect: true,
           feedback:
             'This works, but in POTA you can be brief - just your callsign is fine since they know you\'re calling them.',

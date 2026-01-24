@@ -750,7 +750,7 @@
   "scenarioSteps": {
     "casual-qso": {
       "cq-call": {
-        "text": "CQ CQ CQ, hier ist OE8XKX, Oscar Echo Acht X-ray Kilo X-ray, rufe CQ und höre.",
+        "text": "CQ CQ CQ, hier ist OE8FHK, Oscar Echo Acht Foxtrot Hotel Kilo, rufe CQ und höre.",
         "hints": [
           "CQ ist ein allgemeiner Ruf an jede Station",
           "Das Rufzeichen wird zweimal gegeben, dann buchstabiert",
@@ -759,7 +759,7 @@
         "explanation": "Ein CQ-Ruf ist wie Funkamateure nach Kontakten suchen. \"CQ\" kommt von \"seek you\" und bedeutet \"rufe jede Station\". Der Operator gibt sein Rufzeichen zweimal und buchstabiert es dann phonetisch zur Klarheit."
       },
       "user-answer": {
-        "text": "OE8XKX, hier ist [CALLSIGN], [CALLSIGN_PHONETIC].",
+        "text": "OE8FHK, hier ist [CALLSIGN], [CALLSIGN_PHONETIC].",
         "hints": [
           "Beginne mit deren Rufzeichen, dann sage \"hier ist\" und dein Rufzeichen",
           "Phonetische Buchstabierung hilft beim korrekten Aufnehmen"
@@ -767,12 +767,12 @@
         "explanation": "Beim Antworten auf einen CQ-Ruf, adressiere immer zuerst die rufende Station, dann identifiziere dich klar.",
         "options": {
           "correct-answer": {
-            "text": "OE8XKX, hier ist [CALLSIGN], [CALLSIGN_PHONETIC].",
+            "text": "OE8FHK, hier ist [CALLSIGN], [CALLSIGN_PHONETIC].",
             "feedback": "Perfekt! Du hast die rufende Station angesprochen und dein Rufzeichen klar gegeben."
           },
           "no-their-call": {
             "text": "Hier ist [CALLSIGN], [CALLSIGN_PHONETIC].",
-            "feedback": "Fast! Es ist gute Praxis, die Station die du rufst (OE8XKX) anzusprechen, bevor du dein Rufzeichen gibst."
+            "feedback": "Fast! Es ist gute Praxis, die Station die du rufst (OE8FHK) anzusprechen, bevor du dein Rufzeichen gibst."
           },
           "just-callsign": {
             "text": "[CALLSIGN]",
@@ -781,7 +781,7 @@
         },
         "validation": {
           "includeCallsign": "Gib das Rufzeichen der Station an, die du rufst",
-          "startWithCallsign": "Beginne mit deren Rufzeichen: OE8XKX",
+          "startWithCallsign": "Beginne mit deren Rufzeichen: OE8FHK",
           "useThisIs": "Verwende \"hier ist\" vor deinem Rufzeichen",
           "sayThisIs": "Sage \"hier ist\" gefolgt von deinem Rufzeichen"
         }
@@ -851,7 +851,7 @@
         }
       },
       "other-closing": {
-        "text": "Nun, es war schön mit dir zu sprechen, [NAME]. Danke für das QSO! Ich lasse dich jetzt weiter. 73 und hoffe dich bald wieder zu hören. OE8XKX Ende mit [CALLSIGN].",
+        "text": "Nun, es war schön mit dir zu sprechen, [NAME]. Danke für das QSO! Ich lasse dich jetzt weiter. 73 und hoffe dich bald wieder zu hören. OE8FHK Ende mit [CALLSIGN].",
         "hints": [
           "73 bedeutet \"beste Grüße\" - ein traditioneller Funkamateur-Abschied",
           "\"Ende\" zeigt an, dass das QSO beendet wird"
@@ -888,7 +888,7 @@
     },
     "pota-qso": {
       "pota-cq": {
-        "text": "CQ POTA, CQ POTA, hier ist OE8XBB/P aktiviere OE-0001, Oscar Echo Null Null Null Eins, Nationalpark Hohe Tauern. QRZ?",
+        "text": "CQ POTA, CQ POTA, hier ist OE8ABC/P aktiviere OE-0001, Oscar Echo Null Null Null Eins, Nationalpark Hohe Tauern. QRZ?",
         "hints": [
           "\"CQ POTA\" ist ein gerichteter Ruf für Parks on the Air Jäger",
           "OE-0001 ist die POTA-Parkreferenz",
@@ -914,7 +914,7 @@
             "feedback": "Gut! Phonetik hilft bei schwierigen Bedingungen oder schwachen Signalen."
           },
           "full-call": {
-            "text": "OE8XBB/P, hier ist [CALLSIGN], [CALLSIGN_PHONETIC]",
+            "text": "OE8ABC/P, hier ist [CALLSIGN], [CALLSIGN_PHONETIC]",
             "feedback": "Das funktioniert, aber bei POTA kannst du kürzer sein - nur dein Rufzeichen reicht, da sie wissen dass du sie rufst."
           }
         }
@@ -984,7 +984,7 @@
     },
     "sota-qso": {
       "sota-cq": {
-        "text": "CQ SOTA, CQ SOTA von OE/KT-027. Hier ist OE8XKX/P, Oscar Echo Acht X-ray Kilo X-ray Portable, rufe CQ SOTA vom Dobratsch. QRP. QRZ?",
+        "text": "CQ SOTA, CQ SOTA von OE/KT-027. Hier ist OE8FHK/P, Oscar Echo Acht Foxtrot Hotel Kilo Portable, rufe CQ SOTA vom Dobratsch. QRP. QRZ?",
         "hints": [
           "\"CQ SOTA\" ruft nach Summits on the Air Chasern",
           "OE/KT-027 ist die Gipfelreferenz (Region Kärnten, Österreich)",
@@ -3603,7 +3603,7 @@
     "callsigns": {
       "title": "Rufzeichen verstehen",
       "content1": "Jeder lizenzierte Funkamateur hat ein einzigartiges Rufzeichen. Es besteht aus einem Präfix (Land), einer Nummer (Region) und einem Suffix (persönlich).",
-      "content2": "Beispiele: DL1ABC (Deutschland), OE8XKX (Österreich), HB9QRS (Schweiz). Das Präfix zeigt das Land, die Zahl oft die Region.",
+      "content2": "Beispiele: DL1ABC (Deutschland), OE8FHK (Österreich), HB9QRS (Schweiz). Das Präfix zeigt das Land, die Zahl oft die Region.",
       "example": "DL = Deutschland, OE = Österreich, HB9 = Schweiz",
       "content3": "Gib hier dein eigenes Rufzeichen ein, damit es in den Übungen verwendet werden kann."
     },
@@ -3674,7 +3674,7 @@
       },
       "callsigns": {
         "title": "Rufzeichen verstehen",
-        "content": "Jeder lizenzierte Funkamateur hat ein einzigartiges Rufzeichen. Es besteht aus:\n\n• Präfix: Zeigt das Land (DL = Deutschland, OE = Österreich)\n• Ziffer: Oft die Region\n• Suffix: Persönliche Buchstaben\n\nBeispiele:\nDL1ABC - Deutschland\nOE8XKX - Österreich\nHB9QRS - Schweiz"
+        "content": "Jeder lizenzierte Funkamateur hat ein einzigartiges Rufzeichen. Es besteht aus:\n\n• Präfix: Zeigt das Land (DL = Deutschland, OE = Österreich)\n• Ziffer: Oft die Region\n• Suffix: Persönliche Buchstaben\n\nBeispiele:\nDL1ABC - Deutschland\nOE8FHK - Österreich\nHB9QRS - Schweiz"
       },
       "signalReports": {
         "title": "Signalrapporte (RST)",

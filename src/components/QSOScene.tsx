@@ -53,7 +53,7 @@ export function QSOScene({
 
   const otherOperator: OperatorConfig = useMemo(() => ({
     name: scenario?.otherName || 'OM',
-    callsign: scenario?.otherCallsign || 'OE8XKX',
+    callsign: scenario?.otherCallsign || 'OE8FHK',
     variant: scenario?.category === 'pota'
       ? 'pota'
       : scenario?.category === 'sota'

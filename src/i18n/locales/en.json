@@ -750,7 +750,7 @@
   "scenarioSteps": {
     "casual-qso": {
       "cq-call": {
-        "text": "CQ CQ CQ, this is OE8XKX, Oscar Echo Eight X-ray Kilo X-ray, calling CQ and standing by.",
+        "text": "CQ CQ CQ, this is OE8FHK, Oscar Echo Eight Foxtrot Hotel Kilo, calling CQ and standing by.",
         "hints": [
           "CQ is a general call to any station",
           "The callsign is given twice, then phonetically",
@@ -759,7 +759,7 @@
         "explanation": "A CQ call is how hams look for contacts. \"CQ\" comes from \"seek you\" and means \"calling any station.\" The operator gives their callsign twice and then spells it phonetically for clarity."
       },
       "user-answer": {
-        "text": "OE8XKX, this is [CALLSIGN], [CALLSIGN_PHONETIC].",
+        "text": "OE8FHK, this is [CALLSIGN], [CALLSIGN_PHONETIC].",
         "hints": [
           "Start with their callsign, then say \"this is\" and your callsign",
           "Using phonetics for your callsign helps them copy it correctly"
@@ -767,12 +767,12 @@
         "explanation": "When answering a CQ, always address the calling station first, then identify yourself clearly.",
         "options": {
           "correct-answer": {
-            "text": "OE8XKX, this is [CALLSIGN], [CALLSIGN_PHONETIC].",
+            "text": "OE8FHK, this is [CALLSIGN], [CALLSIGN_PHONETIC].",
             "feedback": "Perfect! You addressed the calling station and gave your callsign clearly."
           },
           "no-their-call": {
             "text": "This is [CALLSIGN], [CALLSIGN_PHONETIC].",
-            "feedback": "Almost! It's good practice to address the station you're calling (OE8XKX) before giving your callsign."
+            "feedback": "Almost! It's good practice to address the station you're calling (OE8FHK) before giving your callsign."
           },
           "just-callsign": {
             "text": "[CALLSIGN]",
@@ -781,7 +781,7 @@
         },
         "validation": {
           "includeCallsign": "Include the callsign of the station you're calling",
-          "startWithCallsign": "Start with their callsign: OE8XKX",
+          "startWithCallsign": "Start with their callsign: OE8FHK",
           "useThisIs": "Use \"this is\" before your callsign",
           "sayThisIs": "Say \"this is\" followed by your callsign"
         }
@@ -851,7 +851,7 @@
         }
       },
       "other-closing": {
-        "text": "Well, it's been great talking with you, [NAME]. Thanks for the QSO! I'll let you go. 73 and hope to catch you again soon. OE8XKX clear with [CALLSIGN].",
+        "text": "Well, it's been great talking with you, [NAME]. Thanks for the QSO! I'll let you go. 73 and hope to catch you again soon. OE8FHK clear with [CALLSIGN].",
         "hints": [
           "73 means \"best regards\" - a traditional ham radio farewell",
           "\"Clear\" indicates the QSO is ending"
@@ -888,7 +888,7 @@
     },
     "pota-qso": {
       "pota-cq": {
-        "text": "CQ POTA, CQ POTA, this is OE8XBB/P activating OE-0001, Oscar Echo Zero Zero Zero One, Nationalpark Hohe Tauern. QRZ?",
+        "text": "CQ POTA, CQ POTA, this is OE8ABC/P activating OE-0001, Oscar Echo Zero Zero Zero One, Nationalpark Hohe Tauern. QRZ?",
         "hints": [
           "\"CQ POTA\" is a directed call for Parks on the Air hunters",
           "OE-0001 is the POTA park reference number",
@@ -914,7 +914,7 @@
             "feedback": "Great! Phonetics help in crowded conditions or weak signals."
           },
           "full-call": {
-            "text": "OE8XBB/P, this is [CALLSIGN], [CALLSIGN_PHONETIC]",
+            "text": "OE8ABC/P, this is [CALLSIGN], [CALLSIGN_PHONETIC]",
             "feedback": "This works, but in POTA you can be brief - just your callsign is fine since they know you're calling them."
           }
         }
@@ -984,7 +984,7 @@
     },
     "sota-qso": {
       "sota-cq": {
-        "text": "CQ SOTA, CQ SOTA from OE/KT-027. This is OE8XKX/P, Oscar Echo Eight X-ray Kilo X-ray portable, calling CQ SOTA from Dobratsch. QRP. QRZ?",
+        "text": "CQ SOTA, CQ SOTA from OE/KT-027. This is OE8FHK/P, Oscar Echo Eight Foxtrot Hotel Kilo portable, calling CQ SOTA from Dobratsch. QRP. QRZ?",
         "hints": [
           "\"CQ SOTA\" calls for Summits on the Air chasers",
           "OE/KT-027 is the summit reference (Kärnten region, Austria)",
@@ -3598,12 +3598,12 @@
       "title": "What is a QSO?",
       "content1": "A QSO (pronounced \"Cue-Ess-Oh\") is a radio conversation between two or more amateur radio stations. The term comes from the international Q-codes.",
       "content2": "A typical QSO consists of: a call (CQ), response, exchange of information (names, location, signal strength), and farewell.",
-      "example": "CQ CQ CQ, this is OE8XKX, Oscar Echo Eight X-ray Kilo X-ray, CQ and standing by."
+      "example": "CQ CQ CQ, this is OE8FHK, Oscar Echo Eight Foxtrot Hotel Kilo, CQ and standing by."
     },
     "callsigns": {
       "title": "Understanding Callsigns",
       "content1": "Every licensed amateur radio operator has a unique callsign. It consists of a prefix (country), a number (region), and a suffix (personal).",
-      "content2": "Examples: OE8XKX (Austria), DL3ABC (Germany), G3ABC (UK). The prefix shows the country, the number often indicates the region.",
+      "content2": "Examples: OE8FHK (Austria), DL3ABC (Germany), G3ABC (UK). The prefix shows the country, the number often indicates the region.",
       "example": "OE = Austria, DL = Germany, G = UK, W = USA",
       "content3": "Enter your own callsign here so it can be used in the exercises."
     },
@@ -3632,13 +3632,13 @@
       "title": "Phonetic Alphabet",
       "content1": "To avoid confusion, letters are spelled using the phonetic alphabet. Internationally, the NATO alphabet is used: Alpha, Bravo, Charlie...",
       "content2": "Numbers are spoken individually: 0=Zero, 1=One, 2=Two, 3=Three, 4=Four, 5=Five, 6=Six, 7=Seven, 8=Eight, 9=Niner.",
-      "example": "OE8XKX = Oscar Echo Eight X-ray Kilo X-ray"
+      "example": "OE8FHK = Oscar Echo Eight Foxtrot Hotel Kilo"
     },
     "closing": {
       "title": "Ending a QSO",
       "content1": "A QSO is ended with \"73\" (best regards). This is a friendly standard greeting among amateur radio operators worldwide.",
       "content2": "After saying goodbye, state your callsign and indicate you're finished, e.g., \"clear\" or \"out\".",
-      "example": "Thanks for the QSO, John! 73 and all the best. OE8XKX, clear."
+      "example": "Thanks for the QSO, John! 73 and all the best. OE8FHK, clear."
     },
     "appOverview": {
       "title": "App Overview",
@@ -3674,7 +3674,7 @@
       },
       "callsigns": {
         "title": "Understanding Callsigns",
-        "content": "Every licensed amateur has a unique callsign consisting of:\n\n• Prefix: Shows the country (OE = Austria, DL = Germany)\n• Number: Often the region\n• Suffix: Personal letters\n\nExamples:\nOE8XKX - Austria\nDL3ABC - Germany\nG3ABC - UK"
+        "content": "Every licensed amateur has a unique callsign consisting of:\n\n• Prefix: Shows the country (OE = Austria, DL = Germany)\n• Number: Often the region\n• Suffix: Personal letters\n\nExamples:\nOE8FHK - Austria\nDL3ABC - Germany\nG3ABC - UK"
       },
       "signalReports": {
         "title": "Signal Reports (RST)",
