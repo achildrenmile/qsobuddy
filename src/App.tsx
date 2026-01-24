@@ -175,7 +175,7 @@ function App() {
             </div>
 
             {/* User settings - compact, above scenarios */}
-            <div className="mb-6 p-3 bg-white dark:bg-dark-secondary rounded-xl shadow-sm border border-gray-200 dark:border-dark-border" data-tutorial="callsign-input">
+            <div className="mb-4 p-3 bg-white dark:bg-dark-secondary rounded-xl shadow-sm border border-gray-200 dark:border-dark-border" data-tutorial="callsign-input">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="text-sm font-medium text-gray-700 dark:text-slate-300">{t('station.title')}:</span>
                 <div className="flex flex-wrap items-center gap-2">
@@ -207,6 +207,24 @@ function App() {
               </div>
             </div>
 
+            {/* Mode explanation */}
+            <div className="mb-6 grid gap-3 sm:grid-cols-2">
+              <div className="flex items-start gap-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+                <span className="text-xl">👁️</span>
+                <div>
+                  <div className="font-medium text-blue-800 dark:text-blue-300">{t('modes.watch.name')}</div>
+                  <p className="text-xs text-blue-600 dark:text-blue-400">{t('modes.watch.description')}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
+                <span className="text-xl">🎯</span>
+                <div>
+                  <div className="font-medium text-green-800 dark:text-green-300">{t('modes.guided.name')}</div>
+                  <p className="text-xs text-green-600 dark:text-green-400">{t('modes.guided.description')}</p>
+                </div>
+              </div>
+            </div>
+
             {/* Scenario selection with direct start buttons */}
             <div data-tutorial="scenario-list">
               <ScenarioSelector
@@ -215,19 +233,6 @@ function App() {
               />
             </div>
 
-            {/* Quick tips */}
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
-              <QuickTip
-                icon="👁️"
-                title={t('quickTips.watchMode.title')}
-                description={t('quickTips.watchMode.description')}
-              />
-              <QuickTip
-                icon="🎯"
-                title={t('quickTips.guidedMode.title')}
-                description={t('quickTips.guidedMode.description')}
-              />
-            </div>
           </div>
         )}
 
@@ -366,25 +371,6 @@ function App() {
         onSetSearchQuery={help.setSearchQuery}
         onExpandTopic={help.expandTopic}
       />
-    </div>
-  );
-}
-
-/**
- * Quick tip card component
- */
-interface QuickTipProps {
-  icon: string;
-  title: string;
-  description: string;
-}
-
-function QuickTip({ icon, title, description }: QuickTipProps) {
-  return (
-    <div className="bg-white dark:bg-dark-secondary rounded-lg p-4 shadow-sm border border-gray-200 dark:border-dark-border">
-      <div className="text-2xl mb-2">{icon}</div>
-      <h4 className="font-bold text-gray-800 dark:text-slate-100 mb-1">{title}</h4>
-      <p className="text-sm text-gray-600 dark:text-slate-400">{description}</p>
     </div>
   );
 }
