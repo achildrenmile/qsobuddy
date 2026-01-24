@@ -166,11 +166,11 @@ export function TutorialOverlay({
       {/* Tutorial content card */}
       <div
         ref={contentRef}
-        className="z-20 w-[90vw] max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden"
+        className="z-20 w-[90vw] max-w-md bg-white dark:bg-dark-secondary rounded-2xl shadow-2xl overflow-hidden"
         style={getTooltipPosition()}
       >
         {/* Module progress indicators */}
-        <div className="flex gap-1 p-3 bg-gray-50 border-b border-gray-100 relative">
+        <div className="flex gap-1 p-3 bg-gray-50 dark:bg-dark-tertiary border-b border-gray-100 dark:border-dark-border relative">
           {TUTORIAL_MODULES.map((module, index) => (
             <div
               key={module}
@@ -179,14 +179,14 @@ export function TutorialOverlay({
                   ? 'bg-green-500'
                   : index === currentModuleIndex
                     ? 'bg-blue-500'
-                    : 'bg-gray-200'
+                    : 'bg-gray-200 dark:bg-slate-600'
               }`}
             />
           ))}
           {/* Close button for mobile */}
           <button
             onClick={onSkip}
-            className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600 active:text-gray-800 rounded-full hover:bg-gray-200 active:bg-gray-300 transition-colors"
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-gray-400 dark:text-slate-400 hover:text-gray-600 dark:hover:text-slate-200 active:text-gray-800 dark:active:text-white rounded-full hover:bg-gray-200 dark:hover:bg-slate-600 active:bg-gray-300 dark:active:bg-slate-500 transition-colors"
             aria-label={t('tutorial.skip')}
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -204,10 +204,10 @@ export function TutorialOverlay({
               {moduleInfo.icon}
             </div>
             <div>
-              <h3 className="font-bold text-gray-800">
+              <h3 className="font-bold text-gray-800 dark:text-slate-100">
                 {t(currentStep.titleKey)}
               </h3>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-gray-500 dark:text-slate-400">
                 {t('tutorial.stepOf', { current: stepNumber, total: totalSteps })}
               </p>
             </div>
@@ -216,17 +216,17 @@ export function TutorialOverlay({
 
         {/* Content */}
         <div className="px-4 pb-4">
-          <p className="text-gray-700 leading-relaxed">
+          <p className="text-gray-700 dark:text-slate-300 leading-relaxed">
             {t(currentStep.contentKey)}
           </p>
 
           {/* Example box */}
           {currentStep.hasExample && currentStep.exampleKey && (
-            <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-100">
-              <div className="text-xs font-semibold text-blue-600 uppercase tracking-wide mb-1">
+            <div className="mt-4 p-3 bg-blue-50 dark:bg-blue-900/30 rounded-lg border border-blue-100 dark:border-blue-800">
+              <div className="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wide mb-1">
                 {t('tutorial.example')}
               </div>
-              <p className="text-blue-800 font-mono text-sm">
+              <p className="text-blue-800 dark:text-blue-200 font-mono text-sm">
                 {t(currentStep.exampleKey)}
               </p>
             </div>
@@ -234,7 +234,7 @@ export function TutorialOverlay({
         </div>
 
         {/* Progress bar */}
-        <div className="h-1 bg-gray-100">
+        <div className="h-1 bg-gray-100 dark:bg-dark-tertiary">
           <div
             className="h-full bg-gradient-to-r from-blue-500 to-green-500 transition-all duration-300"
             style={{ width: `${progressPercent}%` }}
@@ -242,10 +242,10 @@ export function TutorialOverlay({
         </div>
 
         {/* Navigation - touch-friendly buttons */}
-        <div className="p-3 sm:p-4 bg-gray-50 flex items-center justify-between gap-2">
+        <div className="p-3 sm:p-4 bg-gray-50 dark:bg-dark-tertiary flex items-center justify-between gap-2">
           <button
             onClick={onSkip}
-            className="text-sm text-gray-500 hover:text-gray-700 active:text-gray-900 transition-colors min-h-[44px] px-3"
+            className="text-sm text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200 active:text-gray-900 dark:active:text-white transition-colors min-h-[44px] px-3"
           >
             {t('tutorial.skip')}
           </button>
@@ -254,7 +254,7 @@ export function TutorialOverlay({
             {!isFirstStep && (
               <button
                 onClick={onPrevious}
-                className="px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-800 active:text-gray-900 transition-colors min-h-[44px]"
+                className="px-4 py-2.5 text-sm font-medium text-gray-600 dark:text-slate-300 hover:text-gray-800 dark:hover:text-slate-100 active:text-gray-900 dark:active:text-white transition-colors min-h-[44px]"
               >
                 {t('tutorial.previous')}
               </button>
