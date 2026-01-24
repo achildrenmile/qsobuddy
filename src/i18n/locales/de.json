@@ -67,7 +67,7 @@
       "description": "Lerne den Umgang mit Situationen, in denen sich eine andere Station nicht korrekt identifiziert. Übe das Anfordern von Rufzeichen und professionelles Beenden wenn keine ordnungsgemäße Identifikation erfolgt."
     },
     "emergencyBreakinQso": {
-      "title": "Notfall-Einbruch",
+      "title": "Notfall-Unterbrechung",
       "description": "Lerne den Umgang mit Prioritäts- oder Notfallverkehr der in dein QSO einbricht. Übe sofortige Bestätigung, Freigabe der Frequenz und Disziplin auf dem Band."
     },
     "maydayQso": {
@@ -658,7 +658,7 @@
     },
     "emergencyBreakinQso": {
       "objectives": [
-        "Einen Prioritäts-Einbruch erkennen",
+        "Einen Prioritäts-Unterbrechung erkennen",
         "Sofort und ohne Verzögerung bestätigen",
         "Die Frequenz umgehend freigeben",
         "Antworten minimal und effizient halten",
@@ -1852,7 +1852,7 @@
           "Du kannst der Notfallstation kurz danken",
           "Versuche dein QSO fortzusetzen oder gehe QRT"
         ],
-        "explanation": "Du hast den Notfall-Einbruch korrekt gehandhabt: sofortige Bestätigung, Freigabe ohne Fragen, Stille während des Notfalls und jetzt angemessene Fortsetzung. So sollte Prioritätsverkehr gehandhabt werden.",
+        "explanation": "Du hast den Notfall-Unterbrechung korrekt gehandhabt: sofortige Bestätigung, Freigabe ohne Fragen, Stille während des Notfalls und jetzt angemessene Fortsetzung. So sollte Prioritätsverkehr gehandhabt werden.",
         "options": {
           "thank-and-resume": {
             "text": "OE2MRC, danke. Viel Erfolg bei der Rettung. [CALLSIGN]. Hans, DL5ABC, bist du noch da?",
