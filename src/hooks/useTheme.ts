@@ -20,7 +20,7 @@ function getInitialPreference(): ThemePreference {
   if (stored === 'light' || stored === 'dark' || stored === 'auto') {
     return stored;
   }
-  return 'auto'; // Default to auto
+  return 'dark'; // Default to dark
 }
 
 /**

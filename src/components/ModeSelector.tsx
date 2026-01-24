@@ -1,7 +1,7 @@
 /**
  * ModeSelector Component
  *
- * Allows user to select between Watch, Guided, and Free modes.
+ * Allows user to select between Watch and Guided modes.
  * All text is localized.
  */
 
@@ -24,7 +24,6 @@ export function ModeSelector({
   const modes: { id: Mode; icon: string }[] = [
     { id: 'watch', icon: '👁️' },
     { id: 'guided', icon: '🎯' },
-    { id: 'free', icon: '✍️' },
   ];
 
   return (

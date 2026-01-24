@@ -4,7 +4,7 @@
  * The main scene component that displays:
  * - Two operators (avatars)
  * - Speech bubbles between them
- * - Input controls for guided/free modes
+ * - Input controls for guided mode
  * - Control bar for playback
  */
 
@@ -14,7 +14,6 @@ import type { ScenarioState, ScenarioStep, OperatorConfig } from '../types';
 import { OperatorAvatar } from './OperatorAvatar';
 import { SpeechBubble, HintBubble, ExplanationBubble } from './SpeechBubble';
 import { ResponseSelector } from './ResponseSelector';
-import { FreeInput } from './FreeInput';
 import { ControlBar } from './ControlBar';
 import { translateScenarioStep } from '../utils/scenarioTranslations';
 
@@ -26,12 +25,6 @@ interface QSOSceneProps {
   onTogglePlay: () => void;
   onRequestHint: () => void;
   onGuidedResponse: (optionId: string) => { feedback: string; isCorrect: boolean };
-  onFreeResponse: (input: string) => {
-    errors: string[];
-    warnings: string[];
-    suggestions: string[];
-    isValid: boolean;
-  };
   interpolate: (text: string) => string;
   onQGroupClick?: (code: string) => void;
 }
@@ -44,7 +37,6 @@ export function QSOScene({
   onTogglePlay,
   onRequestHint,
   onGuidedResponse,
-  onFreeResponse,
   interpolate,
   onQGroupClick,
 }: QSOSceneProps) {
@@ -61,7 +53,7 @@ export function QSOScene({
 
   const otherOperator: OperatorConfig = useMemo(() => ({
     name: scenario?.otherName || 'OM',
-    callsign: scenario?.otherCallsign || 'W1XXX',
+    callsign: scenario?.otherCallsign || 'OE8XKX',
     variant: scenario?.category === 'pota'
       ? 'pota'
       : scenario?.category === 'sota'
@@ -225,7 +217,7 @@ export function QSOScene({
           )}
         </div>
 
-        {/* User input area (guided/free modes) */}
+        {/* User input area (guided mode) */}
         {!isComplete && awaitingInput && currentStep?.speaker === 'user' && (
           <div className="px-4 md:px-8 py-4 bg-gray-50 dark:bg-dark-tertiary border-t border-gray-200 dark:border-dark-border">
             {mode === 'guided' && currentStep.options && (
@@ -233,13 +225,6 @@ export function QSOScene({
                 options={currentStep.options}
                 onSelect={onGuidedResponse}
                 interpolate={interpolate}
-              />
-            )}
-
-            {mode === 'free' && (
-              <FreeInput
-                onSubmit={onFreeResponse}
-                placeholder={t('scene.respondAs', { callsign: state.userCallsign })}
               />
             )}
           </div>

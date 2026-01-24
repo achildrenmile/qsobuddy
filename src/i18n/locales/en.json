@@ -120,10 +120,6 @@
     "guided": {
       "name": "Guided",
       "description": "Choose from suggested responses"
-    },
-    "free": {
-      "name": "Free",
-      "description": "Type your own responses"
     }
   },
   "controls": {
@@ -141,9 +137,9 @@
   "station": {
     "title": "Your Station",
     "callsign": "Your Callsign",
-    "callsignPlaceholder": "W5XXX",
+    "callsignPlaceholder": "OE8KTN",
     "name": "Your Name",
-    "namePlaceholder": "Alex"
+    "namePlaceholder": "Max"
   },
   "progress": {
     "qCodesLearned": "Q-codes learned:",
@@ -225,15 +221,13 @@
     "guidedMode": {
       "title": "Guided Mode",
       "description": "Choose from suggested responses. Get feedback on your choices."
-    },
-    "freeMode": {
-      "title": "Free Mode",
-      "description": "Type your own responses. The system validates your input."
     }
   },
   "footer": {
     "tagline": "QSO Buddy - Learn amateur radio QSOs the fun way!",
-    "openGlossary": "Open Q-Group Glossary"
+    "openGlossary": "Open Q-Group Glossary",
+    "partOf": "Part of",
+    "tools": "Tools"
   },
   "legal": {
     "back": "Back to Home",
@@ -748,7 +742,7 @@
   "scenarioSteps": {
     "casual-qso": {
       "cq-call": {
-        "text": "CQ CQ CQ, this is W1ABC, Whiskey One Alpha Bravo Charlie, calling CQ and standing by.",
+        "text": "CQ CQ CQ, this is OE8XKX, Oscar Echo Eight X-ray Kilo X-ray, calling CQ and standing by.",
         "hints": [
           "CQ is a general call to any station",
           "The callsign is given twice, then phonetically",
@@ -757,7 +751,7 @@
         "explanation": "A CQ call is how hams look for contacts. \"CQ\" comes from \"seek you\" and means \"calling any station.\" The operator gives their callsign twice and then spells it phonetically for clarity."
       },
       "user-answer": {
-        "text": "W1ABC, this is [CALLSIGN], [CALLSIGN_PHONETIC].",
+        "text": "OE8XKX, this is [CALLSIGN], [CALLSIGN_PHONETIC].",
         "hints": [
           "Start with their callsign, then say \"this is\" and your callsign",
           "Using phonetics for your callsign helps them copy it correctly"
@@ -765,12 +759,12 @@
         "explanation": "When answering a CQ, always address the calling station first, then identify yourself clearly.",
         "options": {
           "correct-answer": {
-            "text": "W1ABC, this is [CALLSIGN], [CALLSIGN_PHONETIC].",
+            "text": "OE8XKX, this is [CALLSIGN], [CALLSIGN_PHONETIC].",
             "feedback": "Perfect! You addressed the calling station and gave your callsign clearly."
           },
           "no-their-call": {
             "text": "This is [CALLSIGN], [CALLSIGN_PHONETIC].",
-            "feedback": "Almost! It's good practice to address the station you're calling (W1ABC) before giving your callsign."
+            "feedback": "Almost! It's good practice to address the station you're calling (OE8XKX) before giving your callsign."
           },
           "just-callsign": {
             "text": "[CALLSIGN]",
@@ -779,13 +773,13 @@
         },
         "validation": {
           "includeCallsign": "Include the callsign of the station you're calling",
-          "startWithCallsign": "Start with their callsign: W1ABC",
+          "startWithCallsign": "Start with their callsign: OE8XKX",
           "useThisIs": "Use \"this is\" before your callsign",
           "sayThisIs": "Say \"this is\" followed by your callsign"
         }
       },
       "other-reply": {
-        "text": "[CALLSIGN], good morning! Thanks for the call. You're 5 by 9 into Boston. Name here is John, Juliet Oscar Hotel November. How do you copy?",
+        "text": "[CALLSIGN], good morning! Thanks for the call. You're 5 by 9 into Villach. Name here is Franz, Foxtrot Romeo Alpha November Zulu. How do you copy?",
         "hints": [
           "\"5 by 9\" is a signal report: 5 for readability, 9 for signal strength",
           "The operator introduces themselves by name"
@@ -793,7 +787,7 @@
         "explanation": "The RST system rates signals: Readability (1-5), Strength (1-9). \"5 by 9\" or \"59\" is the best report - perfectly readable and very strong signal."
       },
       "user-report": {
-        "text": "Good morning John! You're also 5 by 9 here in [QTH]. Name is [NAME]. Back to you.",
+        "text": "Good morning Franz! You're also 5 by 9 here in [QTH]. Name is [NAME]. Back to you.",
         "hints": [
           "Give them a signal report (like \"5 by 9\")",
           "Tell them your name and location",
@@ -802,7 +796,7 @@
         "explanation": "In a casual QSO, exchange signal reports, names, and locations. Be friendly - this is a conversation!",
         "options": {
           "full-exchange": {
-            "text": "Good morning John! You're also 5 by 9 here in [QTH]. Name is [NAME]. Back to you.",
+            "text": "Good morning Franz! You're also 5 by 9 here in [QTH]. Name is [NAME]. Back to you.",
             "feedback": "Excellent! You gave a complete exchange with signal report, QTH, and name."
           },
           "short-exchange": {
@@ -820,7 +814,7 @@
         }
       },
       "other-qth": {
-        "text": "Great copy, [NAME]! So you're in [QTH]? What's the weather like there today? Here in Boston we have clear skies. Over.",
+        "text": "Great copy, [NAME]! So you're in [QTH]? What's the weather like there today? Here in Villach we have clear skies. Over.",
         "hints": [
           "Casual QSOs often include small talk about weather, equipment, etc."
         ],
@@ -835,7 +829,7 @@
         "explanation": "Casual QSOs are about making connections. Share whatever feels natural - equipment, weather, hobbies.",
         "options": {
           "weather-chat": {
-            "text": "The weather here is nice too, sunny and warm. Running about 100 watts into a dipole today. Back to you, John.",
+            "text": "The weather here is nice too, sunny and warm. Running about 100 watts into a dipole today. Back to you, Franz.",
             "feedback": "Great conversational exchange! Sharing info about your setup is very common."
           },
           "first-qso": {
@@ -849,7 +843,7 @@
         }
       },
       "other-closing": {
-        "text": "Well, it's been great talking with you, [NAME]. Thanks for the QSO! I'll let you go. 73 and hope to catch you again soon. W1ABC clear with [CALLSIGN].",
+        "text": "Well, it's been great talking with you, [NAME]. Thanks for the QSO! I'll let you go. 73 and hope to catch you again soon. OE8XKX clear with [CALLSIGN].",
         "hints": [
           "73 means \"best regards\" - a traditional ham radio farewell",
           "\"Clear\" indicates the QSO is ending"
@@ -857,7 +851,7 @@
         "explanation": "\"73\" is the ham radio way to say \"best regards\" or \"goodbye.\" It dates back to telegraph codes. The station going \"clear\" indicates they're done transmitting."
       },
       "user-closing": {
-        "text": "73, John! Thanks for the QSO. [CALLSIGN] clear.",
+        "text": "73, Franz! Thanks for the QSO. [CALLSIGN] clear.",
         "hints": [
           "Thank them for the QSO",
           "Say 73 (best regards)",
@@ -866,11 +860,11 @@
         "explanation": "A proper closing thanks the other operator, includes 73, and ends with your callsign. Now you've completed your first QSO!",
         "options": {
           "friendly-close": {
-            "text": "Thanks so much, John! Great talking with you. 73 and hope to hear you again. [CALLSIGN] clear.",
+            "text": "Thanks so much, Franz! Great talking with you. 73 and hope to hear you again. [CALLSIGN] clear.",
             "feedback": "Excellent closing! Friendly, grateful, and properly formatted."
           },
           "standard-close": {
-            "text": "73, John. Thanks for the QSO. [CALLSIGN] clear.",
+            "text": "73, Franz. Thanks for the QSO. [CALLSIGN] clear.",
             "feedback": "Good standard closing. Short, sweet, and proper."
           },
           "too-brief": {
@@ -885,187 +879,285 @@
       }
     },
     "pota-qso": {
-      "cq-call": {
-        "text": "CQ POTA CQ POTA, this is W5POTA, Whiskey Five Papa Oscar Tango Alpha, activating K-1234 in Texas, CQ POTA.",
+      "pota-cq": {
+        "text": "CQ POTA, CQ POTA, this is OE8XBB/P activating OE-0001, Oscar Echo Zero Zero Zero One, Nationalpark Hohe Tauern. QRZ?",
         "hints": [
-          "POTA stations call \"CQ POTA\" instead of just \"CQ\"",
-          "The park reference (K-1234) identifies which park they're activating",
-          "POTA activators need at least 10 contacts for a valid activation"
+          "\"CQ POTA\" is a directed call for Parks on the Air hunters",
+          "OE-0001 is the POTA park reference number",
+          "QRZ means \"who is calling?\""
         ],
-        "explanation": "Parks on the Air (POTA) is a program where hams operate from parks. Activators must make at least 10 contacts. Each park has a unique reference number."
+        "explanation": "POTA activators call \"CQ POTA\" to attract hunters (stations trying to contact parks). The park reference (OE-0001) is important for logging. OE- parks are in Austria."
       },
-      "user-answer": {
-        "text": "W5POTA, this is [CALLSIGN].",
+      "user-pota-answer": {
+        "text": "[CALLSIGN]",
         "hints": [
-          "POTA contacts are faster than regular QSOs",
-          "Just give their callsign then yours"
+          "In POTA, just give your callsign - keep it short",
+          "The activator has many stations waiting",
+          "Phonetics are helpful but not required for a quick call"
         ],
-        "explanation": "POTA activators are working many stations, so keep it short. No phonetics needed on first call.",
+        "explanation": "POTA exchanges are quick. Unlike casual QSOs, you usually just give your callsign. The activator controls the pace.",
         "options": {
-          "correct-answer": {
-            "text": "W5POTA, this is [CALLSIGN].",
-            "feedback": "Perfect! Short and clear - exactly what the POTA activator needs."
+          "just-call": {
+            "text": "[CALLSIGN]",
+            "feedback": "Perfect! In POTA, you typically just give your callsign. The activator has a pileup to work through."
           },
-          "with-phonetics": {
-            "text": "W5POTA, [CALLSIGN], [CALLSIGN_PHONETIC].",
-            "feedback": "Works, but phonetics on first call aren't needed for POTA. Save them for if asked."
+          "phonetic-call": {
+            "text": "[CALLSIGN_PHONETIC]",
+            "feedback": "Great! Phonetics help in crowded conditions or weak signals."
           },
-          "too-long": {
-            "text": "W5POTA, good afternoon, this is [CALLSIGN], [CALLSIGN_PHONETIC], calling you for a POTA contact.",
-            "feedback": "Too long for POTA! The activator has many stations to work. Keep it brief."
+          "full-call": {
+            "text": "OE8XBB/P, this is [CALLSIGN], [CALLSIGN_PHONETIC]",
+            "feedback": "This works, but in POTA you can be brief - just your callsign is fine since they know you're calling them."
           }
         }
       },
-      "other-reply": {
-        "text": "[CALLSIGN], 5 by 9, 73.",
+      "pota-exchange": {
+        "text": "[CALLSIGN], you're 5-9 in Kärnten. You're in my log for OE-0001!",
         "hints": [
-          "POTA exchanges are very brief - just signal report",
-          "\"5 by 9\" is the signal report"
+          "POTA activators give quick signal reports",
+          "They often confirm you're in the log immediately"
         ],
-        "explanation": "POTA exchanges are minimal - just a signal report. The activator is moving fast to make many contacts."
+        "explanation": "POTA activators work efficiently. They give a signal report and often confirm the log entry right away. Some may ask for your state/province."
       },
-      "user-report": {
-        "text": "5 by 9, thanks for the park! 73.",
+      "user-pota-exchange": {
+        "text": "Thanks! You're 5-9 in [STATE]. Good luck with the activation!",
         "hints": [
-          "Give your signal report",
-          "You can thank them for the activation",
-          "Keep it short!"
+          "Keep it quick - give your signal report and state",
+          "POTA activators need to work many stations",
+          "A quick \"good luck\" is friendly but don't chat"
         ],
-        "explanation": "As a hunter (the one contacting the activator), give a signal report and close. No long conversation in POTA.",
+        "explanation": "POTA exchanges are efficient: signal report and state. Don't tie up the frequency - other hunters are waiting.",
         "options": {
-          "quick-exchange": {
-            "text": "5 by 9, thanks for the park! 73.",
-            "feedback": "Perfect! Quick, polite, and complete."
+          "full-exchange": {
+            "text": "Thanks! You're 5-9 in [STATE]. Good luck with the activation!",
+            "feedback": "Excellent! Quick exchange with report and state - exactly what POTA activators need."
           },
-          "just-report": {
-            "text": "5 by 9, 73.",
-            "feedback": "Good! Brief and efficient."
+          "short-exchange": {
+            "text": "Roger, 5-9. Thanks for the park!",
+            "feedback": "Good and quick! Though including your state helps their logging."
           },
-          "too-chatty": {
-            "text": "You're coming in great here too, 5 by 9. What setup are you running today?",
-            "feedback": "Too chatty for POTA. The activator needs to keep moving. Save the ragchew for casual QSOs!"
+          "long-chat": {
+            "text": "Great to work you! You're 5-9 here in [STATE]. How's the weather in the Hohe Tauern? What radio are you running?",
+            "feedback": "Too long for POTA! Save the chat for casual QSOs - the activator has a pileup waiting."
+          }
+        }
+      },
+      "pota-qsl": {
+        "text": "QSL, 73! QRZ?",
+        "hints": [
+          "QSL confirms the contact",
+          "QRZ means they're ready for the next caller",
+          "73 is best regards/goodbye"
+        ],
+        "explanation": "The activator confirms with \"QSL\" (I confirm), says quick 73, and immediately calls \"QRZ?\" for the next station. This keeps the pileup moving."
+      },
+      "user-pota-close": {
+        "text": "73!",
+        "hints": [
+          "Just a quick 73 is all you need",
+          "The activator is already calling for the next station"
+        ],
+        "explanation": "You've completed a POTA QSO! These are quick but rewarding. As a hunter, you'll get credit for contacting this park in the POTA program.",
+        "options": {
+          "quick-73": {
+            "text": "73!",
+            "feedback": "Perfect! Quick and clean. The activator is already calling the next station."
+          },
+          "thanks-73": {
+            "text": "Thanks, 73!",
+            "feedback": "Good! Short and sweet."
+          },
+          "long-goodbye": {
+            "text": "Thanks so much for the activation, Maria. Great to add another park to my log. 73 and hope to catch you at another park!",
+            "feedback": "Way too long! The activator has already moved on. Save the long goodbyes for casual QSOs."
           }
         }
       }
     },
     "sota-qso": {
-      "cq-call": {
-        "text": "CQ SOTA CQ SOTA, this is G4SOTA/P, portable on G/LD-001, CQ SOTA.",
+      "sota-cq": {
+        "text": "CQ SOTA, CQ SOTA from OE/KT-027. This is OE8XKX/P, Oscar Echo Eight X-ray Kilo X-ray portable, calling CQ SOTA from Dobratsch. QRP. QRZ?",
         "hints": [
-          "SOTA stations add /P for portable",
-          "The summit reference (G/LD-001) identifies the mountain",
-          "SOTA activators are often QRP (low power) due to battery limits"
+          "\"CQ SOTA\" calls for Summits on the Air chasers",
+          "OE/KT-027 is the summit reference (Kärnten region, Austria)",
+          "QRP means they're running low power (usually 5 watts or less)"
         ],
-        "explanation": "Summits on the Air (SOTA) is similar to POTA but for mountain summits. Activators hike up with their gear, so they typically run QRP with limited time."
+        "explanation": "SOTA activators hike to summits and operate with portable equipment. QRP (low power) is common because they're running on batteries. The summit reference identifies the specific peak."
       },
-      "user-answer": {
-        "text": "G4SOTA/P, this is [CALLSIGN].",
+      "user-sota-answer": {
+        "text": "[CALLSIGN]",
         "hints": [
-          "SOTA contacts are very quick - the activator is on a mountain!",
-          "Keep it short and clear"
+          "Just give your callsign - keep it brief",
+          "SOTA activators may have weak signals due to QRP",
+          "Be patient if they ask for a repeat"
         ],
-        "explanation": "SOTA activators have limited time and battery. Keep your call brief.",
+        "explanation": "SOTA is similar to POTA in pacing. The activator may be cold, tired, and running low on battery, so efficiency is appreciated.",
         "options": {
-          "correct-answer": {
-            "text": "G4SOTA/P, this is [CALLSIGN].",
-            "feedback": "Perfect! Quick and clear."
-          },
-          "just-callsign": {
+          "just-call": {
             "text": "[CALLSIGN]",
-            "feedback": "Too brief - give their callsign first so they know who's calling."
+            "feedback": "Perfect! Like POTA, SOTA answers are typically just your callsign."
+          },
+          "phonetic": {
+            "text": "[CALLSIGN_PHONETIC]",
+            "feedback": "Good thinking! Phonetics help since SOTA activators often have weaker signals."
           }
         }
       },
-      "other-reply": {
-        "text": "[CALLSIGN], 5 by 9, 73 de G4SOTA/P.",
+      "sota-weak-signal": {
+        "text": "[CALLSIGN], you're 5-7 with some QSB. I'm running 5 watts from the summit. You're in the log for OE/KT-027!",
         "hints": [
-          "SOTA exchanges are minimal",
-          "The activator is conserving battery and time"
+          "5-7 means readable but not quite as strong as 5-9",
+          "QSB means signal fading",
+          "They confirm the summit reference and log entry"
         ],
-        "explanation": "SOTA exchanges are ultra-quick. The activator is on a summit, possibly in bad weather, and needs to make more contacts before descending."
+        "explanation": "SOTA signals often have QSB (fading) due to the mountaintop location and QRP power. Don't expect 5-9 signals from every summit activator!"
       },
-      "user-report": {
-        "text": "5 by 9, thanks for the summit! 73.",
+      "user-sota-exchange": {
+        "text": "Thanks Hans! You're 5-5 here in [STATE]. Great signal for QRP!",
         "hints": [
-          "Give a quick signal report",
-          "Thank them for the activation"
+          "Give an honest signal report - it helps them",
+          "SOTA activators appreciate encouragement",
+          "Include your state for their log"
         ],
-        "explanation": "As a chaser, thank the activator for their effort in climbing the summit!",
+        "explanation": "Be honest with signal reports - it helps activators know if they need to try a different frequency or antenna. A kind word about their QRP signal is always welcome!",
         "options": {
-          "quick-thanks": {
-            "text": "5 by 9, thanks for the summit! 73.",
-            "feedback": "Perfect! Quick and appreciative."
+          "encouraging": {
+            "text": "Thanks! You're 5-5 here in [STATE]. Great signal for QRP from the summit!",
+            "feedback": "Excellent! Acknowledging their QRP effort is encouraging. SOTA activators love hearing their signal is making it."
           },
-          "minimal": {
-            "text": "5 by 9, 73.",
-            "feedback": "Good! Efficient and correct."
+          "standard": {
+            "text": "You're 5-5 in [STATE]. 73!",
+            "feedback": "Good and efficient!"
+          },
+          "honest-weak": {
+            "text": "Copy, you're 3-3 with heavy QSB. [STATE]. Hope you make the contacts you need!",
+            "feedback": "Honest reports are helpful! SOTA activators appreciate knowing their real signal strength."
+          }
+        }
+      },
+      "sota-final": {
+        "text": "QSL, thanks for the chase! 73 from the summit. QRZ SOTA?",
+        "hints": [
+          "\"Chase\" is SOTA terminology - you're a \"chaser,\" they're an \"activator\"",
+          "They immediately call for more chasers"
+        ],
+        "explanation": "In SOTA, hunters are called \"chasers\" and operators on summits are \"activators.\" Both earn points in the SOTA program."
+      },
+      "user-sota-close": {
+        "text": "73, stay safe on the mountain!",
+        "hints": [
+          "Keep it brief",
+          "Wishing them a safe hike down is a nice touch"
+        ],
+        "explanation": "You've completed a SOTA QSO! As a chaser, you earn points toward SOTA awards. The activator is probably cold and ready for their next contact!",
+        "options": {
+          "safety-wish": {
+            "text": "73, stay safe on the descent!",
+            "feedback": "Thoughtful! SOTA activators still have to hike down. Wishing them safety is a nice touch."
+          },
+          "quick-73": {
+            "text": "73!",
+            "feedback": "Short and sweet, lets them get back to making contacts."
           }
         }
       }
     },
     "contest-qso": {
-      "cq-call": {
-        "text": "CQ Contest, K1TEST.",
+      "contest-cq": {
+        "text": "CQ Contest, CQ Contest, K3LR",
         "hints": [
-          "Contest CQ calls are extremely brief",
-          "Just \"CQ Contest\" and callsign",
-          "Time is everything in contests!"
+          "Contest CQ calls are very short",
+          "No phonetics unless needed",
+          "They may call CQ rapidly between contacts"
         ],
-        "explanation": "In contests, every second counts. CQ calls are as short as possible - just enough to attract attention and convey the callsign."
+        "explanation": "Contest CQs are stripped down - just \"CQ Contest\" and the callsign. Every second saved adds up over a 48-hour contest. Big contest stations may make thousands of contacts!"
       },
-      "user-answer": {
+      "user-contest-call": {
         "text": "[CALLSIGN]",
         "hints": [
-          "In contests, you just give your callsign",
-          "No \"this is\" or phonetics needed"
+          "Just your callsign - nothing else",
+          "Contest operating is all about speed",
+          "Every extra word costs time"
         ],
-        "explanation": "Contest answers are a single callsign. The contest operator will copy it or ask for a repeat.",
+        "explanation": "In contests, you just drop in your callsign. The contest station knows you're calling them - no need to say their call or add extras.",
         "options": {
-          "just-call": {
+          "callsign-only": {
             "text": "[CALLSIGN]",
-            "feedback": "Perfect! Exactly what's expected in a contest."
+            "feedback": "Perfect! In contests, just drop in your callsign. Nothing else needed."
           },
-          "too-formal": {
-            "text": "K1TEST, this is [CALLSIGN], [CALLSIGN_PHONETIC].",
-            "feedback": "Too long for a contest! Just give your callsign."
+          "phonetic": {
+            "text": "[CALLSIGN_PHONETIC]",
+            "feedback": "Phonetics are fine if conditions are rough, but just the callsign is usually enough."
+          },
+          "too-much": {
+            "text": "K3LR this is [CALLSIGN], [CALLSIGN_PHONETIC], calling in the contest",
+            "feedback": "Way too long for a contest! Just your callsign. Seriously, that's it."
           }
         }
       },
-      "other-reply": {
-        "text": "[CALLSIGN], 5 9, 14.",
+      "contest-exchange-their": {
+        "text": "[CALLSIGN], 59 05",
         "hints": [
-          "Contest exchanges have a specific format",
-          "\"5 9\" is the signal report (always 59 in contests)",
-          "The number (14) is their serial contact number"
+          "59 is the signal report (everyone gives 59 in contests)",
+          "05 is the contest exchange (their contact number, zone, state, etc.)",
+          "The format varies by contest"
         ],
-        "explanation": "Contest exchanges vary by contest but typically include a signal report (standard 59) plus an exchange like serial number, zone, or other data."
+        "explanation": "Contest exchanges vary by contest type. This example uses serial numbers (this is their 5th contact). Other contests use zones, states, power, or other info. Signal reports are almost always 59 - no one bothers with accurate reports in contests!"
       },
-      "user-report": {
-        "text": "5 9, 01.",
+      "user-contest-exchange": {
+        "text": "59 [STATE]",
         "hints": [
-          "Give your report: always 59",
-          "Give your serial contact number"
+          "Give 59 plus your exchange info",
+          "In this contest, the exchange is your state",
+          "No extra words!"
         ],
-        "explanation": "In contests, you give 59 (always) plus your exchange (here, serial number). Keep it fast!",
+        "explanation": "Your contest exchange is 59 plus whatever the contest requires. Don't overthink the signal report - everyone gives 59 in contests, regardless of actual signal strength.",
         "options": {
           "correct-exchange": {
-            "text": "5 9, 01.",
-            "feedback": "Perfect! Standard contest exchange."
+            "text": "59 [STATE]",
+            "feedback": "Exactly right! Quick and efficient."
+          },
+          "with-roger": {
+            "text": "Roger, 59 [STATE]",
+            "feedback": "Fine, though \"Roger\" isn't necessary. Pure exchange is faster."
           },
           "with-thanks": {
-            "text": "5 9, number 01, thanks!",
-            "feedback": "Works, but \"thanks\" is optional in contests. Speed matters!"
+            "text": "Thanks! You're 59 here too, and I'm in [STATE]",
+            "feedback": "Too wordy! In contests: signal report, exchange, done. No pleasantries."
           }
         }
       },
-      "other-closing": {
-        "text": "TU, QRZ?",
+      "contest-confirm": {
+        "text": "TU K3LR QRZ",
         "hints": [
-          "\"TU\" (thank you) ends the exchange",
-          "\"QRZ?\" means they're looking for the next station",
-          "The contest operator is immediately ready for the next call"
+          "TU means \"thank you\"",
+          "They give their call again (good operating)",
+          "QRZ means they're ready for the next caller"
         ],
-        "explanation": "\"TU QRZ\" is the contest pattern: thank the current contact and immediately call for the next one. No small talk!"
+        "explanation": "\"TU\" (thank you) followed by their call and \"QRZ\" is the standard contest pattern. It confirms your exchange was received and invites the next caller. Quick and professional!"
+      },
+      "user-contest-close": {
+        "text": "TU",
+        "hints": [
+          "\"TU\" or nothing at all",
+          "They're already on to the next contact",
+          "The QSO is complete when they send TU"
+        ],
+        "explanation": "Contest QSO complete! That entire exchange took maybe 10 seconds. A good contest operator might make 200+ contacts per hour. It's intense but exciting!",
+        "options": {
+          "tu": {
+            "text": "TU",
+            "feedback": "Perfect! Or you can say nothing at all - they've moved on."
+          },
+          "nothing": {
+            "text": "(nothing - stay silent)",
+            "feedback": "Actually optimal! Once they send \"TU QRZ,\" the contact is complete. You don't need to say anything."
+          },
+          "too-much": {
+            "text": "Thanks for the contact, good luck in the contest! 73!",
+            "feedback": "They're already working the next station. Don't tie up the frequency!"
+          }
+        }
       }
     },
     "repeater-qso": {
@@ -3154,7 +3246,7 @@
     },
     "leo-satellite-qso": {
       "pass-start": {
-        "text": "[SO-50 pass starting - 8 minutes remaining] CQ satellite, CQ satellite, IK2XYZ, India Kilo Two X-ray Yankee Zulu, JN45, CQ.",
+        "text": "[SO-50 pass starting - 8 minutes remaining] CQ satellite, CQ satellite, IK2JUB, India Kilo Two Juliet Uniform Bravo, JN45, CQ.",
         "hints": [
           "SO-50 is a popular FM LEO satellite",
           "The pass is only 8 minutes - time is precious",
@@ -3164,7 +3256,7 @@
         "explanation": "LEO satellites like SO-50 have short pass windows (typically 5-15 minutes). Every second counts! Operators use grid locators instead of city names because they're shorter and more precise. The CQ is brief: call, callsign with phonetics, locator."
       },
       "user-answers": {
-        "text": "IK2XYZ, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR].",
+        "text": "IK2JUB, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR].",
         "hints": [
           "Keep it very short - time is limited",
           "Use your grid locator, not city name",
@@ -3174,15 +3266,15 @@
         "explanation": "On LEO satellites, efficiency is critical. Your answer should be: their call, your call with phonetics, your locator. That's it. Save the pleasantries for HF ragchews!",
         "options": {
           "efficient-answer": {
-            "text": "IK2XYZ, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR].",
+            "text": "IK2JUB, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR].",
             "feedback": "Perfect! Short, clear, with phonetics and locator. Exactly right for satellite."
           },
           "with-signal": {
-            "text": "IK2XYZ, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR], good signal.",
+            "text": "IK2JUB, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR], good signal.",
             "feedback": "Good, though \"good signal\" is optional. Every word uses precious time."
           },
           "too-long": {
-            "text": "IK2XYZ, good evening! This is [CALLSIGN], [CALLSIGN_PHONETIC], calling from [QTH]. How copy?",
+            "text": "IK2JUB, good evening! This is [CALLSIGN], [CALLSIGN_PHONETIC], calling from [QTH]. How copy?",
             "feedback": "Too long for satellite! Skip greetings and city names. Use locator, keep it short."
           }
         }
@@ -3222,7 +3314,7 @@
         }
       },
       "other-calls-cq": {
-        "text": "[5 minutes remaining] CQ sat, IK2XYZ... [QRM - another station calling over] ...X-ray Yankee Zulu, JN45, CQ.",
+        "text": "[5 minutes remaining] CQ sat, IK2JUB... [QRM - another station calling over] ...Juliet Uniform Bravo, JN45, CQ.",
         "hints": [
           "QRM - another station is transmitting at the same time",
           "This is common on busy satellite passes",
@@ -3232,7 +3324,7 @@
         "explanation": "QRM (interference from other stations) is common on popular satellites. Some operators transmit without listening first, creating chaos. Good operators wait for a clear moment. The pass is now down to 5 minutes."
       },
       "new-station-calls": {
-        "text": "[Different voice] IK2XYZ, F5ABC, Foxtrot Five Alpha Bravo Charlie, JN18.",
+        "text": "[Different voice] IK2JUB, F5ABC, Foxtrot Five Alpha Bravo Charlie, JN18.",
         "hints": [
           "A French station (F5ABC) is calling",
           "JN18 is near Paris",
@@ -3252,7 +3344,7 @@
         "explanation": "Marco completed another QSO in about 15 seconds and immediately asks QRZ (who is calling?). This rapid pace allows many stations to make contacts during a single pass. With 4 minutes left, there's still time for more QSOs."
       },
       "qsb-warning": {
-        "text": "[3 minutes remaining - signal getting weaker] CQ sat... [QSB - signal fading] ...IK2XYZ... JN45... [weaker] ...CQ...",
+        "text": "[3 minutes remaining - signal getting weaker] CQ sat... [QSB - signal fading] ...IK2JUB... JN45... [weaker] ...CQ...",
         "hints": [
           "QSB - the signal is fading as the satellite moves away",
           "Only 3 minutes left in the pass",
@@ -3276,17 +3368,17 @@
             "feedback": "Wise choice. Starting a QSO you can't complete wastes everyone's time."
           },
           "quick-call": {
-            "text": "IK2XYZ, [CALLSIGN], [LOCATOR].",
+            "text": "IK2JUB, [CALLSIGN], [LOCATOR].",
             "feedback": "You can try, but be prepared - the signal may fade before completing."
           },
           "long-call": {
-            "text": "IK2XYZ, IK2XYZ, this is [CALLSIGN], [CALLSIGN_PHONETIC], calling on SO-50...",
+            "text": "IK2JUB, IK2JUB, this is [CALLSIGN], [CALLSIGN_PHONETIC], calling on SO-50...",
             "feedback": "Too long! With weak signals and limited time, keep it ultra-short or don't call at all."
           }
         }
       },
       "pass-ending": {
-        "text": "[1 minute remaining - very weak] ...IK2XYZ... [barely audible] ...QRT... 73... [signal fades into noise]...",
+        "text": "[1 minute remaining - very weak] ...IK2JUB... [barely audible] ...QRT... 73... [signal fades into noise]...",
         "hints": [
           "QRT - Marco is ending his operation",
           "The satellite is now at the horizon",
@@ -3479,64 +3571,6 @@
       }
     }
   },
-  "pileup": {
-    "title": "Pile-Up Training",
-    "description": "Practice managing pile-ups with multiple simultaneous callers",
-    "selectDifficulty": "Select Difficulty",
-    "beginner": "Beginner",
-    "intermediate": "Intermediate",
-    "advanced": "Advanced",
-    "round": "Round",
-    "incomingCalls": "Incoming Calls",
-    "askRepeat": "Ask for repeat",
-    "hint": "Hint",
-    "respondTo": "Respond to {{callsign}}",
-    "respondHint": "Enter the callsign and your signal report",
-    "yourResponse": "Your Response",
-    "transmit": "Transmit",
-    "worked": "Worked",
-    "accuracy": "Accuracy",
-    "exit": "Exit",
-    "log": "Log",
-    "phase": {
-      "listening": "Listening...",
-      "selecting": "Select a station",
-      "responding": "Responding",
-      "confirming": "Confirming",
-      "complete": "Complete"
-    },
-    "feedback": {
-      "correct": "Correct! {{callsign}} worked.",
-      "incorrect": "Try again - that was {{callsign}}",
-      "qrz": "QRZ? - Please repeat"
-    },
-    "complete": {
-      "title": "Pile-Up Complete!",
-      "subtitle": "Great job managing the pile-up!",
-      "stationsWorked": "Stations Worked",
-      "accuracy": "Accuracy",
-      "loggedContacts": "Logged Contacts",
-      "backToMenu": "Back to Menu"
-    },
-    "scenarios": {
-      "beginner": {
-        "title": "Pile-Up Training: Beginner",
-        "description": "Learn the basics of running a pile-up. Stations call one at a time with clear signals."
-      },
-      "intermediate": {
-        "title": "Pile-Up Training: Intermediate",
-        "description": "Handle multiple overlapping callers. Some partial callsigns require repeats."
-      },
-      "advanced": {
-        "title": "Pile-Up Training: Advanced",
-        "description": "Heavy pile-up conditions with QRM, QSB, and many overlapping callers."
-      }
-    },
-    "nav": {
-      "title": "Pile-Up Mode",
-      "subtitle": "Practice with multiple callers"
-    }
-  },
   "tutorial": {
     "stepOf": "Step {{current}} of {{total}}",
     "next": "Next",
@@ -3556,13 +3590,13 @@
       "title": "What is a QSO?",
       "content1": "A QSO (pronounced \"Cue-Ess-Oh\") is a radio conversation between two or more amateur radio stations. The term comes from the international Q-codes.",
       "content2": "A typical QSO consists of: a call (CQ), response, exchange of information (names, location, signal strength), and farewell.",
-      "example": "CQ CQ CQ, this is W1ABC, Whiskey One Alpha Bravo Charlie, CQ and standing by."
+      "example": "CQ CQ CQ, this is OE8XKX, Oscar Echo Eight X-ray Kilo X-ray, CQ and standing by."
     },
     "callsigns": {
       "title": "Understanding Callsigns",
       "content1": "Every licensed amateur radio operator has a unique callsign. It consists of a prefix (country), a number (region), and a suffix (personal).",
-      "content2": "Examples: W1ABC (USA), G3XYZ (UK), VK2QRS (Australia). The prefix shows the country, the number often indicates the region.",
-      "example": "W = USA, G = UK, VK = Australia, DL = Germany",
+      "content2": "Examples: OE8XKX (Austria), DL3ABC (Germany), G3ABC (UK). The prefix shows the country, the number often indicates the region.",
+      "example": "OE = Austria, DL = Germany, G = UK, W = USA",
       "content3": "Enter your own callsign here so it can be used in the exercises."
     },
     "cqCalling": {
@@ -3590,21 +3624,20 @@
       "title": "Phonetic Alphabet",
       "content1": "To avoid confusion, letters are spelled using the phonetic alphabet. Internationally, the NATO alphabet is used: Alpha, Bravo, Charlie...",
       "content2": "Numbers are spoken individually: 0=Zero, 1=One, 2=Two, 3=Three, 4=Four, 5=Five, 6=Six, 7=Seven, 8=Eight, 9=Niner.",
-      "example": "W1ABC = Whiskey One Alpha Bravo Charlie"
+      "example": "OE8XKX = Oscar Echo Eight X-ray Kilo X-ray"
     },
     "closing": {
       "title": "Ending a QSO",
       "content1": "A QSO is ended with \"73\" (best regards). This is a friendly standard greeting among amateur radio operators worldwide.",
       "content2": "After saying goodbye, state your callsign and indicate you're finished, e.g., \"clear\" or \"out\".",
-      "example": "Thanks for the QSO, John! 73 and all the best. W1ABC, clear."
+      "example": "Thanks for the QSO, John! 73 and all the best. OE8XKX, clear."
     },
     "appOverview": {
       "title": "App Overview",
       "content1": "Now you know the basics! Let's see how QSO Buddy helps you practice.",
       "content2": "Here you'll find various QSO scenarios to practice. From simple contacts to complex situations like POTA/SOTA activations.",
-      "content3": "Choose a practice mode: \"Watch\" shows you a complete QSO, \"Guided\" lets you choose from options, \"Free\" tests your own input.",
-      "content4": "In Pile-Up Mode, you practice working multiple stations at once – an important skill for DX and contests!",
-      "content5": "You're ready! Choose a scenario and start your first QSO. Have fun and 73!",
+      "content3": "Choose a practice mode: \"Watch\" shows you a complete QSO, \"Guided\" lets you choose from options.",
+      "content4": "You're ready! Choose a scenario and start your first QSO. Have fun and 73!",
       "complete": "All done!"
     }
   },
@@ -3633,7 +3666,7 @@
       },
       "callsigns": {
         "title": "Understanding Callsigns",
-        "content": "Every licensed amateur has a unique callsign consisting of:\n\n• Prefix: Shows the country (W = USA, G = UK)\n• Number: Often the region\n• Suffix: Personal letters\n\nExamples:\nW1ABC - USA\nG3XYZ - UK\nVK2QRS - Australia"
+        "content": "Every licensed amateur has a unique callsign consisting of:\n\n• Prefix: Shows the country (OE = Austria, DL = Germany)\n• Number: Often the region\n• Suffix: Personal letters\n\nExamples:\nOE8XKX - Austria\nDL3ABC - Germany\nG3ABC - UK"
       },
       "signalReports": {
         "title": "Signal Reports (RST)",
@@ -3650,14 +3683,6 @@
       "guidedMode": {
         "title": "Guided Mode",
         "content": "In Guided mode, you choose from given responses:\n\n• Multiple options are shown\n• Select the best answer\n• Instant feedback\n• Learn by trying"
-      },
-      "freeMode": {
-        "title": "Free Mode",
-        "content": "In Free mode, you type your own responses:\n\n• Type your answer\n• System checks correctness\n• Hints on errors\n• Best preparation for real QSOs"
-      },
-      "pileupMode": {
-        "title": "Pile-Up Mode",
-        "content": "In Pile-Up mode, you practice working multiple callers:\n\n• Multiple stations call simultaneously\n• Select one station\n• Give the correct report\n• Increase your speed\n\nImportant for DX and contest operating!"
       },
       "cqCalling": {
         "title": "Calling CQ",

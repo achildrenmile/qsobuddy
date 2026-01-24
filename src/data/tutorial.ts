@@ -229,17 +229,8 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
   {
     id: 'app-overview-4',
     module: 'app-overview',
-    titleKey: 'tutorial.appOverview.title',
-    contentKey: 'tutorial.appOverview.content4',
-    highlightSelector: '[data-tutorial="pileup-card"]',
-    position: 'top',
-    action: 'observe',
-  },
-  {
-    id: 'app-overview-5',
-    module: 'app-overview',
     titleKey: 'tutorial.appOverview.complete',
-    contentKey: 'tutorial.appOverview.content5',
+    contentKey: 'tutorial.appOverview.content4',
     position: 'center',
   },
 ];

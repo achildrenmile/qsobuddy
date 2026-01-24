@@ -15,6 +15,7 @@ import { useQGroupTracker } from './hooks/useQGroupTracker';
 import { useTutorial } from './hooks/useTutorial';
 import { useHelp } from './hooks/useHelp';
 import { useTheme } from './hooks/useTheme';
+import { useConfig } from './hooks/useConfig';
 import { QSOScene } from './components/QSOScene';
 import { ScenarioSelector } from './components/ScenarioSelector';
 import { ModeSelector } from './components/ModeSelector';
@@ -22,19 +23,17 @@ import { LanguageSelector } from './components/LanguageSelector';
 import { ThemeToggle } from './components/ThemeToggle';
 import { LegalPage } from './components/LegalPage';
 import { QGroupGlossary } from './components/QGroupGlossary';
-import { PileUpScene } from './components/PileUpScene';
 import { TutorialOverlay } from './components/TutorialOverlay';
 import { HelpPanel, HelpButton } from './components/HelpPanel';
 import { ALL_SCENARIOS } from './data/scenarios';
-import { ALL_PILEUP_SCENARIOS } from './data/pileup-scenarios/dx-pileup';
-import type { Scenario, PileUpScenario } from './types';
+import type { Scenario } from './types';
 import './i18n';
 import './index.css';
 
 /**
  * Application views/screens
  */
-type AppView = 'home' | 'setup' | 'practice' | 'pileup' | 'pileup-practice' | 'imprint' | 'privacy' | 'glossary';
+type AppView = 'home' | 'setup' | 'practice' | 'imprint' | 'privacy' | 'glossary';
 
 function App() {
   const { t } = useTranslation();
@@ -44,9 +43,6 @@ function App() {
 
   // Selected scenario (before starting)
   const [selectedScenario, setSelectedScenario] = useState<Scenario | null>(null);
-
-  // Selected pile-up scenario
-  const [selectedPileUp, setSelectedPileUp] = useState<PileUpScenario | null>(null);
 
   // Scenario hook for state management
   const scenario = useScenario();
@@ -62,6 +58,9 @@ function App() {
 
   // Theme system
   const theme = useTheme();
+
+  // Runtime config for parent site branding
+  const { config, hasParentSite } = useConfig();
 
   // Handle scenario selection
   const handleSelectScenario = useCallback((s: Scenario) => {
@@ -104,39 +103,42 @@ function App() {
     }
   }, [scenario]);
 
-  // Handle pile-up start
-  const handleStartPileUp = useCallback(() => {
-    if (!selectedPileUp) return;
-    setView('pileup-practice');
-  }, [selectedPileUp]);
-
-  // Handle pile-up completion
-  const handlePileUpComplete = useCallback((score: number, total: number) => {
-    console.log(`Pile-up completed: ${score}/${total}`);
-  }, []);
-
-  // Handle back from pile-up
-  const handleBackFromPileUp = useCallback(() => {
-    setView('pileup');
-    setSelectedPileUp(null);
-  }, []);
-
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-dark-primary">
       {/* Header */}
       <header className="bg-white dark:bg-dark-secondary shadow-sm border-b border-gray-200 dark:border-dark-border">
         <div className="max-w-4xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <button
-              onClick={handleBackToHome}
-              className="flex items-center gap-2 hover:opacity-80 transition-opacity"
-            >
-              <span className="text-3xl">📻</span>
-              <div>
-                <h1 className="text-xl font-bold text-gray-800 dark:text-slate-100">{t('app.title')}</h1>
-                <p className="text-xs text-gray-500 dark:text-slate-400">{t('app.subtitle')}</p>
-              </div>
-            </button>
+            <div className="flex items-center gap-3 sm:gap-4">
+              {/* Parent site logo */}
+              {hasParentSite() && (
+                <a
+                  href={config.parentSiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={config.parentSiteName || 'Back to main site'}
+                  className="flex-shrink-0 hover:opacity-80 transition-opacity bg-dark-secondary rounded-lg p-2"
+                >
+                  <img
+                    src={config.parentSiteLogo}
+                    alt={config.parentSiteName || 'Logo'}
+                    className="h-[80px] sm:h-[150px] w-auto"
+                  />
+                </a>
+              )}
+
+              {/* App title */}
+              <button
+                onClick={handleBackToHome}
+                className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+              >
+                <span className="text-3xl">📻</span>
+                <div>
+                  <h1 className="text-xl font-bold text-gray-800 dark:text-slate-100">{t('app.title')}</h1>
+                  <p className="text-xs text-gray-500 dark:text-slate-400">{t('app.subtitle')}</p>
+                </div>
+              </button>
+            </div>
 
             <div className="flex items-center gap-2 sm:gap-4">
               {/* Theme toggle */}
@@ -254,7 +256,7 @@ function App() {
             </div>
 
             {/* Quick tips */}
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
               <QuickTip
                 icon="👁️"
                 title={t('quickTips.watchMode.title')}
@@ -265,31 +267,6 @@ function App() {
                 title={t('quickTips.guidedMode.title')}
                 description={t('quickTips.guidedMode.description')}
               />
-              <QuickTip
-                icon="✍️"
-                title={t('quickTips.freeMode.title')}
-                description={t('quickTips.freeMode.description')}
-              />
-            </div>
-
-            {/* Pile-Up Mode Card */}
-            <div className="mt-8" data-tutorial="pileup-card">
-              <button
-                onClick={() => setView('pileup')}
-                className="w-full p-6 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600
-                  text-white rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:scale-[1.02]"
-              >
-                <div className="flex items-center gap-4">
-                  <span className="text-4xl">📡</span>
-                  <div className="text-left">
-                    <h3 className="text-xl font-bold">{t('pileup.nav.title')}</h3>
-                    <p className="text-orange-100">{t('pileup.nav.subtitle')}</p>
-                  </div>
-                  <svg className="w-6 h-6 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </div>
-              </button>
             </div>
           </div>
         )}
@@ -305,7 +282,6 @@ function App() {
               onTogglePlay={scenario.togglePlay}
               onRequestHint={scenario.requestHint}
               onGuidedResponse={scenario.submitGuidedResponse}
-              onFreeResponse={scenario.submitFreeResponse}
               interpolate={scenario.interpolate}
               onQGroupClick={handleQGroupClick}
             />
@@ -340,92 +316,6 @@ function App() {
         {/* Glossary */}
         {view === 'glossary' && (
           <QGroupGlossary onBack={handleBackToHome} />
-        )}
-
-        {/* Pile-Up Selection View */}
-        {view === 'pileup' && (
-          <div className="p-4 md:p-6">
-            {/* Back button */}
-            <button
-              onClick={handleBackToHome}
-              className="mb-4 flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-              {t('glossary.back')}
-            </button>
-
-            {/* Header */}
-            <div className="text-center mb-8 py-6">
-              <h2 className="text-3xl font-bold text-gray-800 dark:text-slate-100 mb-3">
-                {t('pileup.title')}
-              </h2>
-              <p className="text-gray-600 dark:text-slate-400 max-w-xl mx-auto">
-                {t('pileup.description')}
-              </p>
-            </div>
-
-            {/* Pile-up scenario cards */}
-            <div className="grid gap-4 md:grid-cols-3">
-              {ALL_PILEUP_SCENARIOS.map((pileup) => (
-                <button
-                  key={pileup.id}
-                  onClick={() => setSelectedPileUp(pileup)}
-                  className={`p-4 rounded-xl border-2 text-left transition-all hover:shadow-lg ${
-                    selectedPileUp?.id === pileup.id
-                      ? 'border-orange-500 bg-orange-50 dark:bg-orange-500/20'
-                      : 'border-gray-200 dark:border-dark-border bg-white dark:bg-dark-secondary hover:border-orange-300 dark:hover:border-orange-400'
-                  }`}
-                >
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className={`px-2 py-1 text-xs rounded-full font-medium ${
-                      pileup.difficulty === 'beginner'
-                        ? 'bg-green-100 dark:bg-green-500/20 text-green-700 dark:text-green-400'
-                        : pileup.difficulty === 'intermediate'
-                          ? 'bg-yellow-100 dark:bg-yellow-500/20 text-yellow-700 dark:text-yellow-400'
-                          : 'bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-400'
-                    }`}>
-                      {t(`pileup.${pileup.difficulty}`)}
-                    </span>
-                    <span className="text-xs text-gray-500 dark:text-slate-500">
-                      {pileup.rounds.length} {t('pileup.round')}
-                    </span>
-                  </div>
-                  <h3 className="font-bold text-gray-800 dark:text-slate-100 mb-1">
-                    {t(`pileup.scenarios.${pileup.difficulty}.title`)}
-                  </h3>
-                  <p className="text-sm text-gray-600 dark:text-slate-400">
-                    {t(`pileup.scenarios.${pileup.difficulty}.description`)}
-                  </p>
-                </button>
-              ))}
-            </div>
-
-            {/* Start button */}
-            {selectedPileUp && (
-              <div className="mt-8 flex justify-center">
-                <button
-                  onClick={handleStartPileUp}
-                  className="px-8 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-lg
-                    transform hover:scale-105 transition-all duration-200 shadow-md hover:shadow-lg"
-                >
-                  {t('controls.startPractice')}
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Pile-Up Practice View */}
-        {view === 'pileup-practice' && selectedPileUp && (
-          <div className="h-[calc(100vh-80px)]">
-            <PileUpScene
-              scenario={selectedPileUp}
-              onComplete={handlePileUpComplete}
-              onBack={handleBackFromPileUp}
-            />
-          </div>
         )}
       </main>
 
@@ -464,6 +354,22 @@ function App() {
               {t('legal.privacy.title')}
             </button>
           </div>
+
+          {/* Parent site attribution */}
+          {hasParentSite() && config.parentSiteName && (
+            <p className="mt-4 text-gray-400 dark:text-slate-600">
+              {t('footer.partOf')}{' '}
+              <a
+                href={config.parentSiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors"
+              >
+                {config.parentSiteName}
+              </a>{' '}
+              {t('footer.tools')}
+            </p>
+          )}
         </footer>
       )}
 

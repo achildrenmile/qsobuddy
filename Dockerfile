@@ -21,33 +21,25 @@ FROM nginx:alpine
 # Copy built files from builder
 COPY --from=builder /app/dist/ /usr/share/nginx/html/
 
-# Nginx configuration with caching and compression
+# Copy entrypoint script for runtime config
+COPY docker-entrypoint.sh /docker-entrypoint.sh
+RUN chmod +x /docker-entrypoint.sh
+
+# Nginx configuration with no caching and compression
 RUN echo 'server { \
     listen 80; \
     server_name localhost; \
     root /usr/share/nginx/html; \
     index index.html; \
     \
+    # Disable caching for all files \
+    add_header Cache-Control "no-cache, no-store, must-revalidate"; \
+    add_header Pragma "no-cache"; \
+    add_header Expires "0"; \
+    \
     # SPA routing - serve index.html for all routes \
     location / { \
         try_files $uri $uri/ /index.html; \
-    } \
-    \
-    # HTML: no cache \
-    location = /index.html { \
-        add_header Cache-Control "no-cache, no-store, must-revalidate"; \
-    } \
-    \
-    # Static assets with hash: cache forever \
-    location ~* \.(js|css)$ { \
-        expires 1y; \
-        add_header Cache-Control "public, immutable"; \
-    } \
-    \
-    # Other static files \
-    location ~* \.(json|svg|png|jpg|ico|woff|woff2)$ { \
-        expires 7d; \
-        add_header Cache-Control "public"; \
     } \
     \
     # Gzip compression \
@@ -58,4 +50,5 @@ RUN echo 'server { \
 }' > /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
+ENTRYPOINT ["/docker-entrypoint.sh"]
 CMD ["nginx", "-g", "daemon off;"]

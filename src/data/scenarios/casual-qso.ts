@@ -26,9 +26,9 @@ export const casualQsoScenario: Scenario = {
     'End the QSO properly with 73',
   ],
   qGroupsCovered: ['QTH', 'QSL', 'QSO', 'QRZ'],
-  otherCallsign: 'W1ABC',
-  otherName: 'John',
-  otherQth: 'Boston, Massachusetts',
+  otherCallsign: 'OE8XKX',
+  otherName: 'Franz',
+  otherQth: 'Villach, Kärnten',
 
   startStep: 'cq-call',
 
@@ -38,7 +38,7 @@ export const casualQsoScenario: Scenario = {
       id: 'cq-call',
       speaker: 'other',
       type: 'cq',
-      text: 'CQ CQ CQ, this is W1ABC, Whiskey One Alpha Bravo Charlie, calling CQ and standing by.',
+      text: 'CQ CQ CQ, this is OE8XKX, Oscar Echo Eight X-ray Kilo X-ray, calling CQ and standing by.',
       hints: [
         'CQ is a general call to any station',
         'The callsign is given twice, then phonetically',
@@ -56,12 +56,12 @@ export const casualQsoScenario: Scenario = {
       id: 'user-answer',
       speaker: 'user',
       type: 'answer',
-      text: 'W1ABC, this is [CALLSIGN], [CALLSIGN_PHONETIC].',
-      expectedPattern: '^W1ABC.+this is.+',
+      text: 'OE8XKX, this is [CALLSIGN], [CALLSIGN_PHONETIC].',
+      expectedPattern: '^OE8XKX.+this is.+',
       options: [
         {
           id: 'correct-answer',
-          text: 'W1ABC, this is [CALLSIGN], [CALLSIGN_PHONETIC].',
+          text: 'OE8XKX, this is [CALLSIGN], [CALLSIGN_PHONETIC].',
           isCorrect: true,
           feedback: 'Perfect! You addressed the calling station and gave your callsign clearly.',
         },
@@ -70,7 +70,7 @@ export const casualQsoScenario: Scenario = {
           text: 'This is [CALLSIGN], [CALLSIGN_PHONETIC].',
           isCorrect: false,
           feedback:
-            'Almost! It\'s good practice to address the station you\'re calling (W1ABC) before giving your callsign.',
+            'Almost! It\'s good practice to address the station you\'re calling (OE8XKX) before giving your callsign.',
         },
         {
           id: 'just-callsign',
@@ -83,9 +83,9 @@ export const casualQsoScenario: Scenario = {
       validation: [
         {
           type: 'contains',
-          value: 'W1ABC',
+          value: 'OE8XKX',
           message: 'Include the callsign of the station you\'re calling',
-          hint: 'Start with their callsign: W1ABC',
+          hint: 'Start with their callsign: OE8XKX',
           severity: 'error',
         },
         {
@@ -111,7 +111,7 @@ export const casualQsoScenario: Scenario = {
       id: 'other-reply',
       speaker: 'other',
       type: 'exchange',
-      text: '[CALLSIGN], good morning! Thanks for the call. You\'re 5 by 9 into Boston. Name here is John, Juliet Oscar Hotel November. How do you copy?',
+      text: '[CALLSIGN], good morning! Thanks for the call. You\'re 5 by 9 into Villach. Name here is Franz, Foxtrot Romeo Alpha November Zulu. How do you copy?',
       hints: [
         '"5 by 9" is a signal report: 5 for readability, 9 for signal strength',
         'The operator introduces themselves by name',
@@ -128,12 +128,12 @@ export const casualQsoScenario: Scenario = {
       id: 'user-report',
       speaker: 'user',
       type: 'exchange',
-      text: 'Good morning John! You\'re also 5 by 9 here in [QTH]. Name is [NAME]. Back to you.',
+      text: 'Good morning Franz! You\'re also 5 by 9 here in [QTH]. Name is [NAME]. Back to you.',
       expectedPattern: '.*(5|five).*(9|nine).*',
       options: [
         {
           id: 'full-exchange',
-          text: 'Good morning John! You\'re also 5 by 9 here in [QTH]. Name is [NAME]. Back to you.',
+          text: 'Good morning Franz! You\'re also 5 by 9 here in [QTH]. Name is [NAME]. Back to you.',
           isCorrect: true,
           feedback: 'Excellent! You gave a complete exchange with signal report, QTH, and name.',
         },
@@ -176,7 +176,7 @@ export const casualQsoScenario: Scenario = {
       id: 'other-qth',
       speaker: 'other',
       type: 'exchange',
-      text: 'Great copy, [NAME]! So you\'re in [QTH]? What\'s the weather like there today? Here in Boston we have clear skies. Over.',
+      text: 'Great copy, [NAME]! So you\'re in [QTH]? What\'s the weather like there today? Here in Villach we have clear skies. Over.',
       hints: ['Casual QSOs often include small talk about weather, equipment, etc.'],
       explanation:
         'Casual QSOs are social! Common topics include weather, equipment, antennas, and what activities you enjoy.',
@@ -194,7 +194,7 @@ export const casualQsoScenario: Scenario = {
       options: [
         {
           id: 'weather-chat',
-          text: 'The weather here is nice too, sunny and warm. Running about 100 watts into a dipole today. Back to you, John.',
+          text: 'The weather here is nice too, sunny and warm. Running about 100 watts into a dipole today. Back to you, Franz.',
           isCorrect: true,
           feedback: 'Great conversational exchange! Sharing info about your setup is very common.',
         },
@@ -226,7 +226,7 @@ export const casualQsoScenario: Scenario = {
       id: 'other-closing',
       speaker: 'other',
       type: 'closing',
-      text: 'Well, it\'s been great talking with you, [NAME]. Thanks for the QSO! I\'ll let you go. 73 and hope to catch you again soon. W1ABC clear with [CALLSIGN].',
+      text: 'Well, it\'s been great talking with you, [NAME]. Thanks for the QSO! I\'ll let you go. 73 and hope to catch you again soon. OE8XKX clear with [CALLSIGN].',
       hints: [
         '73 means "best regards" - a traditional ham radio farewell',
         '"Clear" indicates the QSO is ending',
@@ -243,17 +243,17 @@ export const casualQsoScenario: Scenario = {
       id: 'user-closing',
       speaker: 'user',
       type: 'closing',
-      text: '73, John! Thanks for the QSO. [CALLSIGN] clear.',
+      text: '73, Franz! Thanks for the QSO. [CALLSIGN] clear.',
       options: [
         {
           id: 'friendly-close',
-          text: 'Thanks so much, John! Great talking with you. 73 and hope to hear you again. [CALLSIGN] clear.',
+          text: 'Thanks so much, Franz! Great talking with you. 73 and hope to hear you again. [CALLSIGN] clear.',
           isCorrect: true,
           feedback: 'Excellent closing! Friendly, grateful, and properly formatted.',
         },
         {
           id: 'standard-close',
-          text: '73, John. Thanks for the QSO. [CALLSIGN] clear.',
+          text: '73, Franz. Thanks for the QSO. [CALLSIGN] clear.',
           isCorrect: true,
           feedback: 'Good standard closing. Short, sweet, and proper.',
         },

@@ -26,10 +26,10 @@ export const potaQsoScenario: Scenario = {
     'Know what "hunter" and "activator" mean',
   ],
   qGroupsCovered: ['QSL', 'QRZ', 'QSY'],
-  otherCallsign: 'KD9XYZ',
-  otherName: 'Sarah',
-  otherQth: 'Yellowstone National Park, Wyoming',
-  reference: 'K-0003',
+  otherCallsign: 'OE8XBB/P',
+  otherName: 'Maria',
+  otherQth: 'Nationalpark Hohe Tauern, Kärnten',
+  reference: 'OE-0001',
 
   startStep: 'pota-cq',
 
@@ -39,14 +39,14 @@ export const potaQsoScenario: Scenario = {
       id: 'pota-cq',
       speaker: 'other',
       type: 'directed_cq',
-      text: 'CQ POTA, CQ POTA, this is KD9XYZ activating K-0003, Kilo Zero Zero Zero Three, Yellowstone National Park. QRZ?',
+      text: 'CQ POTA, CQ POTA, this is OE8XBB/P activating OE-0001, Oscar Echo Zero Zero Zero One, Nationalpark Hohe Tauern. QRZ?',
       hints: [
         '"CQ POTA" is a directed call for Parks on the Air hunters',
-        'K-0003 is the POTA park reference number',
+        'OE-0001 is the POTA park reference number',
         'QRZ means "who is calling?"',
       ],
       explanation:
-        'POTA activators call "CQ POTA" to attract hunters (stations trying to contact parks). The park reference (K-0003) is important for logging. K- parks are in the USA.',
+        'POTA activators call "CQ POTA" to attract hunters (stations trying to contact parks). The park reference (OE-0001) is important for logging. OE- parks are in Austria.',
       qGroups: ['QRZ'],
       nextStep: 'user-pota-answer',
       delay: 3500,
@@ -75,7 +75,7 @@ export const potaQsoScenario: Scenario = {
         },
         {
           id: 'full-call',
-          text: 'KD9XYZ, this is [CALLSIGN], [CALLSIGN_PHONETIC]',
+          text: 'OE8XBB/P, this is [CALLSIGN], [CALLSIGN_PHONETIC]',
           isCorrect: true,
           feedback:
             'This works, but in POTA you can be brief - just your callsign is fine since they know you\'re calling them.',
@@ -98,7 +98,7 @@ export const potaQsoScenario: Scenario = {
       id: 'pota-exchange',
       speaker: 'other',
       type: 'exchange',
-      text: '[CALLSIGN], you\'re 5-9 in Wyoming. You\'re in my log for K-0003!',
+      text: '[CALLSIGN], you\'re 5-9 in Kärnten. You\'re in my log for OE-0001!',
       hints: [
         'POTA activators give quick signal reports',
         'They often confirm you\'re in the log immediately',
@@ -132,7 +132,7 @@ export const potaQsoScenario: Scenario = {
         },
         {
           id: 'long-chat',
-          text: 'Great to work you! You\'re 5-9 here in [STATE]. How\'s the weather in Yellowstone? What radio are you running?',
+          text: 'Great to work you! You\'re 5-9 here in [STATE]. How\'s the weather in the Hohe Tauern? What radio are you running?',
           isCorrect: false,
           feedback:
             'Too long for POTA! Save the chat for casual QSOs - the activator has a pileup waiting.',
@@ -197,7 +197,7 @@ export const potaQsoScenario: Scenario = {
         },
         {
           id: 'long-goodbye',
-          text: 'Thanks so much for the activation, Sarah. Great to add another park to my log. 73 and hope to catch you at another park!',
+          text: 'Thanks so much for the activation, Maria. Great to add another park to my log. 73 and hope to catch you at another park!',
           isCorrect: false,
           feedback:
             'Way too long! The activator has already moved on. Save the long goodbyes for casual QSOs.',

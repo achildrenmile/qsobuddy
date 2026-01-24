@@ -11,7 +11,6 @@ export { QGroupTooltip, QGroupPopup, QGroupInline } from './QGroupTooltip';
 export { ControlBar } from './ControlBar';
 export { ActionButtons } from './ActionButtons';
 export { ResponseSelector } from './ResponseSelector';
-export { FreeInput } from './FreeInput';
 export { ScenarioSelector } from './ScenarioSelector';
 export { ModeSelector } from './ModeSelector';
 export { LanguageSelector } from './LanguageSelector';

@@ -6,7 +6,7 @@
  * - Loading and initializing scenarios
  * - Step progression
  * - User input processing
- * - Mode-specific behavior (watch/guided/free)
+ * - Mode-specific behavior (watch/guided)
  */
 
 import i18n from '../i18n';
@@ -31,8 +31,8 @@ export function createInitialState(): ScenarioState {
     isPlaying: false,
     awaitingInput: false,
     hintIndex: 0,
-    userCallsign: 'W5XXX', // Default callsign
-    userName: 'Alex', // Default name
+    userCallsign: 'OE8KTN', // Default callsign
+    userName: 'Max', // Default name
     learnedQGroups: [],
     isComplete: false,
     feedback: undefined,
@@ -116,8 +116,8 @@ export function interpolateText(
   result = result.replace(/\[CALLSIGN\]/g, userCallsign);
   result = result.replace(/\[CALLSIGN_PHONETIC\]/g, toPhonetic(userCallsign));
   result = result.replace(/\[NAME\]/g, userName);
-  result = result.replace(/\[QTH\]/g, 'Denver, Colorado'); // Default QTH
-  result = result.replace(/\[STATE\]/g, 'Colorado'); // Default state
+  result = result.replace(/\[QTH\]/g, 'Klagenfurt, Kärnten'); // Default QTH
+  result = result.replace(/\[STATE\]/g, 'Kärnten'); // Default state
 
   // Scenario-specific replacements
   if (scenario) {
@@ -233,94 +233,6 @@ export function processGuidedResponse(
     state: newState,
     feedback: option.feedback,
     isCorrect: option.isCorrect,
-  };
-}
-
-/**
- * Process user response in free mode
- */
-export function processFreeResponse(
-  state: ScenarioState,
-  input: string
-): {
-  state: ScenarioState;
-  errors: string[];
-  warnings: string[];
-  suggestions: string[];
-  isValid: boolean;
-} {
-  const t = i18n.t.bind(i18n);
-  const currentStep = getCurrentStep(state);
-  const errors: string[] = [];
-  const warnings: string[] = [];
-  const suggestions: string[] = [];
-
-  if (!currentStep) {
-    return { state, errors: [t('errors.noCurrentStep')], warnings, suggestions, isValid: false };
-  }
-
-  // Validate input
-  if (currentStep.validation) {
-    for (const rule of currentStep.validation) {
-      let isValid = false;
-
-      switch (rule.type) {
-        case 'required':
-          isValid = input.trim().length > 0;
-          break;
-        case 'contains':
-          isValid = input.toLowerCase().includes(rule.value.toLowerCase());
-          break;
-        case 'pattern':
-          isValid = new RegExp(rule.value, 'i').test(input);
-          break;
-        case 'order':
-          // Check that elements appear in correct order
-          // Value format: "element1,element2,element3"
-          const elements = rule.value.split(',');
-          let lastIndex = -1;
-          isValid = true;
-          for (const element of elements) {
-            const idx = input.toLowerCase().indexOf(element.toLowerCase());
-            if (idx <= lastIndex) {
-              isValid = false;
-              break;
-            }
-            lastIndex = idx;
-          }
-          break;
-      }
-
-      if (!isValid) {
-        switch (rule.severity) {
-          case 'error':
-            errors.push(rule.message);
-            break;
-          case 'warning':
-            warnings.push(rule.message);
-            break;
-          case 'suggestion':
-            suggestions.push(rule.message);
-            break;
-        }
-      }
-    }
-  }
-
-  // If there are errors, don't advance
-  if (errors.length > 0) {
-    return { state, errors, warnings, suggestions, isValid: false };
-  }
-
-  // Advance with warnings/suggestions shown
-  const newState = advanceStep(state, input, errors.length === 0);
-
-  return {
-    state: newState,
-    errors,
-    warnings,
-    suggestions,
-    isValid: true,
   };
 }
 

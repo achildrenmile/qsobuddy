@@ -29,7 +29,7 @@ export const leoSatelliteQsoScenario: Scenario = {
     'Sign off quickly and professionally',
   ],
   qGroupsCovered: ['QRZ', 'QSB', 'QRM', 'QSL', 'QRT'],
-  otherCallsign: 'IK2XYZ',
+  otherCallsign: 'IK2JUB',
   otherName: 'Marco',
   otherQth: 'JN45',
 
@@ -41,7 +41,7 @@ export const leoSatelliteQsoScenario: Scenario = {
       id: 'pass-start',
       speaker: 'other',
       type: 'cq',
-      text: '[SO-50 pass starting - 8 minutes remaining] CQ satellite, CQ satellite, IK2XYZ, India Kilo Two X-ray Yankee Zulu, JN45, CQ.',
+      text: '[SO-50 pass starting - 8 minutes remaining] CQ satellite, CQ satellite, IK2JUB, India Kilo Two Juliet Uniform Bravo, JN45, CQ.',
       hints: [
         'SO-50 is a popular FM LEO satellite',
         'The pass is only 8 minutes - time is precious',
@@ -60,23 +60,23 @@ export const leoSatelliteQsoScenario: Scenario = {
       id: 'user-answers',
       speaker: 'user',
       type: 'exchange',
-      text: 'IK2XYZ, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR].',
+      text: 'IK2JUB, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR].',
       options: [
         {
           id: 'efficient-answer',
-          text: 'IK2XYZ, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR].',
+          text: 'IK2JUB, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR].',
           isCorrect: true,
           feedback: 'Perfect! Short, clear, with phonetics and locator. Exactly right for satellite.',
         },
         {
           id: 'with-signal',
-          text: 'IK2XYZ, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR], good signal.',
+          text: 'IK2JUB, [CALLSIGN], [CALLSIGN_PHONETIC], [LOCATOR], good signal.',
           isCorrect: true,
           feedback: 'Good, though "good signal" is optional. Every word uses precious time.',
         },
         {
           id: 'too-long',
-          text: 'IK2XYZ, good evening! This is [CALLSIGN], [CALLSIGN_PHONETIC], calling from [QTH]. How copy?',
+          text: 'IK2JUB, good evening! This is [CALLSIGN], [CALLSIGN_PHONETIC], calling from [QTH]. How copy?',
           isCorrect: false,
           feedback: 'Too long for satellite! Skip greetings and city names. Use locator, keep it short.',
         },
@@ -157,7 +157,7 @@ export const leoSatelliteQsoScenario: Scenario = {
       id: 'other-calls-cq',
       speaker: 'other',
       type: 'cq',
-      text: '[5 minutes remaining] CQ sat, IK2XYZ... [QRM - another station calling over] ...X-ray Yankee Zulu, JN45, CQ.',
+      text: '[5 minutes remaining] CQ sat, IK2JUB... [QRM - another station calling over] ...Juliet Uniform Bravo, JN45, CQ.',
       hints: [
         'QRM - another station is transmitting at the same time',
         'This is common on busy satellite passes',
@@ -176,7 +176,7 @@ export const leoSatelliteQsoScenario: Scenario = {
       id: 'new-station-calls',
       speaker: 'other',
       type: 'exchange',
-      text: '[Different voice] IK2XYZ, F5ABC, Foxtrot Five Alpha Bravo Charlie, JN18.',
+      text: '[Different voice] IK2JUB, F5ABC, Foxtrot Five Alpha Bravo Charlie, JN18.',
       hints: [
         'A French station (F5ABC) is calling',
         'JN18 is near Paris',
@@ -214,7 +214,7 @@ export const leoSatelliteQsoScenario: Scenario = {
       id: 'qsb-warning',
       speaker: 'other',
       type: 'exchange',
-      text: '[3 minutes remaining - signal getting weaker] CQ sat... [QSB - signal fading] ...IK2XYZ... JN45... [weaker] ...CQ...',
+      text: '[3 minutes remaining - signal getting weaker] CQ sat... [QSB - signal fading] ...IK2JUB... JN45... [weaker] ...CQ...',
       hints: [
         'QSB - the signal is fading as the satellite moves away',
         'Only 3 minutes left in the pass',
@@ -243,13 +243,13 @@ export const leoSatelliteQsoScenario: Scenario = {
         },
         {
           id: 'quick-call',
-          text: 'IK2XYZ, [CALLSIGN], [LOCATOR].',
+          text: 'IK2JUB, [CALLSIGN], [LOCATOR].',
           isCorrect: true,
           feedback: 'You can try, but be prepared - the signal may fade before completing.',
         },
         {
           id: 'long-call',
-          text: 'IK2XYZ, IK2XYZ, this is [CALLSIGN], [CALLSIGN_PHONETIC], calling on SO-50...',
+          text: 'IK2JUB, IK2JUB, this is [CALLSIGN], [CALLSIGN_PHONETIC], calling on SO-50...',
           isCorrect: false,
           feedback: 'Too long! With weak signals and limited time, keep it ultra-short or don\'t call at all.',
         },
@@ -272,7 +272,7 @@ export const leoSatelliteQsoScenario: Scenario = {
       id: 'pass-ending',
       speaker: 'other',
       type: 'exchange',
-      text: '[1 minute remaining - very weak] ...IK2XYZ... [barely audible] ...QRT... 73... [signal fades into noise]...',
+      text: '[1 minute remaining - very weak] ...IK2JUB... [barely audible] ...QRT... 73... [signal fades into noise]...',
       hints: [
         'QRT - Marco is ending his operation',
         'The satellite is now at the horizon',

@@ -20,7 +20,6 @@ import {
   getCurrentStep,
   advanceStep,
   processGuidedResponse,
-  processFreeResponse,
   showNextHint,
   getVisibleHints,
   togglePlayback,
@@ -31,7 +30,6 @@ import {
 } from '../engine/ScenarioEngine';
 import { translateScenarioStep } from '../utils/scenarioTranslations';
 import { createRateLimiter, RATE_LIMITS } from '../utils/rateLimit';
-import { validateFreeResponse } from '../utils/validation';
 
 export interface UseScenarioReturn {
   // State
@@ -43,12 +41,6 @@ export interface UseScenarioReturn {
   loadScenario: (scenario: Scenario) => void;
   advance: () => void;
   submitGuidedResponse: (optionId: string) => { feedback: string; isCorrect: boolean };
-  submitFreeResponse: (input: string) => {
-    errors: string[];
-    warnings: string[];
-    suggestions: string[];
-    isValid: boolean;
-  };
   requestHint: () => void;
   togglePlay: () => void;
   setMode: (mode: Mode) => void;
@@ -113,7 +105,7 @@ export function useScenario(): UseScenarioReturn {
   const handleAdvance = useCallback(() => {
     setState((prev) => {
       const currentStep = getCurrentStep(prev);
-      // In guided/free mode, don't advance user steps without input
+      // In guided mode, don't advance user steps without input
       if (prev.mode !== 'watch' && currentStep?.speaker === 'user') {
         return prev;
       }
@@ -152,63 +144,6 @@ export function useScenario(): UseScenarioReturn {
     });
 
     return { feedback, isCorrect };
-  }, []);
-
-  // Handle free response (with rate limiting, validation, and state guards)
-  const handleFreeResponse = useCallback((input: string) => {
-    // Rate limit check
-    if (!submissionLimiter.current.checkAndRecord()) {
-      return {
-        errors: ['Rate limited - please slow down'],
-        warnings: [],
-        suggestions: [],
-        isValid: false,
-      };
-    }
-
-    // Input validation
-    const validation = validateFreeResponse(input);
-    if (!validation.isValid) {
-      return {
-        errors: validation.error ? [validation.error] : ['Invalid input'],
-        warnings: [],
-        suggestions: [],
-        isValid: false,
-      };
-    }
-
-    let result = {
-      errors: [] as string[],
-      warnings: [] as string[],
-      suggestions: [] as string[],
-      isValid: false,
-    };
-
-    setState((prev) => {
-      // State guard: only allow in free mode with active scenario
-      if (prev.mode !== 'free' || !prev.scenario || prev.isComplete) {
-        result.errors = ['Invalid state for free response'];
-        return prev;
-      }
-
-      // State guard: must have a current user step
-      const currentStep = getCurrentStep(prev);
-      if (!currentStep || currentStep.speaker !== 'user') {
-        result.errors = ['Not your turn to respond'];
-        return prev;
-      }
-
-      const processed = processFreeResponse(prev, validation.sanitized);
-      result = {
-        errors: processed.errors,
-        warnings: processed.warnings,
-        suggestions: processed.suggestions,
-        isValid: processed.isValid,
-      };
-      return processed.state;
-    });
-
-    return result;
   }, []);
 
   // Handle hint request (with rate limiting and state guards)
@@ -297,7 +232,6 @@ export function useScenario(): UseScenarioReturn {
     loadScenario: handleLoadScenario,
     advance: handleAdvance,
     submitGuidedResponse: handleGuidedResponse,
-    submitFreeResponse: handleFreeResponse,
     requestHint: handleRequestHint,
     togglePlay: handleTogglePlay,
     setMode: handleSetMode,

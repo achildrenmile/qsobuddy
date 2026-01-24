@@ -25,10 +25,10 @@ export const sotaQsoScenario: Scenario = {
     'Complete an efficient signal exchange',
   ],
   qGroupsCovered: ['QRP', 'QSB', 'QSL'],
-  otherCallsign: 'N7SSG',
-  otherName: 'Mike',
-  otherQth: 'Mount Si, Washington',
-  reference: 'W7W/KG-049',
+  otherCallsign: 'OE8XKX/P',
+  otherName: 'Hans',
+  otherQth: 'Dobratsch, Kärnten',
+  reference: 'OE/KT-027',
 
   startStep: 'sota-cq',
 
@@ -38,10 +38,10 @@ export const sotaQsoScenario: Scenario = {
       id: 'sota-cq',
       speaker: 'other',
       type: 'directed_cq',
-      text: 'CQ SOTA, CQ SOTA from W7W/KG-049. This is N7SSG, November Seven Sierra Sierra Golf, calling CQ SOTA from Mount Si. QRP. QRZ?',
+      text: 'CQ SOTA, CQ SOTA from OE/KT-027. This is OE8XKX/P, Oscar Echo Eight X-ray Kilo X-ray portable, calling CQ SOTA from Dobratsch. QRP. QRZ?',
       hints: [
         '"CQ SOTA" calls for Summits on the Air chasers',
-        'W7W/KG-049 is the summit reference (Washington state)',
+        'OE/KT-027 is the summit reference (Kärnten region, Austria)',
         'QRP means they\'re running low power (usually 5 watts or less)',
       ],
       explanation:
@@ -90,7 +90,7 @@ export const sotaQsoScenario: Scenario = {
       id: 'sota-weak-signal',
       speaker: 'other',
       type: 'exchange',
-      text: '[CALLSIGN], you\'re 5-7 with some QSB. I\'m running 5 watts from the summit. You\'re in the log for W7W/KG-049!',
+      text: '[CALLSIGN], you\'re 5-7 with some QSB. I\'m running 5 watts from the summit. You\'re in the log for OE/KT-027!',
       hints: [
         '5-7 means readable but not quite as strong as 5-9',
         'QSB means signal fading',
@@ -108,7 +108,7 @@ export const sotaQsoScenario: Scenario = {
       id: 'user-sota-exchange',
       speaker: 'user',
       type: 'exchange',
-      text: 'Thanks Mike! You\'re 5-5 here in [STATE]. Great signal for QRP!',
+      text: 'Thanks Hans! You\'re 5-5 here in [STATE]. Great signal for QRP!',
       options: [
         {
           id: 'encouraging',

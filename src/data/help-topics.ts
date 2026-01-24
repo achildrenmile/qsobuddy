@@ -75,22 +75,6 @@ export const HELP_TOPICS: HelpTopic[] = [
     keywords: ['guided', 'options', 'choose', 'select'],
     relevantContexts: [{ mode: 'guided' }],
   },
-  {
-    id: 'free-mode',
-    category: 'modes',
-    titleKey: 'help.topics.freeMode.title',
-    contentKey: 'help.topics.freeMode.content',
-    keywords: ['free', 'type', 'practice', 'advanced'],
-    relevantContexts: [{ mode: 'free' }],
-  },
-  {
-    id: 'pileup-mode',
-    category: 'modes',
-    titleKey: 'help.topics.pileupMode.title',
-    contentKey: 'help.topics.pileupMode.content',
-    keywords: ['pileup', 'pile-up', 'multiple', 'dx', 'contest'],
-    relevantContexts: [{ view: 'pileup' }],
-  },
 
   // === QSO FLOW ===
   {
