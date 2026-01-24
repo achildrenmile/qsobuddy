@@ -5,9 +5,11 @@
  * Touch-friendly: click to open, click outside to close.
  * Hover works on desktop, click works everywhere.
  * All text is localized.
+ *
+ * On mobile/tablet: Uses fixed positioning to ensure visibility.
  */
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { QGroupDefinition } from '../types';
 import { getQGroup } from '../data/q-groups';
@@ -21,12 +23,17 @@ interface QGroupTooltipProps {
 export function QGroupTooltip({ code, children, onLearn }: QGroupTooltipProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const tooltipRef = useRef<HTMLSpanElement>(null);
   const definition = getQGroup(code);
 
-  // Detect touch device
+  // Detect touch device and screen size
   useEffect(() => {
     setIsTouchDevice('ontouchstart' in window || navigator.maxTouchPoints > 0);
+    const checkMobile = () => setIsMobile(window.innerWidth < 640);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
   // Close tooltip when clicking outside (for touch devices)
@@ -39,13 +46,32 @@ export function QGroupTooltip({ code, children, onLearn }: QGroupTooltipProps) {
       }
     };
 
+    // Close on escape key
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('touchstart', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('touchstart', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
     };
   }, [isOpen]);
+
+  // Prevent body scroll when modal is open on mobile
+  useEffect(() => {
+    if (isOpen && isMobile) {
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = '';
+      };
+    }
+  }, [isOpen, isMobile]);
+
+  const handleClose = useCallback(() => setIsOpen(false), []);
 
   if (!definition) {
     return <>{children}</>;
@@ -69,17 +95,34 @@ export function QGroupTooltip({ code, children, onLearn }: QGroupTooltipProps) {
       </button>
 
       {isOpen && (
-        <div
-          id={`qgroup-tooltip-${code}`}
-          role="tooltip"
-          className="absolute z-50 bottom-full left-1/2 mb-2 w-[calc(100vw-2rem)] max-w-xs sm:max-w-sm"
-          style={{
-            transform: 'translateX(-50%)',
-            maxWidth: 'min(320px, calc(100vw - 2rem))',
-          }}
-        >
-          <QGroupPopup definition={definition} code={code} onClose={() => setIsOpen(false)} />
-        </div>
+        <>
+          {/* Mobile: Full-screen modal overlay */}
+          {isMobile ? (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+              <div
+                id={`qgroup-tooltip-${code}`}
+                role="dialog"
+                aria-modal="true"
+                className="w-full max-w-sm max-h-[80vh] overflow-auto"
+              >
+                <QGroupPopup definition={definition} code={code} onClose={handleClose} />
+              </div>
+            </div>
+          ) : (
+            /* Desktop: Positioned tooltip */
+            <div
+              id={`qgroup-tooltip-${code}`}
+              role="tooltip"
+              className="absolute z-50 bottom-full left-1/2 mb-2 w-[calc(100vw-2rem)] max-w-xs sm:max-w-sm"
+              style={{
+                transform: 'translateX(-50%)',
+                maxWidth: 'min(320px, calc(100vw - 2rem))',
+              }}
+            >
+              <QGroupPopup definition={definition} code={code} onClose={handleClose} />
+            </div>
+          )}
+        </>
       )}
     </span>
   );
@@ -101,7 +144,7 @@ export function QGroupPopup({ definition, code, onClose }: QGroupPopupProps) {
   const examples = t(`qGroups.${code}.examples`, { returnObjects: true, defaultValue: definition.examples }) as string[];
 
   return (
-    <div className="bg-white dark:bg-dark-secondary rounded-lg shadow-xl border border-gray-200 dark:border-dark-border p-3 sm:p-4 text-left">
+    <div className="bg-white dark:bg-dark-secondary rounded-lg shadow-xl border border-gray-200 dark:border-dark-border p-3 sm:p-4 text-left relative">
       {/* Header */}
       <div className="flex items-center justify-between gap-2 mb-2">
         <div className="flex items-center gap-2">
@@ -120,11 +163,11 @@ export function QGroupPopup({ definition, code, onClose }: QGroupPopupProps) {
             {t(`qGroups.${definition.frequency}`)}
           </span>
         </div>
-        {/* Close button for mobile */}
+        {/* Close button - always visible */}
         {onClose && (
           <button
             onClick={onClose}
-            className="sm:hidden p-1 text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200 min-h-[44px] min-w-[44px] flex items-center justify-center -m-2"
+            className="p-1 text-gray-500 dark:text-slate-400 hover:text-gray-700 dark:hover:text-slate-200 min-h-[44px] min-w-[44px] flex items-center justify-center -m-2"
             aria-label={t('help.close')}
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -169,8 +212,8 @@ export function QGroupPopup({ definition, code, onClose }: QGroupPopupProps) {
         </ul>
       </div>
 
-      {/* Tooltip arrow */}
-      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white dark:bg-dark-secondary border-r border-b border-gray-200 dark:border-dark-border transform rotate-45" />
+      {/* Tooltip arrow - only on desktop */}
+      <div className="hidden sm:block absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white dark:bg-dark-secondary border-r border-b border-gray-200 dark:border-dark-border transform rotate-45" />
     </div>
   );
 }
