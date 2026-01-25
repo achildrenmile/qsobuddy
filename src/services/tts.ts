@@ -245,13 +245,14 @@ class TTSService {
    * Prefers high-quality native voices matching gender
    */
   getBestVoice(lang: TTSLanguage, gender?: TTSGender): SpeechSynthesisVoice | null {
-    // If user has a saved preference and no specific gender requested, try to use it
-    if (this.settings.voiceURI && !gender) {
-      const savedVoice = this.voices.find(v => v.voiceURI === this.settings.voiceURI);
-      if (savedVoice) return savedVoice;
-    }
-
     const langVoices = this.getVoices(lang);
+
+    // Log available voices for debugging
+    if (langVoices.length > 0) {
+      console.log(`TTS: Available ${lang} voices:`, langVoices.map(v =>
+        `${v.name} (${guessVoiceGender(v)})`
+      ).join(', '));
+    }
 
     // If gender specified, try to find a matching voice
     if (gender && gender !== 'neutral') {
@@ -264,6 +265,13 @@ class TTSService {
       // Then try any voice with matching gender
       const genderMatched = langVoices.find(v => guessVoiceGender(v) === gender);
       if (genderMatched) return genderMatched;
+
+      // If multiple voices available but none match gender, try to differentiate:
+      // Use first voice for male, last voice for female (if different)
+      if (langVoices.length > 1) {
+        const idx = gender === 'male' ? 0 : langVoices.length - 1;
+        return langVoices[idx];
+      }
     }
 
     // Prefer high-quality voices

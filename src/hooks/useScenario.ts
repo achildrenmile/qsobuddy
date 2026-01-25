@@ -167,7 +167,7 @@ export function useScenario(): UseScenarioReturn {
     }, 50);
 
     return () => clearTimeout(playTimeout);
-  }, [state.currentStepId, state.isPlaying, state.audioEnabled, state.isComplete, state.mode, state.scenario, currentLanguage, tts]);
+  }, [state.currentStepId, state.isPlaying, state.audioEnabled, state.isComplete, state.mode, state.scenario, state.userGender, currentLanguage, tts]);
 
   // Auto-advance in watch mode (waits for audio if enabled)
   useEffect(() => {
