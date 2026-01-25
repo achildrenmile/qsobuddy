@@ -29,6 +29,7 @@ export const satelliteQsoScenario: Scenario = {
   qGroupsCovered: ['QTH', 'QSB', 'QRM', 'QRZ', 'QSL', 'QRT'],
   otherCallsign: 'EA4TEST',
   otherName: 'Miguel',
+  otherGender: 'male',
   otherQth: 'Madrid, Spain (IN80)',
 
   startStep: 'satellite-cq',

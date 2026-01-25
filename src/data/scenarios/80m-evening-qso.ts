@@ -30,6 +30,7 @@ export const eightyMeterEveningQsoScenario: Scenario = {
   qGroupsCovered: ['QTH', 'QRM', 'QRN', 'QSB', 'QSL', 'QRT'],
   otherCallsign: 'OE1HWS',
   otherName: 'Hans',
+  otherGender: 'male',
   otherQth: 'Vienna',
 
   startStep: 'tune-in',

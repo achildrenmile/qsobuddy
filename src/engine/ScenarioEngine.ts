@@ -22,6 +22,17 @@ import type {
 /**
  * Default state for new sessions
  */
+/**
+ * Load audio enabled state from localStorage
+ */
+function loadAudioEnabled(): boolean {
+  try {
+    return localStorage.getItem('qsobuddy_audio_enabled') === 'true';
+  } catch {
+    return false;
+  }
+}
+
 export function createInitialState(): ScenarioState {
   return {
     scenario: null,
@@ -36,6 +47,9 @@ export function createInitialState(): ScenarioState {
     learnedQGroups: [],
     isComplete: false,
     feedback: undefined,
+    // Audio state
+    audioEnabled: loadAudioEnabled(),
+    isAudioPlaying: false,
   };
 }
 
@@ -318,6 +332,36 @@ export function resetScenario(state: ScenarioState): ScenarioState {
     hintIndex: 0,
     isComplete: false,
     feedback: undefined,
+    isAudioPlaying: false,
+  };
+}
+
+/**
+ * Set audio enabled state
+ */
+export function setAudioEnabled(state: ScenarioState, enabled: boolean): ScenarioState {
+  // Persist to localStorage
+  try {
+    localStorage.setItem('qsobuddy_audio_enabled', enabled.toString());
+  } catch {
+    // localStorage not available
+  }
+
+  return {
+    ...state,
+    audioEnabled: enabled,
+    // Stop audio if disabled
+    isAudioPlaying: enabled ? state.isAudioPlaying : false,
+  };
+}
+
+/**
+ * Set audio playing state
+ */
+export function setAudioPlaying(state: ScenarioState, isPlaying: boolean): ScenarioState {
+  return {
+    ...state,
+    isAudioPlaying: isPlaying,
   };
 }
 

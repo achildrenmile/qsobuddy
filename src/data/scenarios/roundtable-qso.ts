@@ -30,6 +30,7 @@ export const roundtableQsoScenario: Scenario = {
   qGroupsCovered: ['QRZ', 'QTH', 'QRM', 'QSK', 'QSL', 'QRT'],
   otherCallsign: 'OE2NCS',
   otherName: 'Franz (Net Control)',
+  otherGender: 'male',
   otherQth: 'Salzburg',
 
   startStep: 'net-opens',

@@ -31,6 +31,7 @@ export const tenGhzMicrowaveQsoScenario: Scenario = {
   qGroupsCovered: ['QTH', 'QTF', 'QSB', 'QSL', 'QRT'],
   otherCallsign: 'DL3MBG',
   otherName: 'Werner',
+  otherGender: 'male',
   otherQth: 'JO62QM',
 
   startStep: 'sked-start',

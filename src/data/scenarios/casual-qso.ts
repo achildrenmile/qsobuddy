@@ -28,6 +28,7 @@ export const casualQsoScenario: Scenario = {
   qGroupsCovered: ['QTH', 'QSL', 'QSO', 'QRZ'],
   otherCallsign: 'OE8FHK',
   otherName: 'Franz',
+  otherGender: 'male',
   otherQth: 'Villach, Kärnten',
 
   startStep: 'cq-call',

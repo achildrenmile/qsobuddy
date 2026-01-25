@@ -29,6 +29,7 @@ export const ssbCallingQsoScenario: Scenario = {
   qGroupsCovered: ['QSY', 'QTH', 'QSB', 'QSL', 'QRT'],
   otherCallsign: 'DL3SSB',
   otherName: 'Wolfgang',
+  otherGender: 'male',
   otherQth: 'Nuremberg',
 
   startStep: 'cq-call',

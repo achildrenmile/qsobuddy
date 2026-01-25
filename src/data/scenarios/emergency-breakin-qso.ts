@@ -29,6 +29,7 @@ export const emergencyBreakinQsoScenario: Scenario = {
   qGroupsCovered: ['QRL', 'QSK', 'QRX', 'QRT'],
   otherCallsign: 'DL5ABC',
   otherName: 'Hans',
+  otherGender: 'male',
   otherQth: 'Munich',
 
   startStep: 'normal-qso',

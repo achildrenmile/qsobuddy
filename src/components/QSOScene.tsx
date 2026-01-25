@@ -8,7 +8,7 @@
  * - Control bar for playback
  */
 
-import { useMemo } from 'react';
+import { useMemo, useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ScenarioState, ScenarioStep, OperatorConfig } from '../types';
 import { OperatorAvatar } from './OperatorAvatar';
@@ -24,9 +24,23 @@ interface QSOSceneProps {
   onAdvance: () => void;
   onTogglePlay: () => void;
   onRequestHint: () => void;
+  onReset: () => void;
   onGuidedResponse: (optionId: string) => { feedback: string; isCorrect: boolean };
   interpolate: (text: string) => string;
   onQGroupClick?: (code: string) => void;
+  // Audio props
+  audioEnabled: boolean;
+  isAudioSpeaking: boolean;
+  audioVoices: SpeechSynthesisVoice[];
+  audioVoiceURI: string | null;
+  audioVolume: number;
+  audioRate: number;
+  onSetAudioEnabled: (enabled: boolean) => void;
+  onSetAudioVoice: (voiceURI: string | null) => void;
+  onSetAudioVolume: (volume: number) => void;
+  onSetAudioRate: (rate: number) => void;
+  onPlayStepAudio: (text: string, speaker?: 'user' | 'other') => void;
+  onStopAudio: () => void;
 }
 
 export function QSOScene({
@@ -36,12 +50,67 @@ export function QSOScene({
   onAdvance,
   onTogglePlay,
   onRequestHint,
+  onReset,
   onGuidedResponse,
   interpolate,
   onQGroupClick,
+  // Audio props
+  audioEnabled,
+  isAudioSpeaking,
+  audioVoices,
+  audioVoiceURI,
+  audioVolume,
+  audioRate,
+  onSetAudioEnabled,
+  onSetAudioVoice,
+  onSetAudioVolume,
+  onSetAudioRate,
+  onPlayStepAudio,
+  onStopAudio,
 }: QSOSceneProps) {
   const { t } = useTranslation();
   const { scenario, mode, completedSteps, isComplete, awaitingInput, hintIndex } = state;
+
+  // Map scenario ID to translation key
+  const getScenarioKey = (id: string): string => {
+    const keyMap: Record<string, string> = {
+      'casual-qso': 'casualQso',
+      'pota-qso': 'potaQso',
+      'sota-qso': 'sotaQso',
+      'contest-qso': 'contestQso',
+      'repeater-qso': 'repeaterQso',
+      'satellite-qso': 'satelliteQso',
+      'weak-signal-qso': 'weakSignalQso',
+      'pirate-station-qso': 'pirateStationQso',
+      'emergency-breakin-qso': 'emergencyBreakinQso',
+      'mayday-qso': 'maydayQso',
+      'silent-emergency-qso': 'silentEmergencyQso',
+      'ssb-calling-qso': 'ssbCallingQso',
+      'roundtable-qso': 'roundtableQso',
+      '80m-evening-qso': 'eightyMeterEveningQso',
+      '160m-nighttime-qso': 'topBandNighttimeQso',
+      '20m-degrading-qso': 'twentyMeterDegradingQso',
+      'leo-satellite-qso': 'leoSatelliteQso',
+      '10ghz-microwave-qso': 'tenGhzMicrowaveQso',
+    };
+    return keyMap[id] || id;
+  };
+
+  // Track which step is currently playing audio
+  const [playingStepId, setPlayingStepId] = useState<string | null>(null);
+
+  // Update playing step ID based on current audio state
+  useEffect(() => {
+    if (!isAudioSpeaking) {
+      setPlayingStepId(null);
+    }
+  }, [isAudioSpeaking]);
+
+  // Handle play audio for a specific bubble
+  const handlePlayAudio = useCallback((stepId: string, text: string, speaker: 'user' | 'other') => {
+    setPlayingStepId(stepId);
+    onPlayStepAudio(text, speaker);
+  }, [onPlayStepAudio]);
 
   // Configure operators based on scenario
   const userOperator: OperatorConfig = useMemo(() => ({
@@ -80,7 +149,7 @@ export function QSOScene({
         <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-4 py-3">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-bold">{scenario.title}</h2>
+              <h2 className="font-bold">{t(`scenarios.${getScenarioKey(scenario.id)}.title`)}</h2>
               <p className="text-blue-200 text-sm">
                 {scenario.category === 'pota' && scenario.reference && (
                   <span className="mr-2">📍 {scenario.reference}</span>
@@ -105,15 +174,6 @@ export function QSOScene({
         <div className="sticky top-0 bg-white/90 dark:bg-dark-secondary/90 backdrop-blur border-b border-gray-200 dark:border-dark-border z-10">
           <div className="flex items-center justify-between px-4 md:px-8 py-4">
             <OperatorAvatar config={otherOperator} side="left" />
-
-            {/* Center indicator */}
-            <div className="flex flex-col items-center">
-              <div className="text-3xl">📻</div>
-              <div className="text-xs text-gray-500 dark:text-slate-400 mt-1">
-                {state.isPlaying ? t('scene.onAir') : t('scene.standby')}
-              </div>
-            </div>
-
             <OperatorAvatar config={userOperator} side="right" />
           </div>
         </div>
@@ -126,14 +186,18 @@ export function QSOScene({
             const translatedStep = scenario
               ? translateScenarioStep(scenario.id, completed.step)
               : completed.step;
+            const bubbleText = completed.userInput || interpolate(translatedStep.text);
             return (
               <div key={`${completed.step.id}-${index}`}>
                 <SpeechBubble
-                  text={completed.userInput || interpolate(translatedStep.text)}
+                  text={bubbleText}
                   speaker={translatedStep.speaker}
                   type={translatedStep.type}
                   animation="none"
                   onQGroupClick={onQGroupClick}
+                  audioEnabled={audioEnabled}
+                  isAudioPlaying={playingStepId === completed.step.id && isAudioSpeaking}
+                  onPlayAudio={() => handlePlayAudio(completed.step.id, bubbleText, translatedStep.speaker)}
                 />
                 {/* Show explanation after step if available and in watch mode */}
                 {mode === 'watch' && translatedStep.explanation && (
@@ -155,6 +219,9 @@ export function QSOScene({
                   isActive={true}
                   animation="appear"
                   onQGroupClick={onQGroupClick}
+                  audioEnabled={audioEnabled}
+                  isAudioPlaying={playingStepId === currentStep.id && isAudioSpeaking}
+                  onPlayAudio={() => handlePlayAudio(currentStep.id, interpolate(currentStep.text), currentStep.speaker)}
                 />
               )}
 
@@ -242,6 +309,19 @@ export function QSOScene({
         onTogglePlay={onTogglePlay}
         onAdvance={onAdvance}
         onRequestHint={onRequestHint}
+        onReset={onReset}
+        // Audio props
+        audioEnabled={audioEnabled}
+        audioVolume={audioVolume}
+        audioRate={audioRate}
+        audioVoiceURI={audioVoiceURI}
+        audioVoices={audioVoices}
+        isAudioSpeaking={isAudioSpeaking}
+        onToggleAudio={onSetAudioEnabled}
+        onAudioVolumeChange={onSetAudioVolume}
+        onAudioRateChange={onSetAudioRate}
+        onAudioVoiceChange={onSetAudioVoice}
+        onAudioStop={onStopAudio}
       />
     </div>
   );

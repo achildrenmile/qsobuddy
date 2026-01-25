@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import type { TransmissionType, Speaker } from '../types';
 import { QGroupTooltip } from './QGroupTooltip';
 import { findQGroupsInText } from '../data/q-groups';
+import { PlayAudioButton } from './AudioControls';
 
 interface SpeechBubbleProps {
   text: string;
@@ -22,6 +23,9 @@ interface SpeechBubbleProps {
   isActive?: boolean;
   animation?: 'typing' | 'appear' | 'none';
   onQGroupClick?: (code: string) => void;
+  audioEnabled?: boolean;
+  isAudioPlaying?: boolean;
+  onPlayAudio?: () => void;
 }
 
 export function SpeechBubble({
@@ -32,6 +36,9 @@ export function SpeechBubble({
   isActive = false,
   animation = 'appear',
   onQGroupClick,
+  audioEnabled = false,
+  isAudioPlaying = false,
+  onPlayAudio,
 }: SpeechBubbleProps) {
   // Determine colors based on context (light + dark mode)
   const getColors = () => {
@@ -129,15 +136,27 @@ export function SpeechBubble({
             shadow-sm
           `}
         >
-          {/* Hint icon */}
-          {isHint && (
-            <span className="mr-2 text-gray-500">💡</span>
-          )}
+          <div className="flex items-start gap-2">
+            {/* Hint icon */}
+            {isHint && (
+              <span className="text-gray-500 flex-shrink-0">💡</span>
+            )}
 
-          {/* Transmission text */}
-          <span className="text-sm md:text-base leading-relaxed">
-            {renderTextWithQGroups(text)}
-          </span>
+            {/* Transmission text */}
+            <span className="text-sm md:text-base leading-relaxed flex-1">
+              {renderTextWithQGroups(text)}
+            </span>
+
+            {/* Audio play button */}
+            {audioEnabled && onPlayAudio && !isHint && (
+              <div className="flex-shrink-0 ml-1">
+                <PlayAudioButton
+                  isPlaying={isAudioPlaying}
+                  onClick={onPlayAudio}
+                />
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Speech bubble tail */}

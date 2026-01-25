@@ -31,6 +31,7 @@ export const leoSatelliteQsoScenario: Scenario = {
   qGroupsCovered: ['QRZ', 'QSB', 'QRM', 'QSL', 'QRT'],
   otherCallsign: 'IK2JUB',
   otherName: 'Marco',
+  otherGender: 'male',
   otherQth: 'JN45',
 
   startStep: 'pass-start',

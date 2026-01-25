@@ -28,6 +28,7 @@ export const potaQsoScenario: Scenario = {
   qGroupsCovered: ['QSL', 'QRZ', 'QSY'],
   otherCallsign: 'OE8ABC/P',
   otherName: 'Maria',
+  otherGender: 'female',
   otherQth: 'Nationalpark Hohe Tauern, Kärnten',
   reference: 'OE-0001',
 

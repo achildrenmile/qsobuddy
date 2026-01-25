@@ -8,6 +8,7 @@
 
 import { useTranslation } from 'react-i18next';
 import type { Mode } from '../types';
+import { AudioControls } from './AudioControls';
 
 interface ControlBarProps {
   mode: Mode;
@@ -19,6 +20,19 @@ interface ControlBarProps {
   onTogglePlay: () => void;
   onRequestHint: () => void;
   onAdvance: () => void;
+  onReset: () => void;
+  // Audio props
+  audioEnabled: boolean;
+  audioVolume: number;
+  audioRate: number;
+  audioVoiceURI: string | null;
+  audioVoices: SpeechSynthesisVoice[];
+  isAudioSpeaking: boolean;
+  onToggleAudio: (enabled: boolean) => void;
+  onAudioVolumeChange: (volume: number) => void;
+  onAudioRateChange: (rate: number) => void;
+  onAudioVoiceChange: (voiceURI: string | null) => void;
+  onAudioStop: () => void;
 }
 
 export function ControlBar({
@@ -31,6 +45,19 @@ export function ControlBar({
   onTogglePlay,
   onRequestHint,
   onAdvance,
+  onReset,
+  // Audio props
+  audioEnabled,
+  audioVolume,
+  audioRate,
+  audioVoiceURI,
+  audioVoices,
+  isAudioSpeaking,
+  onToggleAudio,
+  onAudioVolumeChange,
+  onAudioRateChange,
+  onAudioVoiceChange,
+  onAudioStop,
 }: ControlBarProps) {
   const { t } = useTranslation();
 
@@ -75,6 +102,17 @@ export function ControlBar({
               <span className="hidden xs:inline">{t('controls.next')}</span>
             </button>
           )}
+
+          {/* Reset button */}
+          <button
+            onClick={onReset}
+            className="flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg font-medium
+              bg-red-500 hover:bg-red-600 active:bg-red-700 text-white transition-colors min-h-[44px]"
+            title={t('controls.reset')}
+          >
+            <ResetIcon />
+            <span className="hidden xs:inline">{t('controls.reset')}</span>
+          </button>
         </>
       )}
 
@@ -114,10 +152,27 @@ export function ControlBar({
         </>
       )}
 
-      {/* Mode indicator - hidden on very small screens */}
-      <div className="ml-auto hidden sm:flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400">
-        <ModeIcon mode={mode} />
-        <span>{t(`modes.${mode}.name`)}</span>
+      {/* Audio controls */}
+      <div className="ml-auto flex items-center gap-2 sm:gap-4">
+        <AudioControls
+          audioEnabled={audioEnabled}
+          volume={audioVolume}
+          rate={audioRate}
+          currentVoiceURI={audioVoiceURI}
+          voices={audioVoices}
+          isSpeaking={isAudioSpeaking}
+          onToggleAudio={onToggleAudio}
+          onVolumeChange={onAudioVolumeChange}
+          onRateChange={onAudioRateChange}
+          onVoiceChange={onAudioVoiceChange}
+          onStop={onAudioStop}
+        />
+
+        {/* Mode indicator - hidden on very small screens */}
+        <div className="hidden sm:flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400">
+          <ModeIcon mode={mode} />
+          <span>{t(`modes.${mode}.name`)}</span>
+        </div>
       </div>
     </div>
   );
@@ -166,6 +221,18 @@ function HintIcon() {
       <path
         fillRule="evenodd"
         d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z"
+        clipRule="evenodd"
+      />
+    </svg>
+  );
+}
+
+function ResetIcon() {
+  return (
+    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+      <path
+        fillRule="evenodd"
+        d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z"
         clipRule="evenodd"
       />
     </svg>

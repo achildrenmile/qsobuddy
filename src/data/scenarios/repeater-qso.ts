@@ -29,6 +29,7 @@ export const repeaterQsoScenario: Scenario = {
   qGroupsCovered: ['QTH', 'QRM', 'QRV', 'QSL', 'QRT'],
   otherCallsign: 'OE2XZR',
   otherName: 'Franz',
+  otherGender: 'male',
   otherQth: 'Salzburg',
 
   startStep: 'repeater-call',

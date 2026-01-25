@@ -27,6 +27,7 @@ export const sotaQsoScenario: Scenario = {
   qGroupsCovered: ['QRP', 'QSB', 'QSL'],
   otherCallsign: 'OE8YYY/P',
   otherName: 'Christina',
+  otherGender: 'female',
   otherQth: 'Dobratsch, Kärnten',
   reference: 'OE/KT-072',
 

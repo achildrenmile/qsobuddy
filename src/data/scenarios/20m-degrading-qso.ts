@@ -29,6 +29,7 @@ export const twentyMeterDegradingQsoScenario: Scenario = {
   qGroupsCovered: ['QSB', 'QRM', 'QRN', 'QRS', 'QTH', 'QSL', 'QRT'],
   otherCallsign: 'VK3BDX',
   otherName: 'Bruce',
+  otherGender: 'male',
   otherQth: 'Melbourne, Australia',
 
   startStep: 'strong-cq',

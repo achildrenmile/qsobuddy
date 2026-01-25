@@ -30,6 +30,7 @@ export const topBandNighttimeQsoScenario: Scenario = {
   qGroupsCovered: ['QSB', 'QRN', 'QRS', 'QRZ', 'QSL', 'QRT'],
   otherCallsign: 'G4TPB',
   otherName: 'Arthur',
+  otherGender: 'male',
   otherQth: 'Cornwall, England',
 
   startStep: 'weak-cq',

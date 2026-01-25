@@ -60,6 +60,9 @@ function App() {
 
   // Handle direct start from scenario card
   const handleStartPractice = useCallback((selectedScenario: Scenario, mode: Mode) => {
+    // Mark user interaction to enable audio playback
+    scenario.markUserInteraction();
+
     scenario.setMode(mode);
     scenario.loadScenario(selectedScenario);
     setView('practice');
@@ -208,24 +211,6 @@ function App() {
               </div>
             </div>
 
-            {/* Mode explanation */}
-            <div className="mb-6 grid gap-3 sm:grid-cols-2">
-              <div className="flex items-start gap-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
-                <span className="text-xl">👁️</span>
-                <div>
-                  <div className="font-medium text-blue-800 dark:text-blue-300">{t('modes.watch.name')}</div>
-                  <p className="text-xs text-blue-600 dark:text-blue-400">{t('modes.watch.description')}</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
-                <span className="text-xl">🎯</span>
-                <div>
-                  <div className="font-medium text-green-800 dark:text-green-300">{t('modes.guided.name')}</div>
-                  <p className="text-xs text-green-600 dark:text-green-400">{t('modes.guided.description')}</p>
-                </div>
-              </div>
-            </div>
-
             {/* Scenario selection with direct start buttons */}
             <div data-tutorial="scenario-list">
               <ScenarioSelector
@@ -247,9 +232,23 @@ function App() {
               onAdvance={scenario.advance}
               onTogglePlay={scenario.togglePlay}
               onRequestHint={scenario.requestHint}
+              onReset={scenario.reset}
               onGuidedResponse={scenario.submitGuidedResponse}
               interpolate={scenario.interpolate}
               onQGroupClick={handleQGroupClick}
+              // Audio props
+              audioEnabled={scenario.audioEnabled}
+              isAudioSpeaking={scenario.isAudioSpeaking}
+              audioVoices={scenario.audioVoices}
+              audioVoiceURI={scenario.audioVoiceURI}
+              audioVolume={scenario.audioVolume}
+              audioRate={scenario.audioRate}
+              onSetAudioEnabled={scenario.setAudioEnabled}
+              onSetAudioVoice={scenario.setAudioVoice}
+              onSetAudioVolume={scenario.setAudioVolume}
+              onSetAudioRate={scenario.setAudioRate}
+              onPlayStepAudio={scenario.playStepAudio}
+              onStopAudio={scenario.stopAudio}
             />
 
             {/* Bottom action bar when complete */}

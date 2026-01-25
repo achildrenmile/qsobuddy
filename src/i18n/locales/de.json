@@ -9,6 +9,21 @@
     "dark": "Dunkel",
     "auto": "Automatisch"
   },
+  "audio": {
+    "settings": "Audio-Einstellungen",
+    "enable": "Audio aktivieren",
+    "on": "Audio an",
+    "off": "Audio aus",
+    "volume": "Lautstärke",
+    "speed": "Geschwindigkeit",
+    "voice": "Stimme",
+    "defaultVoice": "Standard-Stimme",
+    "stop": "Stopp",
+    "playing": "Wird abgespielt...",
+    "replay": "Erneut abspielen",
+    "disable": "Audio deaktivieren",
+    "noVoices": "Keine deutschen Stimmen verfügbar. Das System wird englische Stimmen verwenden."
+  },
   "language": {
     "select": "Sprache wählen",
     "switchTo": "Zu {{language}} wechseln"
@@ -47,8 +62,8 @@
       "description": "Kontaktiere einen SOTA-Aktivierer auf einem Berggipfel. Diese Operatoren arbeiten oft mit niedriger Leistung bei begrenzter Batterie, daher sind QSOs schnell und effizient."
     },
     "contestQso": {
-      "title": "Contest-QSO",
-      "description": "Erlebe das schnelle Tempo des Amateurfunk-Contests. Austausche sind kurz und standardisiert - jede Sekunde zählt wenn du versuchst hunderte Kontakte zu machen!"
+      "title": "Contest-QSO (SSB)",
+      "description": "Erlebe das schnelle Tempo eines SSB-Contests. Austausche sind kurz und werden klar gesprochen - jede Sekunde zählt wenn du versuchst hunderte Kontakte zu machen!"
     },
     "repeaterQso": {
       "title": "Lokales Relais-QSO",
@@ -130,6 +145,7 @@
     "play": "Abspielen",
     "pause": "Pause",
     "next": "Weiter",
+    "reset": "Neustart",
     "showHint": "Hinweis zeigen",
     "noMoreHints": "Keine weiteren Hinweise",
     "startPractice": "Übung starten →",
@@ -614,10 +630,10 @@
     },
     "contestQso": {
       "objectives": [
-        "Das Contest-Austauschformat verstehen",
-        "Das schnelle Tempo von Contests lernen",
+        "Das SSB-Contest-Austauschformat verstehen",
+        "Das schnelle Tempo von Fonie-Contests lernen",
         "Wissen was \"Exchange\" bei Contests bedeutet",
-        "Das \"TU QRZ\"-Muster üben"
+        "Das \"Thanks, QRZ\"-Muster üben"
       ]
     },
     "repeaterQso": {
@@ -1072,98 +1088,98 @@
     },
     "contest-qso": {
       "contest-cq": {
-        "text": "CQ Contest, CQ Contest, K3LR",
+        "text": "CQ Contest, CQ Contest, Delta Lima One Alpha, Contest!",
         "hints": [
-          "Contest-CQ-Rufe sind sehr kurz",
-          "Keine Phonetik wenn nicht nötig",
-          "Sie rufen schnell CQ zwischen den Kontakten"
+          "SSB-Contest-CQs nutzen Phonetik für Klarheit",
+          "Sie wiederholen \"Contest\" um aufzufallen",
+          "Große Stationen rufen schnell CQ zwischen den Kontakten"
         ],
-        "explanation": "Contest-CQs sind minimiert - nur \"CQ Contest\" und das Rufzeichen. Jede gesparte Sekunde zählt sich über einen 48-Stunden-Contest. Große Contest-Stationen machen Tausende von Kontakten!"
+        "explanation": "SSB-Contest-CQs sind kurz aber nutzen Phonetik für das Rufzeichen. \"Contest\" am Ende hilft dem CQ auf einem vollen Band aufzufallen. Große Contest-Stationen machen über 3000 Kontakte an einem Wochenende!"
       },
       "user-contest-call": {
-        "text": "[CALLSIGN]",
+        "text": "[CALLSIGN_PHONETIC]",
         "hints": [
-          "Nur dein Rufzeichen - nichts anderes",
+          "Nur dein Rufzeichen - am besten phonetisch",
           "Contest-Betrieb dreht sich um Geschwindigkeit",
           "Jedes extra Wort kostet Zeit"
         ],
-        "explanation": "Bei Contests gibst du einfach nur dein Rufzeichen. Die Contest-Station weiß dass du sie rufst - kein Grund deren Rufzeichen zu nennen oder Extras hinzuzufügen.",
+        "explanation": "Bei SSB-Contests rufst du mit deinem Rufzeichen in Phonetik. Die Contest-Station weiß dass du sie rufst - kein Grund deren Rufzeichen zu nennen.",
         "options": {
-          "callsign-only": {
-            "text": "[CALLSIGN]",
-            "feedback": "Perfekt! Bei Contests nur das Rufzeichen. Nichts anderes nötig."
-          },
           "phonetic": {
             "text": "[CALLSIGN_PHONETIC]",
-            "feedback": "Phonetik ist ok wenn die Bedingungen schwierig sind, aber normalerweise reicht das Rufzeichen."
+            "feedback": "Perfekt! Phonetik hilft sicherzustellen, dass dein Rufzeichen beim ersten Mal richtig aufgenommen wird."
+          },
+          "callsign-only": {
+            "text": "[CALLSIGN]",
+            "feedback": "Geht wenn die Bedingungen gut sind, aber Phonetik reduziert die Chance auf Nachfragen."
           },
           "too-much": {
-            "text": "K3LR hier ist [CALLSIGN], [CALLSIGN_PHONETIC], rufe im Contest",
-            "feedback": "Viel zu lang für einen Contest! Nur dein Rufzeichen. Wirklich, das ist alles."
+            "text": "DL1A hier ist [CALLSIGN], [CALLSIGN_PHONETIC], rufe dich im Contest",
+            "feedback": "Zu lang für einen Contest! Nur dein Rufzeichen, am besten phonetisch."
           }
         }
       },
       "contest-exchange-their": {
-        "text": "[CALLSIGN], 59 05",
+        "text": "[CALLSIGN], you are five nine, zero zero five",
         "hints": [
-          "59 ist der Signalrapport (bei Contests gibt jeder 59)",
-          "05 ist der Contest-Austausch (ihre Kontaktnummer, Zone, Bundesland, etc.)",
-          "Das Format variiert je nach Contest"
+          "Five nine ist der Signalrapport (fast immer 59 bei Contests)",
+          "Zero zero five ist die laufende Nummer (ihr 5. Kontakt)",
+          "Das Austauschformat variiert je nach Contest"
         ],
-        "explanation": "Contest-Austausche variieren je nach Contest-Typ. Dieses Beispiel nutzt laufende Nummern (das ist ihr 5. Kontakt). Andere Contests nutzen Zonen, Bundesländer, Leistung oder andere Info. Signalrapporte sind fast immer 59 - niemand macht sich bei Contests die Mühe für genaue Rapporte!"
+        "explanation": "Contest-Austausche variieren je nach Contest-Typ. Dieses Beispiel nutzt laufende Nummern. Andere Contests tauschen Zonen, Bundesländer, Leistungsklassen oder andere Info. Signalrapporte sind fast immer \"five nine\" - genaue Rapporte sind bei Contests unwichtig!"
       },
       "user-contest-exchange": {
-        "text": "59 [STATE]",
+        "text": "Five nine, zero one two",
         "hints": [
-          "Gib 59 plus deine Austausch-Info",
-          "Bei diesem Contest ist der Austausch dein Bundesland",
-          "Keine zusätzlichen Worte!"
+          "Gib five nine plus deine laufende Nummer",
+          "Sag Zahlen klar: zero one two, nicht zwölf",
+          "Halte es kurz und deutlich!"
         ],
-        "explanation": "Dein Contest-Austausch ist 59 plus was der Contest verlangt. Denk nicht zu viel über den Signalrapport nach - bei Contests gibt jeder 59, egal wie das Signal wirklich ist.",
+        "explanation": "Dein Contest-Austausch ist \"five nine\" plus deine laufende Nummer. Sag jede Ziffer einzeln für Klarheit: \"zero one two\" nicht \"zwölf\". Das verhindert Kopierfehler.",
         "options": {
           "correct-exchange": {
-            "text": "59 [STATE]",
-            "feedback": "Genau richtig! Schnell und effizient."
+            "text": "Five nine, zero one two",
+            "feedback": "Perfekt! Schnell und klar."
           },
           "with-roger": {
-            "text": "Roger, 59 [STATE]",
-            "feedback": "Ok, aber \"Roger\" ist nicht nötig. Reiner Austausch ist schneller."
+            "text": "Roger, five nine, zero one two",
+            "feedback": "Ok, aber \"Roger\" ist nicht unbedingt nötig. Reiner Austausch ist schneller."
           },
           "with-thanks": {
-            "text": "Danke! Du bist auch 59 hier, und ich bin in [STATE]",
-            "feedback": "Zu viele Worte! Bei Contests: Signalrapport, Austausch, fertig. Keine Höflichkeiten."
+            "text": "Danke! Du bist auch five nine hier, und meine laufende Nummer ist zwölf",
+            "feedback": "Zu viele Worte! Bei Contests: Signalrapport, Austausch, fertig. Halte es kurz."
           }
         }
       },
       "contest-confirm": {
-        "text": "TU K3LR QRZ",
+        "text": "Thanks! Delta Lima One Alpha, QRZ Contest!",
         "hints": [
-          "TU bedeutet \"thank you\" (danke)",
-          "Sie geben ihr Rufzeichen nochmal (guter Betrieb)",
-          "QRZ bedeutet sie sind bereit für den nächsten Anrufer"
+          "Thanks bestätigt den Kontakt",
+          "Sie geben ihr Rufzeichen nochmal für neue Anrufer",
+          "QRZ Contest lädt den nächsten Anrufer ein"
         ],
-        "explanation": "\"TU\" (thank you) gefolgt von ihrem Rufzeichen und \"QRZ\" ist das Standard-Contest-Muster. Es bestätigt dass dein Austausch empfangen wurde und lädt den nächsten Anrufer ein. Schnell und professionell!"
+        "explanation": "\"Thanks\" gefolgt von ihrem Rufzeichen und \"QRZ Contest\" ist das Standard-SSB-Contest-Muster. Es bestätigt dass dein Austausch empfangen wurde und lädt sofort den nächsten Anrufer ein. Schnell und professionell!"
       },
       "user-contest-close": {
-        "text": "TU",
+        "text": "Thanks!",
         "hints": [
-          "\"TU\" oder gar nichts",
+          "Ein schnelles \"Thanks\" oder gar nichts",
           "Sie sind schon beim nächsten Kontakt",
-          "Das QSO ist komplett wenn sie TU senden"
+          "Das QSO ist komplett wenn sie bestätigen"
         ],
-        "explanation": "Contest-QSO komplett! Der gesamte Austausch dauerte vielleicht 10 Sekunden. Ein guter Contest-Operator macht 200+ Kontakte pro Stunde. Intensiv aber aufregend!",
+        "explanation": "Contest-QSO komplett! Der gesamte Austausch dauerte etwa 15-20 Sekunden. Ein guter SSB-Contest-Operator macht 100-200 Kontakte pro Stunde. Schnell und aufregend!",
         "options": {
-          "tu": {
-            "text": "TU",
-            "feedback": "Perfekt! Oder du kannst auch gar nichts sagen - sie sind schon weiter."
+          "thanks": {
+            "text": "Thanks!",
+            "feedback": "Kurze Bestätigung - perfekt für SSB-Contests."
           },
           "nothing": {
-            "text": "(nichts - still bleiben)",
-            "feedback": "Tatsächlich optimal! Sobald sie \"TU QRZ\" senden, ist der Kontakt komplett. Du musst nichts mehr sagen."
+            "text": "(nichts sagen)",
+            "feedback": "Auch ok! Sobald sie \"Thanks, QRZ\" senden, ist der Kontakt komplett. Sie sind schon weiter."
           },
           "too-much": {
-            "text": "Danke für den Kontakt, viel Erfolg im Contest! 73!",
-            "feedback": "Sie arbeiten schon die nächste Station. Blockier nicht die Frequenz!"
+            "text": "Danke für den Kontakt, viel Erfolg im Contest, hoffe wir arbeiten uns nochmal, 73!",
+            "feedback": "Sie arbeiten schon die nächste Station. Halte es bei einem kurzen \"Thanks\" oder nichts!"
           }
         }
       }

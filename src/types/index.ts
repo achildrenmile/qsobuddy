@@ -197,6 +197,11 @@ export interface Scenario {
   otherName?: string;
 
   /**
+   * Gender of the other operator for TTS voice selection
+   */
+  otherGender?: 'male' | 'female';
+
+  /**
    * Location/QTH of the other station (optional)
    */
   otherQth?: string;
@@ -256,6 +261,13 @@ export interface ScenarioState {
 
   /** Score/feedback for completed scenario */
   feedback?: ScenarioFeedback;
+
+  // Audio settings
+  /** Whether audio playback is enabled */
+  audioEnabled: boolean;
+
+  /** Whether audio is currently playing */
+  isAudioPlaying: boolean;
 }
 
 /**
@@ -296,6 +308,27 @@ export interface ScenarioFeedback {
 
   /** Congratulatory message */
   message: string;
+}
+
+// ============================================================================
+// AUDIO SETTINGS
+// ============================================================================
+
+/**
+ * Audio/TTS settings
+ */
+export interface AudioSettings {
+  /** Whether audio playback is enabled */
+  enabled: boolean;
+
+  /** Volume level (0-1) */
+  volume: number;
+
+  /** Playback rate (0.5-2.0) */
+  rate: number;
+
+  /** Selected voice URI */
+  voiceURI: string | null;
 }
 
 // ============================================================================
@@ -385,6 +418,15 @@ export interface SpeechBubbleProps {
 
   /** Click handler for Q-groups */
   onQGroupClick?: (code: string) => void;
+
+  /** Whether audio is enabled */
+  audioEnabled?: boolean;
+
+  /** Whether this bubble's audio is currently playing */
+  isAudioPlaying?: boolean;
+
+  /** Handler to replay audio for this bubble */
+  onPlayAudio?: () => void;
 }
 
 /**

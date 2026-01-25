@@ -29,6 +29,7 @@ export const weakSignalQsoScenario: Scenario = {
   qGroupsCovered: ['QSB', 'QRM', 'QRN', 'QRS', 'QRZ', 'QSL', 'QRT'],
   otherCallsign: 'VK3DX',
   otherName: 'Peter',
+  otherGender: 'male',
   otherQth: 'Melbourne, Australia',
 
   startStep: 'weak-cq',
