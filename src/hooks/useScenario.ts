@@ -153,9 +153,10 @@ export function useScenario(): UseScenarioReturn {
 
     // Determine speaker's gender for voice selection
     // Use explicit gender from scenario for 'other' station
+    // Default to 'male' for user (most hams are OMs)
     const speakerGender: TTSGender = currentStep.speaker === 'other'
-      ? (state.scenario?.otherGender || 'neutral')
-      : 'neutral'; // User's gender is not specified
+      ? (state.scenario?.otherGender || 'male')
+      : 'male';
 
     // Small delay to ensure UI is ready and previous audio is stopped
     const playTimeout = setTimeout(() => {
@@ -350,9 +351,10 @@ export function useScenario(): UseScenarioReturn {
 
     // Determine speaker's gender for voice selection
     // Use explicit gender from scenario for 'other' station
+    // Default to 'male' for user (most hams are OMs)
     const speakerGender: TTSGender = speaker === 'other'
-      ? (state.scenario?.otherGender || 'neutral')
-      : 'neutral'; // User's gender is not specified
+      ? (state.scenario?.otherGender || 'male')
+      : 'male';
 
     tts.speak(text, lang, speakerGender);
   }, [state.audioEnabled, state.scenario?.otherGender, currentLanguage, tts]);
