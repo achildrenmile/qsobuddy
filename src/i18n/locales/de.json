@@ -1138,7 +1138,7 @@
           "Sag Zahlen klar: zero one two, nicht zwölf",
           "Halte es kurz und deutlich!"
         ],
-        "explanation": "Dein Contest-Austausch ist \"five nine\" plus deine laufende Nummer. Sag jede Ziffer einzeln für Klarheit: \"zero one two\" nicht \"zwölf\". Das verhindert Kopierfehler.",
+        "explanation": "Dein Contest-Austausch ist \"five nine\" plus deine laufende Nummer. Sag jede Ziffer einzeln für Klarheit: \"zero one two\" nicht \"zwölf\". Das verhindert Übertragungsfehler.",
         "options": {
           "correct-exchange": {
             "text": "Five nine, zero one two",
@@ -2926,7 +2926,7 @@
           },
           "call-now": {
             "text": "G4TPB, hier ist [CALLSIGN].",
-            "feedback": "Du bist zuversichtlich dass du richtig kopiert hast. Mal sehen ob er dich hört."
+            "feedback": "Du bist zuversichtlich dass du richtig aufgenommen hast. Mal sehen ob er dich hört."
           }
         }
       },
@@ -2956,7 +2956,7 @@
           },
           "normal-speed": {
             "text": "G4TPB, hier ist [CALLSIGN], [CALLSIGN_PHONETIC].",
-            "feedback": "Akzeptabel, aber auf 160m ist noch langsamer oft besser. Mal sehen ob er kopiert."
+            "feedback": "Akzeptabel, aber auf 160m ist noch langsamer oft besser. Mal sehen ob er dich aufnimmt."
           },
           "too-fast": {
             "text": "G4TPB [CALLSIGN] [CALLSIGN]",
@@ -2997,7 +2997,7 @@
       "full-copy": {
         "text": "[Signal schwankt rein und raus] [CALLSIGN]... QSL... guten Abend... du bist... vier... mal... zwei... hier... viel... QRN... heute Nacht... Name ist... Arthur... in Cornwall... wie aufgenommen?... G4TPB...",
         "hints": [
-          "Er hat dein Rufzeichen kopiert - QSL bestätigt",
+          "Er hat dein Rufzeichen aufgenommen - QSL bestätigt",
           "4 mal 2 bedeutet Lesbarkeit 4, Stärke 2 - sehr schwach",
           "Arthur ist in Cornwall, England",
           "Er erwähnt QRN - atmosphärisches Rauschen"
@@ -3029,7 +3029,7 @@
         }
       },
       "qsb-deep": {
-        "text": "[Signal sehr schwach, schwankend] [CALLSIGN]... QSL... [NAME]... in... [Statik]... kopiert... [Statik]... QS... B... tief... hier... du... schwankst... weg... versuche... nochmal... G4..T..P..B...",
+        "text": "[Signal sehr schwach, schwankend] [CALLSIGN]... QSL... [NAME]... in... [Statik]... aufgenommen... [Statik]... QS... B... tief... hier... du... schwankst... weg... versuche... nochmal... G4..T..P..B...",
         "hints": [
           "Das Signal ist deutlich abgefallen - tiefer QSB",
           "Er kämpft die Verbindung zu halten",
@@ -3166,7 +3166,7 @@
         }
       },
       "first-fade": {
-        "text": "[Leichtes Flattern auf dem Signal] Schön dich zu arbeiten [NAME]! Also du bist in [QTH]... [kurzer Schwund] ...das ist ein ordentlicher Pfad. Ich laufe 100 Watt auf eine 3-Element Yagi. Bekomme jetzt etwas QSB hier... du bist runter auf etwa 5 und 7. Wie kopierst du? VK3BDX.",
+        "text": "[Leichtes Flattern auf dem Signal] Schön dich zu arbeiten [NAME]! Also du bist in [QTH]... [kurzer Schwund] ...das ist ein ordentlicher Pfad. Ich laufe 100 Watt auf eine 3-Element Yagi. Bekomme jetzt etwas QSB hier... du bist runter auf etwa 5 und 7. Wie ist mein Rapport? VK3BDX.",
         "hints": [
           "Beachte das leichte Flattern - QSB beginnt",
           "Signal ist von 5-9+ auf 5-7 gefallen",
@@ -3223,7 +3223,7 @@
             "feedback": "Kluge Entscheidung! Beenden während du noch lesbare Aufnahme hast stellt ein vollständiges QSO sicher."
           },
           "try-qrs": {
-            "text": "VK3BDX... Bruce... kopiert... werde QRS... du bist 4 mal 5... versuchen wir weiterzumachen... [CALLSIGN]...",
+            "text": "VK3BDX... Bruce... aufgenommen... werde QRS... du bist 4 mal 5... versuchen wir weiterzumachen... [CALLSIGN]...",
             "feedback": "Du kannst es versuchen, aber sei bereit schnell abzuschließen wenn es schlechter wird."
           },
           "keep-going": {
@@ -3301,7 +3301,7 @@
             "feedback": "Gut, obwohl \"gutes Signal\" optional ist. Jedes Wort verbraucht kostbare Zeit."
           },
           "too-long": {
-            "text": "IK2JUB, guten Abend! Hier ist [CALLSIGN], [CALLSIGN_PHONETIC], rufe aus [QTH]. Wie kopierst du?",
+            "text": "IK2JUB, guten Abend! Hier ist [CALLSIGN], [CALLSIGN_PHONETIC], rufe aus [QTH]. Wie ist mein Rapport?",
             "feedback": "Zu lang für Satellit! Überspringe Begrüßungen und Städtenamen. Verwende Locator, halte es kurz."
           }
         }
@@ -3422,7 +3422,7 @@
     },
     "10ghz-microwave-qso": {
       "sked-start": {
-        "text": "[10 GHz - Geplante Kontaktzeit] [CALLSIGN], [CALLSIGN], hier ist DL3MBG, Delta Lima Drei Mike Bravo Golf, rufe zum Sked aus JO62QM. Wie kopierst du?",
+        "text": "[10 GHz - Geplante Kontaktzeit] [CALLSIGN], [CALLSIGN], hier ist DL3MBG, Delta Lima Drei Mike Bravo Golf, rufe zum Sked aus JO62QM. Wie ist mein Rapport?",
         "hints": [
           "Dies ist ein vorab vereinbarter Sked (geplanter Kontakt)",
           "Werner ruft dich direkt, nicht CQ",
@@ -3432,7 +3432,7 @@
         "explanation": "Mikrowellenkontakte werden typischerweise vorab vereinbart weil die Ausbreitung Sichtlinie ist und Signale schwach sind. Beide Operatoren einigten sich auf exakte Zeit, Frequenz und Antennenrichtungen. Werner eröffnet indem er dich direkt ruft und seinen vollen Locator gibt."
       },
       "user-confirms-ready": {
-        "text": "DL3MBG, [CALLSIGN], [CALLSIGN_PHONETIC]. Kopiere dich. [LOCATOR]. QTF?",
+        "text": "DL3MBG, [CALLSIGN], [CALLSIGN_PHONETIC]. Höre dich. [LOCATOR]. QTF?",
         "hints": [
           "Bestätige dass du das Signal empfängst",
           "Gib deinen erweiterten Locator (6 Zeichen)",
@@ -3442,11 +3442,11 @@
         "explanation": "Auf Mikrowelle zählt jede Sendung. Bestätige Empfang, gib deinen genauen Locator für Entfernungsberechnung und frage optional QTF (Antennenrichtung) um die Ausrichtung zu verifizieren. Vermeide lockeren Chat - Präzision zählt.",
         "options": {
           "ready-with-qtf": {
-            "text": "DL3MBG, [CALLSIGN], [CALLSIGN_PHONETIC]. Kopiere dich, [LOCATOR]. QTF?",
+            "text": "DL3MBG, [CALLSIGN], [CALLSIGN_PHONETIC]. Höre dich, [LOCATOR]. QTF?",
             "feedback": "Ausgezeichnet! Empfang bestätigt, Locator gegeben und seine Antennenrichtung mit QTF erfragt."
           },
           "ready-simple": {
-            "text": "DL3MBG, [CALLSIGN], [CALLSIGN_PHONETIC]. Kopiere dich, [LOCATOR].",
+            "text": "DL3MBG, [CALLSIGN], [CALLSIGN_PHONETIC]. Höre dich, [LOCATOR].",
             "feedback": "Gute Bestätigung mit deinem Locator. QTF (Antennenrichtung) kann helfen die Ausrichtung zu verifizieren."
           },
           "too-casual": {
@@ -3456,7 +3456,7 @@
         }
       },
       "werner-beam-info": {
-        "text": "[CALLSIGN], QTF 225 Grad. Du bist 52 mit etwas QSB. Entfernung etwa 85 Kilometer. Wetter hier klar, kein Regen. Wie kopiert?",
+        "text": "[CALLSIGN], QTF 225 Grad. Du bist 52 mit etwas QSB. Entfernung etwa 85 Kilometer. Wetter hier klar, kein Regen. Wie ist der Empfang?",
         "hints": [
           "QTF 225 bedeutet seine Antenne zeigt 225 Grad (Südwest)",
           "52 Signalrapport: Lesbarkeit 5, Stärke 2",
@@ -3548,7 +3548,7 @@
             "feedback": "Weise Entscheidung. Abschließen während du noch Empfang hast stellt ein komplettes QSO im Log sicher."
           },
           "try-continue": {
-            "text": "DL3MBG, kopiere das QSB. Lass mich kleine Antennenkorrektur versuchen... irgendeine Verbesserung?",
+            "text": "DL3MBG, höre das QSB. Lass mich kleine Antennenkorrektur versuchen... irgendeine Verbesserung?",
             "feedback": "Versuch wert - Antennenoptimierung könnte helfen. Aber sei bereit abzuschließen wenn es schlimmer wird."
           },
           "ignore-qsb": {
