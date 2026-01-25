@@ -247,13 +247,6 @@ class TTSService {
   getBestVoice(lang: TTSLanguage, gender?: TTSGender): SpeechSynthesisVoice | null {
     const langVoices = this.getVoices(lang);
 
-    // Log available voices for debugging
-    if (langVoices.length > 0) {
-      console.log(`TTS: Available ${lang} voices:`, langVoices.map(v =>
-        `${v.name} (${guessVoiceGender(v)})`
-      ).join(', '));
-    }
-
     // If gender specified, try to find a matching voice
     if (gender && gender !== 'neutral') {
       // First try to find a high-quality voice with matching gender
@@ -371,11 +364,8 @@ class TTSService {
       if (voice) {
         utterance.voice = voice;
         utterance.lang = voice.lang;
-        // Debug: log selected voice
-        console.log(`TTS: lang=${lang}, requested=${gender}, selected=${voice.name} (${guessVoiceGender(voice)})`);
       } else {
         utterance.lang = lang === 'de' ? 'de-DE' : 'en-US';
-        console.log(`TTS: lang=${lang}, requested=${gender}, no voice found`);
       }
 
       // Apply settings
