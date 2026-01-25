@@ -75,6 +75,7 @@ function App() {
 
   // Handle going back to home
   const handleBackToHome = useCallback(() => {
+    scenario.stopAudio(); // Stop any playing audio
     setView('home');
     scenario.reset();
   }, [scenario]);
