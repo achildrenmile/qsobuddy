@@ -2611,7 +2611,7 @@
           },
           "too-long": {
             "text": "Vielen Dank Franz für die Leitung des Netzes, und danke Kurt für die Antennen-Tipps, und Rudi ich hoffe dein QRM legt sich, und Leo freut mich...",
-            "feedback": "Zu lang! Alle schließen ab. Halte finale 73s kurz."
+            "feedback": "Zu lang! Alle schließen ab. Halte finale 73 kurz."
           }
         }
       }
@@ -2995,7 +2995,7 @@
         }
       },
       "full-copy": {
-        "text": "[Signal schwankt rein und raus] [CALLSIGN]... QSL... guten Abend... du bist... vier... mal... zwei... hier... viel... QRN... heute Nacht... Name ist... Arthur... in Cornwall... wie kopiert?... G4TPB...",
+        "text": "[Signal schwankt rein und raus] [CALLSIGN]... QSL... guten Abend... du bist... vier... mal... zwei... hier... viel... QRN... heute Nacht... Name ist... Arthur... in Cornwall... wie aufgenommen?... G4TPB...",
         "hints": [
           "Er hat dein Rufzeichen kopiert - QSL bestätigt",
           "4 mal 2 bedeutet Lesbarkeit 4, Stärke 2 - sehr schwach",
@@ -3005,7 +3005,7 @@
         "explanation": "Ein 4x2 Rapport bedeutet lesbar aber schwach (4 bei Lesbarkeit, 2 bei Stärke). Das ist typisch für 160m. Beachte wie Arthur es kurz hält - nur wesentliche Informationen. QRN (atmosphärisches Rauschen) ist auf Topband immer ein Faktor."
       },
       "user-exchange": {
-        "text": "G4TPB... Arthur... du bist... drei... mal... eins... hier... sehr schwach... aber lesbar... Name ist... [NAME]... QTH ist... [QTH]... wie kopiert?... [CALLSIGN]...",
+        "text": "G4TPB... Arthur... du bist... drei... mal... eins... hier... sehr schwach... aber lesbar... Name ist... [NAME]... QTH ist... [QTH]... wie aufgenommen?... [CALLSIGN]...",
         "hints": [
           "Halte es sehr kurz - nur wesentliche Info",
           "Rapport, Name, QTH - das ist genug",
@@ -3057,7 +3057,7 @@
             "feedback": "Auch gut - eine kurze Bestätigung dass du die Situation verstehst."
           },
           "keep-calling": {
-            "text": "G4TPB G4TPB G4TPB hier ist [CALLSIGN] wie kopiert?",
+            "text": "G4TPB G4TPB G4TPB hier ist [CALLSIGN] wie aufgenommen?",
             "feedback": "Nein - wenn das Signal im tiefen Schwund ist hilft wiederholtes Rufen nicht. Warte dass sich die Bedingungen bessern."
           }
         }
