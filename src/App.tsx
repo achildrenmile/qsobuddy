@@ -73,12 +73,19 @@ function App() {
     }
   }, [scenario]);
 
+  // Stop audio and navigate to a view
+  const navigateTo = useCallback((newView: AppView) => {
+    scenario.stopAudio(); // Stop any playing audio immediately
+    if (newView === 'home') {
+      scenario.reset();
+    }
+    setView(newView);
+  }, [scenario]);
+
   // Handle going back to home
   const handleBackToHome = useCallback(() => {
-    scenario.stopAudio(); // Stop any playing audio
-    setView('home');
-    scenario.reset();
-  }, [scenario]);
+    navigateTo('home');
+  }, [navigateTo]);
 
   // Handle Q-group click (mark as learned)
   const handleQGroupClick = useCallback(
@@ -142,7 +149,7 @@ function App() {
 
               {/* Q-group progress indicator - clickable to open glossary */}
               <button
-                onClick={() => setView('glossary')}
+                onClick={() => navigateTo('glossary')}
                 className="flex items-center gap-2 text-sm bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/40 border border-blue-200 dark:border-blue-800 rounded-lg px-3 py-1.5 transition-colors"
                 title={t('glossary.openGlossary')}
                 data-tutorial="q-progress"
@@ -209,7 +216,10 @@ function App() {
                     placeholder={t('station.namePlaceholder')}
                   />
                   {/* Voice gender selector */}
-                  <div className="flex rounded-lg border border-gray-300 dark:border-dark-border overflow-hidden">
+                  <div
+                    className="flex rounded-lg border border-gray-300 dark:border-dark-border overflow-hidden"
+                    title={t('station.voiceDisclaimer')}
+                  >
                     <button
                       onClick={() => scenario.updateSettings({ gender: 'male' })}
                       className={`px-2 py-1.5 text-sm font-medium transition-colors ${
@@ -217,7 +227,6 @@ function App() {
                           ? 'bg-blue-500 text-white'
                           : 'bg-white dark:bg-dark-tertiary text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-600'
                       }`}
-                      title={t('station.voiceMale')}
                     >
                       OM
                     </button>
@@ -228,7 +237,6 @@ function App() {
                           ? 'bg-pink-500 text-white'
                           : 'bg-white dark:bg-dark-tertiary text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-600'
                       }`}
-                      title={t('station.voiceFemale')}
                     >
                       YL
                     </button>

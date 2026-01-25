@@ -165,7 +165,8 @@
     "name": "Dein Name",
     "namePlaceholder": "Max",
     "voiceMale": "Männliche Stimme (OM)",
-    "voiceFemale": "Weibliche Stimme (YL)"
+    "voiceFemale": "Weibliche Stimme (YL)",
+    "voiceDisclaimer": "Stimme je nach Browser-Verfügbarkeit"
   },
   "progress": {
     "qCodesLearned": "Gelernte Q-Gruppen:",

@@ -165,7 +165,8 @@
     "name": "Your Name",
     "namePlaceholder": "Max",
     "voiceMale": "Male voice (OM)",
-    "voiceFemale": "Female voice (YL)"
+    "voiceFemale": "Female voice (YL)",
+    "voiceDisclaimer": "Voice depends on browser availability"
   },
   "progress": {
     "qCodesLearned": "Q-codes learned:",
