@@ -253,6 +253,9 @@ export interface ScenarioState {
   /** User's configured name */
   userName: string;
 
+  /** User's voice gender for TTS */
+  userGender: 'male' | 'female';
+
   /** Q-groups the user has learned (stored in localStorage) */
   learnedQGroups: string[];
 

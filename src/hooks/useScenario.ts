@@ -48,7 +48,7 @@ export interface UseScenarioReturn {
   requestHint: () => void;
   togglePlay: () => void;
   setMode: (mode: Mode) => void;
-  updateSettings: (settings: { callsign?: string; name?: string }) => void;
+  updateSettings: (settings: { callsign?: string; name?: string; gender?: 'male' | 'female' }) => void;
   reset: () => void;
 
   // Audio state
@@ -153,10 +153,10 @@ export function useScenario(): UseScenarioReturn {
 
     // Determine speaker's gender for voice selection
     // Use explicit gender from scenario for 'other' station
-    // Default to 'male' for user (most hams are OMs)
+    // Use user's configured gender for user
     const speakerGender: TTSGender = currentStep.speaker === 'other'
       ? (state.scenario?.otherGender || 'male')
-      : 'male';
+      : state.userGender;
 
     // Small delay to ensure UI is ready and previous audio is stopped
     const playTimeout = setTimeout(() => {
@@ -304,7 +304,7 @@ export function useScenario(): UseScenarioReturn {
 
   // Handle settings update
   const handleUpdateSettings = useCallback(
-    (settings: { callsign?: string; name?: string }) => {
+    (settings: { callsign?: string; name?: string; gender?: 'male' | 'female' }) => {
       setState((prev) => updateUserSettings(prev, settings));
     },
     []
@@ -351,13 +351,13 @@ export function useScenario(): UseScenarioReturn {
 
     // Determine speaker's gender for voice selection
     // Use explicit gender from scenario for 'other' station
-    // Default to 'male' for user (most hams are OMs)
+    // Use user's configured gender for user
     const speakerGender: TTSGender = speaker === 'other'
       ? (state.scenario?.otherGender || 'male')
-      : 'male';
+      : state.userGender;
 
     tts.speak(text, lang, speakerGender);
-  }, [state.audioEnabled, state.scenario?.otherGender, currentLanguage, tts]);
+  }, [state.audioEnabled, state.scenario?.otherGender, state.userGender, currentLanguage, tts]);
 
   const handleStopAudio = useCallback(() => {
     tts.stop();

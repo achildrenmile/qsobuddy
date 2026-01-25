@@ -33,6 +33,18 @@ function loadAudioEnabled(): boolean {
   }
 }
 
+/**
+ * Load user gender from localStorage
+ */
+function loadUserGender(): 'male' | 'female' {
+  try {
+    const stored = localStorage.getItem('qsobuddy_user_gender');
+    return stored === 'female' ? 'female' : 'male';
+  } catch {
+    return 'male';
+  }
+}
+
 export function createInitialState(): ScenarioState {
   return {
     scenario: null,
@@ -44,6 +56,7 @@ export function createInitialState(): ScenarioState {
     hintIndex: 0,
     userCallsign: 'OE8KTN', // Default callsign
     userName: 'Max', // Default name
+    userGender: loadUserGender(),
     learnedQGroups: [],
     isComplete: false,
     feedback: undefined,
@@ -303,13 +316,23 @@ export function setMode(state: ScenarioState, mode: Mode): ScenarioState {
  */
 export function updateUserSettings(
   state: ScenarioState,
-  settings: { callsign?: string; name?: string }
+  settings: { callsign?: string; name?: string; gender?: 'male' | 'female' }
 ): ScenarioState {
+  // Persist gender to localStorage
+  if (settings.gender !== undefined) {
+    try {
+      localStorage.setItem('qsobuddy_user_gender', settings.gender);
+    } catch {
+      // localStorage not available
+    }
+  }
+
   return {
     ...state,
     // Use explicit undefined check to allow empty strings
     userCallsign: settings.callsign !== undefined ? settings.callsign : state.userCallsign,
     userName: settings.name !== undefined ? settings.name : state.userName,
+    userGender: settings.gender !== undefined ? settings.gender : state.userGender,
   };
 }
 

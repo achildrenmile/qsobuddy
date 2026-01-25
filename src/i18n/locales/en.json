@@ -163,7 +163,9 @@
     "callsign": "Your Callsign",
     "callsignPlaceholder": "OE8KTN",
     "name": "Your Name",
-    "namePlaceholder": "Max"
+    "namePlaceholder": "Max",
+    "voiceMale": "Male voice (OM)",
+    "voiceFemale": "Female voice (YL)"
   },
   "progress": {
     "qCodesLearned": "Q-codes learned:",

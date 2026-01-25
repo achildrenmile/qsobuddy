@@ -163,7 +163,9 @@
     "callsign": "Dein Rufzeichen",
     "callsignPlaceholder": "OE8KTN",
     "name": "Dein Name",
-    "namePlaceholder": "Max"
+    "namePlaceholder": "Max",
+    "voiceMale": "Männliche Stimme (OM)",
+    "voiceFemale": "Weibliche Stimme (YL)"
   },
   "progress": {
     "qCodesLearned": "Gelernte Q-Gruppen:",

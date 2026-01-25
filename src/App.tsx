@@ -208,6 +208,31 @@ function App() {
                       focus:ring-2 focus:ring-blue-400 focus:border-blue-400"
                     placeholder={t('station.namePlaceholder')}
                   />
+                  {/* Voice gender selector */}
+                  <div className="flex rounded-lg border border-gray-300 dark:border-dark-border overflow-hidden">
+                    <button
+                      onClick={() => scenario.updateSettings({ gender: 'male' })}
+                      className={`px-2 py-1.5 text-sm font-medium transition-colors ${
+                        scenario.state.userGender === 'male'
+                          ? 'bg-blue-500 text-white'
+                          : 'bg-white dark:bg-dark-tertiary text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-600'
+                      }`}
+                      title={t('station.voiceMale')}
+                    >
+                      OM
+                    </button>
+                    <button
+                      onClick={() => scenario.updateSettings({ gender: 'female' })}
+                      className={`px-2 py-1.5 text-sm font-medium transition-colors border-l border-gray-300 dark:border-dark-border ${
+                        scenario.state.userGender === 'female'
+                          ? 'bg-pink-500 text-white'
+                          : 'bg-white dark:bg-dark-tertiary text-gray-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-600'
+                      }`}
+                      title={t('station.voiceFemale')}
+                    >
+                      YL
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
